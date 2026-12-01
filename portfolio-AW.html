@@ -1,1997 +1,1775 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="fr">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Alanice Wisatzke — Chambre & Portfolio</title>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Alanice Wisatzke — Portfolio</title>
     <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Cormorant+Garamond:wght@600;700&family=Bebas+Neue&display=swap"
+      rel="stylesheet"
+    />
     <style>
-        :root {
-            --bg-deep: #180e24;
-            --bg-panel: #1f132e;
-            --bg-card: #28183b;
-            --rose-accent: #f472b6;
-            --rose-glow: #ff77c6;
-            --lavender: #c084fc;
-            --cream: #fdf2f8;
-            --border-subtle: rgba(244, 114, 182, 0.28);
-        }
+      :root {
+        --ink: #141414;
+        --mute: #5c5c63;
+        --line: #141414;
+        --soft: #e7e5e4;
+        --bg: #f6f4f1;
+        --rose: #db2777;
+        --rose-bg: #fdf2f8;
+      }
+      * {
+        box-sizing: border-box;
+        -webkit-tap-highlight-color: transparent;
+      }
+      html {
+        scroll-behavior: smooth;
+        scroll-padding-top: 150px;
+      }
+      body {
+        font-family: "Inter", sans-serif;
+        background: var(--bg);
+        color: var(--ink);
+        margin: 0;
+        min-height: 100vh;
+        overflow-x: hidden;
+        -webkit-font-smoothing: antialiased;
+      }
+      .font-editorial {
+        font-family: "Cormorant Garamond", Georgia, serif;
+      }
+      .font-mono-tech {
+        font-family: "JetBrains Mono", monospace;
+      }
+      .cond {
+        font-family: "Bebas Neue", "Arial Narrow", sans-serif;
+        font-weight: 400;
+        text-transform: uppercase;
+        letter-spacing: 0.01em;
+      }
 
+      /* ===== PORTE (INCHANGÉE) ===== */
+      #doorOverlay {
+        position: fixed;
+        inset: 0;
+        z-index: 60;
+        background: radial-gradient(
+          circle at 50% 45%,
+          #341b4d 0%,
+          #160c22 75%,
+          #0e0717 100%
+        );
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        transition:
+          opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+          visibility 0.85s ease;
+      }
+      #doorOverlay.door-hidden {
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+      }
+      .door-stage {
+        perspective: 1400px;
+        width: min(340px, 82vw);
+        height: min(540px, 70vh);
+        position: relative;
+      }
+      .door-frame {
+        width: 100%;
+        height: 100%;
+        border: 10px solid #f5d0e6;
+        border-bottom: none;
+        background: radial-gradient(
+          circle at 50% 50%,
+          #ff9ed8 0%,
+          #c084fc 45%,
+          #1e102f 95%
+        );
+        box-shadow:
+          0 25px 70px rgba(0, 0, 0, 0.85),
+          0 0 50px rgba(244, 114, 182, 0.25),
+          inset 0 0 40px rgba(255, 255, 255, 0.35);
+        position: relative;
+        border-radius: 4px 4px 0 0;
+      }
+      .door-floor-light {
+        position: absolute;
+        bottom: -18px;
+        left: -14%;
+        width: 128%;
+        height: 22px;
+        background: radial-gradient(
+          ellipse at center,
+          rgba(255, 182, 230, 0.65) 0%,
+          rgba(244, 114, 182, 0.15) 55%,
+          transparent 80%
+        );
+        pointer-events: none;
+      }
+      .door-leaf {
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(
+          160deg,
+          #fce7f3 0%,
+          #f5cce2 48%,
+          #eab4d3 100%
+        );
+        border: 1px solid rgba(190, 24, 93, 0.25);
+        transform-origin: left center;
+        transform: rotateY(0deg);
+        transition: transform 1.25s cubic-bezier(0.25, 0.9, 0.3, 1);
+        cursor: pointer;
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: space-between;
+        padding: 28px 24px;
+        box-shadow: inset -4px 0 14px rgba(131, 24, 67, 0.16);
+      }
+      .door-leaf:hover {
+        transform: rotateY(-7deg);
+      }
+      .door-leaf.is-open {
+        transform: rotateY(-88deg);
+        cursor: default;
+      }
+      .door-molding-top {
+        width: 100%;
+        height: 44%;
+        border: 2px solid rgba(190, 24, 93, 0.22);
+        box-shadow: inset 0 0 0 5px rgba(255, 255, 255, 0.45);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 14px;
+        background: rgba(255, 255, 255, 0.18);
+      }
+      .door-molding-bottom {
+        width: 100%;
+        height: 42%;
+        border: 2px solid rgba(190, 24, 93, 0.22);
+        box-shadow: inset 0 0 0 5px rgba(255, 255, 255, 0.45);
+        background: rgba(255, 255, 255, 0.14);
+      }
+      .door-plaque {
+        border: 1px solid #9d174d;
+        background: #fff5f9;
+        color: #831843;
+        padding: 10px 18px;
+        text-align: center;
+        box-shadow: 0 4px 12px rgba(131, 24, 67, 0.12);
+      }
+      .door-handle-assembly {
+        position: absolute;
+        right: 18px;
+        top: 51%;
+        transform: translateY(-50%);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 8px;
+      }
+      .door-rosette {
+        width: 18px;
+        height: 18px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, #fef08a, #d97706);
+        border: 1px solid #92400e;
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.25);
+        position: relative;
+      }
+      .door-lever {
+        position: absolute;
+        right: 6px;
+        top: 6px;
+        width: 44px;
+        height: 7px;
+        border-radius: 3px;
+        background: linear-gradient(
+          180deg,
+          #fef9c3 0%,
+          #f59e0b 60%,
+          #b45309 100%
+        );
+        box-shadow: 0 3px 6px rgba(0, 0, 0, 0.3);
+        transform-origin: right center;
+        transition: transform 0.25s ease;
+      }
+      .door-leaf:hover .door-lever {
+        transform: rotate(-14deg);
+      }
+      .door-leaf.is-open .door-lever {
+        transform: rotate(-28deg);
+      }
+      .door-keyhole {
+        width: 14px;
+        height: 22px;
+        border-radius: 3px;
+        background: linear-gradient(135deg, #fef08a, #d97706);
+        border: 1px solid #92400e;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .door-keyhole::after {
+        content: "";
+        width: 4px;
+        height: 10px;
+        background: #451a03;
+        border-radius: 2px;
+      }
+
+      /* ===== EN-TÊTE STYLE AÉRONEF ===== */
+      .wrap {
+        max-width: 1240px;
+        margin: 0 auto;
+        padding: 0 28px;
+      }
+      header.top {
+        position: sticky;
+        top: 0;
+        z-index: 30;
+        background: var(--bg);
+      }
+      .hd {
+        display: grid;
+        grid-template-columns: auto 1fr;
+        column-gap: 40px;
+        padding-top: 14px;
+        transition: padding 0.25s;
+      }
+      .brand {
+        display: block;
+        text-decoration: none;
+        color: var(--ink);
+        line-height: 0.82;
+        padding-bottom: 10px;
+      }
+      .brand b {
+        display: block;
+        font-size: 92px;
+        transition: font-size 0.25s;
+      }
+      .brand small {
+        display: block;
+        font-size: 34px;
+        margin-top: 6px;
+        transition:
+          font-size 0.25s,
+          opacity 0.25s;
+      }
+      .hd-right {
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+      }
+      .tools {
+        display: flex;
+        justify-content: flex-end;
+        align-items: center;
+        gap: 8px;
+        padding-bottom: 12px;
+      }
+      .tbtn {
+        font: 600 12px "Inter";
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        border: 1.5px solid var(--ink);
+        background: transparent;
+        padding: 7px 12px;
+        cursor: pointer;
+        color: var(--ink);
+        transition: 0.15s;
+      }
+      .tbtn:hover {
+        background: var(--ink);
+        color: #fff;
+      }
+      .tbtn.fill {
+        background: var(--ink);
+        color: #fff;
+      }
+      .tbtn.fill:hover {
+        background: var(--rose);
+        border-color: var(--rose);
+      }
+      .nav {
+        border-top: 2px solid var(--line);
+        display: flex;
+        justify-content: flex-end;
+        gap: 30px;
+        padding: 10px 0 4px;
+      }
+      .nav a {
+        font-family: "Bebas Neue";
+        font-size: 34px;
+        line-height: 1;
+        color: var(--ink);
+        text-decoration: none;
+        position: relative;
+        padding-bottom: 4px;
+        cursor: pointer;
+      }
+      .nav a::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        bottom: 0;
+        height: 3px;
+        width: 100%;
+        background: var(--rose);
+        transform: scaleX(0);
+        transform-origin: left;
+        transition: transform 0.25s;
+      }
+      .nav a:hover::after,
+      .nav a.on::after {
+        transform: scaleX(1);
+      }
+      .hd-rule {
+        grid-column: 1/-1;
+        border-bottom: 2px solid var(--line);
+        margin-left: calc(var(--rw, 280px));
+      }
+      header.top.compact .hd {
+        padding-top: 8px;
+      }
+      header.top.compact .brand b {
+        font-size: 44px;
+      }
+      header.top.compact .brand small {
+        font-size: 0;
+        opacity: 0;
+        margin: 0;
+      }
+      header.top.compact .nav a {
+        font-size: 26px;
+      }
+      header.top.compact .tools {
+        padding-bottom: 6px;
+      }
+      header.top.compact {
+        box-shadow: 0 1px 0 var(--soft);
+      }
+      #fb {
+        display: none;
+        background: var(--ink);
+        color: #fff;
+        text-align: center;
+        font-size: 12px;
+        padding: 6px;
+      }
+      @media (max-width: 900px) {
+        .hd {
+          grid-template-columns: 1fr;
+        }
+        .brand b {
+          font-size: 52px;
+        }
+        .brand small {
+          font-size: 22px;
+        }
+        .nav {
+          justify-content: flex-start;
+          gap: 18px;
+          overflow-x: auto;
+        }
+        .nav a {
+          font-size: 26px;
+        }
+        .tools {
+          justify-content: flex-start;
+        }
+        .hd-rule {
+          display: none;
+        }
+      }
+
+      /* ===== CONTENU ===== */
+      main {
+        padding: 34px 0 70px;
+      }
+      .kicker {
+        font: 500 11px "JetBrains Mono";
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--mute);
+      }
+      .hero {
+        display: grid;
+        grid-template-columns: 7fr 5fr;
+        gap: 28px;
+        margin-bottom: 46px;
+      }
+      .hero h1 {
+        font-size: clamp(56px, 8vw, 112px);
+        line-height: 0.88;
+        margin: 10px 0 18px;
+      }
+      .hero p {
+        max-width: 60ch;
+        color: var(--mute);
+        line-height: 1.65;
+        font-size: 15px;
+        margin: 0;
+      }
+      .next {
+        background: var(--rose);
+        color: #fff;
+        padding: 26px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        min-height: 230px;
+      }
+      .next .cond {
+        font-size: 40px;
+        line-height: 0.95;
+        margin: 10px 0;
+      }
+      .next .kicker {
+        color: #fff;
+        opacity: 0.85;
+      }
+      /* frise */
+      .frise {
+        position: relative;
+        margin-bottom: 0;
+      }
+      .frise-bar {
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: 0;
+        height: 6px;
+        background: var(--soft);
+      }
+      .frise-fill {
+        height: 100%;
+        background: var(--ink);
+        width: 0;
+        transition: width 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+      .steps {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 0;
+        border-bottom: 2px solid var(--line);
+      }
+      .step {
+        all: unset;
+        box-sizing: border-box;
+        cursor: pointer;
+        padding: 26px 22px 20px;
+        border-right: 2px solid var(--line);
+        position: relative;
+        transition:
+          background 0.2s,
+          color 0.2s;
+      }
+      .step:first-child {
+        border-left: 2px solid var(--line);
+      }
+      .step:hover {
+        background: #ece9e4;
+      }
+      .step:focus-visible {
+        outline: 3px solid var(--rose);
+        outline-offset: -3px;
+      }
+      .step .n {
+        font: 600 11px "JetBrains Mono";
+        letter-spacing: 0.12em;
+        color: var(--mute);
+      }
+      .step .t {
+        display: block;
+        font-family: "Bebas Neue";
+        font-size: clamp(44px, 6vw, 76px);
+        line-height: 0.95;
+        margin: 6px 0;
+      }
+      .step .d {
+        font-size: 13px;
+        color: var(--mute);
+      }
+      .step.on {
+        background: var(--ink);
+        color: #fff;
+      }
+      .step.on .n,
+      .step.on .d {
+        color: #d4d4d8;
+      }
+      .step .dot {
+        position: absolute;
+        top: -9px;
+        left: 22px;
+        width: 12px;
+        height: 12px;
+        border-radius: 50%;
+        background: var(--bg);
+        border: 3px solid var(--ink);
+      }
+      .step.on .dot {
+        background: var(--rose);
+        border-color: var(--rose);
+      }
+      .panel {
+        display: none;
+        padding-top: 36px;
+        animation: in 0.35s ease;
+      }
+      .panel.on {
+        display: block;
+      }
+      @keyframes in {
+        from {
+          opacity: 0;
+          transform: translateY(8px);
+        }
+        to {
+          opacity: 1;
+          transform: none;
+        }
+      }
+      .ph {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-end;
+        gap: 16px;
+        flex-wrap: wrap;
+        margin-bottom: 22px;
+      }
+      .ph h2 {
+        font-family: "Bebas Neue";
+        font-weight: 400;
+        font-size: clamp(34px, 4.5vw, 54px);
+        line-height: 0.95;
+        margin: 0;
+        text-transform: uppercase;
+      }
+      .row {
+        display: grid;
+        grid-template-columns: 70px 1fr auto;
+        gap: 18px;
+        align-items: baseline;
+        padding: 18px 14px;
+        border-top: 2px solid var(--line);
+        color: inherit;
+        text-align: left;
+        width: 100%;
+        background: none;
+        transition:
+          background 0.15s,
+          color 0.15s,
+          padding 0.15s;
+      }
+      .rows .row:last-child {
+        border-bottom: 2px solid var(--line);
+      }
+      .row .i {
+        font: 500 12px "JetBrains Mono";
+        color: var(--mute);
+      }
+      .row h3 {
+        font-family: "Bebas Neue";
+        font-weight: 400;
+        font-size: clamp(28px, 3.4vw, 42px);
+        line-height: 1;
+        margin: 0;
+        text-transform: uppercase;
+      }
+      .row p {
+        margin: 6px 0 0;
+        font-size: 13.5px;
+        color: var(--mute);
+        line-height: 1.55;
+        max-width: 70ch;
+      }
+      .row .tg {
+        font: 500 11px "JetBrains Mono";
+        color: var(--mute);
+        text-align: right;
+      }
+      button.row {
+        cursor: pointer;
+        font: inherit;
+      }
+      button.row:hover,
+      button.row:focus-visible {
+        background: var(--ink);
+        color: #fff;
+        padding-left: 22px;
+        outline: none;
+      }
+      button.row:hover p,
+      button.row:hover .i,
+      button.row:hover .tg {
+        color: #d4d4d8;
+      }
+      .cols {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 0;
+        border-top: 2px solid var(--line);
+      }
+      .cols > div {
+        padding: 22px 20px 22px 0;
+      }
+      .cols > div + div {
+        padding-left: 22px;
+        border-left: 2px solid var(--line);
+      }
+      .cols h3 {
+        font-family: "Bebas Neue";
+        font-weight: 400;
+        font-size: 30px;
+        margin: 6px 0 8px;
+        text-transform: uppercase;
+        line-height: 1;
+      }
+      .cols p {
+        margin: 0;
+        font-size: 13.5px;
+        color: var(--mute);
+        line-height: 1.6;
+      }
+      .sub {
+        font-family: "Bebas Neue";
+        font-size: 26px;
+        margin: 34px 0 10px;
+        text-transform: uppercase;
+      }
+      .seg {
+        display: inline-flex;
+        border: 2px solid var(--ink);
+      }
+      .seg button {
+        font: 600 12px "Inter";
+        padding: 7px 12px;
+        border: 0;
+        background: transparent;
+        cursor: pointer;
+        color: var(--ink);
+      }
+      .seg button.on {
+        background: var(--ink);
+        color: #fff;
+      }
+      .hidden {
+        display: none !important;
+      }
+      .about {
+        margin-top: 70px;
+      }
+      .ab {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+        gap: 26px;
+        border-top: 2px solid var(--line);
+        padding-top: 24px;
+      }
+      .ab figure {
+        margin: 0 0 14px;
+        aspect-ratio: 4/3;
+        border: 2px solid var(--line);
+        overflow: hidden;
+        background: repeating-linear-gradient(
+          135deg,
+          #ece9e4 0 8px,
+          #f6f4f1 8px 16px
+        );
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+      }
+      .ab img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+        transition:
+          filter 0.35s,
+          transform 0.5s;
+      }
+      .ab article:hover img {
+        transform: scale(1.04);
+      }
+      .ab figure span {
+        font: 500 10px "JetBrains Mono";
+        letter-spacing: 0.08em;
+        color: var(--mute);
+        padding: 8px;
+      }
+      .ab h3 {
+        font-family: "Bebas Neue";
+        font-weight: 400;
+        font-size: 30px;
+        margin: 6px 0 8px;
+        text-transform: uppercase;
+        line-height: 1;
+      }
+      .ab p {
+        margin: 0;
+        font-size: 13.5px;
+        color: var(--mute);
+        line-height: 1.6;
+      }
+      @media (max-width: 800px) {
+        .hero,
+        .cols,
+        .steps {
+          grid-template-columns: 1fr;
+        }
+        .step {
+          border-left: 2px solid var(--line);
+          border-top: 2px solid var(--line);
+        }
+        .row {
+          grid-template-columns: 1fr;
+        }
+        .row .tg {
+          text-align: left;
+        }
+        .cols > div + div {
+          padding-left: 0;
+          border-left: 0;
+          border-top: 2px solid var(--line);
+        }
+      }
+      footer {
+        border-top: 2px solid var(--line);
+        padding: 18px 0;
+        font-size: 12px;
+        color: var(--mute);
+      }
+      footer .wrap {
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+      footer button {
+        background: none;
+        border: 0;
+        font: 600 12px "Inter";
+        cursor: pointer;
+        color: var(--ink);
+        text-decoration: underline;
+        margin-left: 14px;
+      }
+
+      /* ===== PANNEAU ===== */
+      #bd {
+        position: fixed;
+        inset: 0;
+        z-index: 40;
+        background: rgba(20, 20, 20, 0.4);
+        opacity: 0;
+        visibility: hidden;
+        transition: 0.22s;
+      }
+      #bd.open {
+        opacity: 1;
+        visibility: visible;
+      }
+      #dr {
+        position: fixed;
+        top: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 50;
+        width: min(600px, 100vw);
+        background: #fff;
+        border-left: 2px solid var(--ink);
+        transform: translateX(100%);
+        transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+        display: flex;
+        flex-direction: column;
+      }
+      #dr.open {
+        transform: none;
+      }
+      #dr .dh {
+        padding: 22px 26px;
+        border-bottom: 2px solid var(--ink);
+        display: flex;
+        justify-content: space-between;
+        gap: 14px;
+        align-items: flex-start;
+      }
+      #dr h2 {
+        font-family: "Bebas Neue";
+        font-weight: 400;
+        font-size: 44px;
+        line-height: 0.95;
+        margin: 4px 0;
+        text-transform: uppercase;
+      }
+      #dr .db {
+        padding: 24px 26px;
+        overflow-y: auto;
+        flex: 1;
+      }
+      #dr .df {
+        padding: 14px 26px;
+        border-top: 2px solid var(--ink);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 10px;
+      }
+      .tag {
+        display: inline-block;
+        font: 500 11px "JetBrains Mono";
+        border: 1.5px solid var(--ink);
+        padding: 3px 8px;
+        margin: 0 6px 6px 0;
+      }
+      .cvi {
+        border-top: 1.5px solid var(--ink);
+        padding: 12px 0;
+      }
+      .cvi b {
+        font-size: 14px;
+      }
+      .cvi span {
+        float: right;
+        font: 500 11px "JetBrains Mono";
+        color: var(--mute);
+      }
+      .cvi p {
+        margin: 5px 0 0;
+        font-size: 13px;
+        color: var(--mute);
+        line-height: 1.55;
+      }
+      .pts li {
+        border-top: 1px solid var(--soft);
+        padding: 10px 0;
+        font-size: 14px;
+        line-height: 1.5;
+        list-style: none;
+      }
+      .pts {
+        padding: 0;
+        margin: 0;
+      }
+      @media print {
+        body * {
+          visibility: hidden;
+        }
+        #dr,
+        #dr * {
+          visibility: visible;
+        }
+        #dr {
+          position: static;
+          width: 100%;
+          transform: none !important;
+          border: 0;
+        }
+        #dr button {
+          display: none !important;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
         * {
-            box-sizing: border-box;
-            -webkit-tap-highlight-color: transparent;
+          transition: none !important;
+          animation: none !important;
         }
-
-        body {
-            font-family: 'Plus Jakarta Sans', sans-serif;
-            background-color: var(--bg-deep);
-            color: var(--cream);
-            margin: 0;
-            padding: 0;
-            min-height: 100vh;
-            overflow-x: hidden;
-            display: flex;
-            flex-direction: column;
-        }
-
-        .font-editorial {
-            font-family: 'Cormorant Garamond', Georgia, serif;
-        }
-
-        .font-mono-tech {
-            font-family: 'JetBrains Mono', monospace;
-        }
-
-        /* ================= ÉCRAN PORTE DE CHAMBRE 3D ================= */
-        #doorOverlay {
-            position: fixed;
-            inset: 0;
-            z-index: 60;
-            background: radial-gradient(circle at 50% 45%, #341b4d 0%, #160c22 75%, #0e0717 100%);
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.85s ease;
-        }
-
-        #doorOverlay.door-hidden {
-            opacity: 0;
-            visibility: hidden;
-            pointer-events: none;
-        }
-
-        .door-stage {
-            perspective: 1400px;
-            width: min(340px, 82vw);
-            height: min(540px, 72vh);
-            position: relative;
-        }
-
-        .door-frame {
-            width: 100%;
-            height: 100%;
-            border: 10px solid #f5d0e6;
-            border-bottom: none;
-            background: radial-gradient(circle at 50% 50%, #ff9ed8 0%, #c084fc 45%, #1e102f 95%);
-            box-shadow:
-                0 25px 70px rgba(0, 0, 0, 0.85),
-                0 0 50px rgba(244, 114, 182, 0.22),
-                inset 0 0 40px rgba(255, 255, 255, 0.35);
-            position: relative;
-            border-radius: 4px 4px 0 0;
-        }
-
-        /* Faisceau lumineux filtrant sous la porte */
-        .door-floor-light {
-            position: absolute;
-            bottom: -18px;
-            left: -14%;
-            width: 128%;
-            height: 22px;
-            background: radial-gradient(ellipse at center, rgba(255, 182, 230, 0.65) 0%, rgba(244, 114, 182, 0.15) 55%, transparent 80%);
-            pointer-events: none;
-            transition: opacity 0.5s ease;
-        }
-
-        .door-leaf {
-            width: 100%;
-            height: 100%;
-            background: linear-gradient(160deg, #fce7f3 0%, #f5cce2 48%, #eab4d3 100%);
-            border: 1px solid rgba(190, 24, 93, 0.25);
-            transform-origin: left center;
-            transform: rotateY(0deg);
-            transition: transform 1.25s cubic-bezier(0.25, 0.9, 0.3, 1);
-            cursor: pointer;
-            position: relative;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: space-between;
-            padding: 28px 24px;
-            box-shadow: inset -4px 0 14px rgba(131, 24, 67, 0.16);
-        }
-
-        .door-leaf:hover {
-            transform: rotateY(-7deg);
-        }
-
-        .door-leaf.is-open {
-            transform: rotateY(-88deg);
-            cursor: default;
-        }
-
-        /* Moulures décoratives de porte */
-        .door-molding-top {
-            width: 100%;
-            height: 44%;
-            border: 2px solid rgba(190, 24, 93, 0.22);
-            box-shadow: inset 0 0 0 5px rgba(255, 255, 255, 0.45);
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            padding: 14px;
-            background: rgba(255, 255, 255, 0.18);
-        }
-
-        .door-molding-bottom {
-            width: 100%;
-            height: 42%;
-            border: 2px solid rgba(190, 24, 93, 0.22);
-            box-shadow: inset 0 0 0 5px rgba(255, 255, 255, 0.45);
-            background: rgba(255, 255, 255, 0.14);
-        }
-
-        /* Plaque gravée sur la porte */
-        .door-plaque {
-            border: 1px solid #9d174d;
-            background: #fff5f9;
-            color: #831843;
-            padding: 10px 18px;
-            text-align: center;
-            box-shadow: 0 4px 12px rgba(131, 24, 67, 0.12);
-        }
-
-        /* Poignée laiton doré */
-        .door-handle-assembly {
-            position: absolute;
-            right: 18px;
-            top: 51%;
-            transform: translateY(-50%);
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 8px;
-        }
-
-        .door-rosette {
-            width: 18px;
-            height: 18px;
-            border-radius: 50%;
-            background: linear-gradient(135deg, #fef08a, #d97706);
-            border: 1px solid #92400e;
-            box-shadow: 0 2px 5px rgba(0,0,0,0.25);
-            position: relative;
-        }
-
-        .door-lever {
-            position: absolute;
-            right: 6px;
-            top: 6px;
-            width: 44px;
-            height: 7px;
-            border-radius: 3px;
-            background: linear-gradient(180deg, #fef9c3 0%, #f59e0b 60%, #b45309 100%);
-            box-shadow: 0 3px 6px rgba(0,0,0,0.3);
-            transform-origin: right center;
-            transition: transform 0.25s ease;
-        }
-
-        .door-leaf:hover .door-lever {
-            transform: rotate(-14deg);
-        }
-
-        .door-leaf.is-open .door-lever {
-            transform: rotate(-28deg);
-        }
-
-        .door-keyhole {
-            width: 14px;
-            height: 22px;
-            border-radius: 3px;
-            background: linear-gradient(135deg, #fef08a, #d97706);
-            border: 1px solid #92400e;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .door-keyhole::after {
-            content: '';
-            width: 4px;
-            height: 10px;
-            background: #451a03;
-            border-radius: 2px;
-        }
-
-        /* ================= ANIMATIONS SETUP SVG ================= */
-        @keyframes neonPulse {
-            0%, 100% {
-                filter: drop-shadow(0 0 6px #ff6ec7) drop-shadow(0 0 14px #ec4899);
-                opacity: 1;
-            }
-            50% {
-                filter: drop-shadow(0 0 3px #ff6ec7) drop-shadow(0 0 8px #ec4899);
-                opacity: 0.9;
-            }
-        }
-
-        @keyframes fairyTwinkle {
-            0%, 100% { opacity: 0.45; }
-            50% { opacity: 1; }
-        }
-
-        @keyframes spinSlow {
-            from { transform: rotate(0deg); }
-            to { transform: rotate(360deg); }
-        }
-
-        @keyframes steamRise {
-            0% { transform: translateY(0); opacity: 0.65; }
-            100% { transform: translateY(-16px); opacity: 0; }
-        }
-
-        @keyframes hintGlow {
-            0%, 100% {
-                filter: drop-shadow(0 0 7px rgba(244, 114, 182, 0.9)) drop-shadow(0 0 16px rgba(192, 132, 252, 0.7));
-            }
-            50% {
-                filter: drop-shadow(0 0 14px rgba(253, 224, 71, 0.95)) drop-shadow(0 0 24px rgba(244, 114, 182, 0.9));
-            }
-        }
-
-        .neon-sign-text {
-            animation: neonPulse 3.5s infinite ease-in-out;
-        }
-
-        .fairy-bulb {
-            animation: fairyTwinkle 3s infinite ease-in-out;
-        }
-
-        .fan-spin {
-            animation: spinSlow 4.5s linear infinite;
-            transform-box: fill-box;
-            transform-origin: center;
-        }
-
-        .steam-path {
-            animation: steamRise 2.8s infinite ease-out;
-        }
-
-        /* ================= ZONES INTERACTIVES SVG (FIABILITÉ MAXIMALE) ================= */
-        .decor-non-interactive {
-            pointer-events: none;
-        }
-
-        .hotspot {
-            cursor: pointer;
-            pointer-events: all;
-            transition: filter 0.22s ease, transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
-            transform-box: fill-box;
-            transform-origin: center bottom;
-        }
-
-        .hotspot:hover,
-        .hotspot:focus-visible {
-            outline: none;
-            transform: translateY(-3px);
-            filter: drop-shadow(0 0 12px rgba(255, 110, 199, 0.95)) drop-shadow(0 0 24px rgba(192, 132, 252, 0.8));
-        }
-
-        .hotspot.is-active {
-            filter: drop-shadow(0 0 14px rgba(253, 224, 71, 0.95)) drop-shadow(0 0 24px rgba(244, 114, 182, 0.9));
-        }
-
-        /* Animation spécifique des 3 tiroirs (coulissement horizontal au survol, sans texte gravé) */
-        .drawer-hotspot {
-            cursor: pointer;
-            pointer-events: all;
-            transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), filter 0.24s ease;
-        }
-
-        .drawer-hotspot:hover,
-        .drawer-hotspot:focus-visible {
-            outline: none;
-            transform: translateX(10px);
-            filter: drop-shadow(0 0 12px rgba(255, 110, 199, 0.95));
-        }
-
-        .drawer-hotspot.is-active {
-            transform: translateX(10px);
-            filter: drop-shadow(0 0 14px rgba(253, 224, 71, 0.95));
-        }
-
-        /* Mode Surbrillance globale */
-        .hints-active .hotspot,
-        .hints-active .drawer-hotspot {
-            animation: hintGlow 1.9s infinite ease-in-out;
-        }
-
-        /* ================= PANNEAU LATÉRAL D'INSPECTION ÉDITORIAL ================= */
-        #inspectorBackdrop {
-            position: fixed;
-            inset: 0;
-            z-index: 40;
-            background: rgba(12, 6, 20, 0.68);
-            backdrop-filter: blur(4px);
-            opacity: 0;
-            visibility: hidden;
-            transition: opacity 0.25s ease, visibility 0.25s ease;
-        }
-
-        #inspectorBackdrop.open {
-            opacity: 1;
-            visibility: visible;
-        }
-
-        #inspectorDrawer {
-            position: fixed;
-            top: 0;
-            right: 0;
-            bottom: 0;
-            z-index: 50;
-            width: min(560px, 100vw);
-            background: #1d112b;
-            border-left: 1px solid rgba(244, 114, 182, 0.38);
-            box-shadow: -20px 0 60px rgba(0, 0, 0, 0.75);
-            transform: translateX(100%);
-            transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
-            display: flex;
-            flex-direction: column;
-        }
-
-        #inspectorDrawer.open {
-            transform: translateX(0);
-        }
-
-        .custom-scroll::-webkit-scrollbar {
-            width: 6px;
-            height: 6px;
-        }
-        .custom-scroll::-webkit-scrollbar-track {
-            background: rgba(255, 255, 255, 0.04);
-        }
-        .custom-scroll::-webkit-scrollbar-thumb {
-            background: rgba(244, 114, 182, 0.45);
-            border-radius: 3px;
-        }
-
-        /* Impression propre du CV */
-        @media print {
-            body * {
-                visibility: hidden;
-            }
-            #inspectorDrawer, #inspectorDrawer * {
-                visibility: visible;
-            }
-            #inspectorDrawer {
-                position: static;
-                width: 100%;
-                transform: none !important;
-                background: #ffffff !important;
-                color: #18181b !important;
-                border: none !important;
-                box-shadow: none !important;
-            }
-            #closeDrawerBtn, #drawerActionBtn {
-                display: none !important;
-            }
-        }
+      }
+      .panel .ph h2 {
+        color: #9d174d;
+      }
     </style>
-</head>
-<body>
-
-    <!-- ================= 1. ÉCRAN D'ACCUEIL : PORTE DE CHAMBRE INTERACTIVE ================= -->
-    <div id="doorOverlay" role="dialog" aria-modal="true" aria-label="Porte d'entrée de la chambre d'Alanice">
-        <div class="text-center mb-6 px-4">
-            <p class="font-mono-tech text-[11px] uppercase tracking-[0.28em] text-pink-300/85 mb-1.5">
-                Portfolio Interactif — BUT Informatique
-            </p>
-            <h1 class="font-editorial text-3xl sm:text-4xl font-bold tracking-wide text-pink-50">
-                Alanice Wisatzke
-            </h1>
-        </div>
-
-        <div class="door-stage">
-            <div class="door-frame">
-                <div id="roomDoorLeaf" class="door-leaf" tabindex="0" role="button" aria-label="Ouvrir la porte de la chambre pour accéder au setup">
-                    <!-- Panneau mouluré supérieur avec plaque -->
-                    <div class="door-molding-top">
-                        <div class="door-plaque">
-                            <div class="font-mono-tech text-[9px] uppercase tracking-[0.22em] text-pink-700 mb-0.5">
-                                Espace Personnel
-                            </div>
-                            <div class="font-editorial text-lg font-bold tracking-wider uppercase text-pink-950">
-                                Chambre d'Alanice
-                            </div>
-                            <div class="w-10 h-[1px] bg-pink-700/40 mx-auto my-1"></div>
-                            <div class="font-mono-tech text-[9px] tracking-[0.16em] text-pink-800">
-                                SETUP &amp; PROJETS
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Poignée laiton -->
-                    <div class="door-handle-assembly" aria-hidden="true">
-                        <div class="door-rosette">
-                            <div class="door-lever"></div>
-                        </div>
-                        <div class="door-keyhole"></div>
-                    </div>
-
-                    <!-- Panneau mouluré inférieur -->
-                    <div class="door-molding-bottom"></div>
+  </head>
+  <body>
+    <!-- ===== PORTE (INCHANGÉE) ===== -->
+    <div
+      id="doorOverlay"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Porte d'entrée du portfolio d'Alanice Wisatzke"
+    >
+      <div class="text-center mb-6 px-4">
+        <p
+          class="font-mono-tech text-[11px] uppercase tracking-[0.28em] text-pink-300/85 mb-1.5"
+        >
+          Portfolio — Alanice Wisatzke
+        </p>
+        <h1
+          class="font-editorial text-3xl sm:text-4xl font-bold tracking-wide text-pink-50"
+        >
+          Entrer dans mon parcours
+        </h1>
+      </div>
+      <div class="door-stage">
+        <div class="door-frame">
+          <div
+            id="roomDoorLeaf"
+            class="door-leaf"
+            tabindex="0"
+            role="button"
+            aria-label="Ouvrir la porte rose pour accéder au portfolio"
+          >
+            <div class="door-molding-top">
+              <div class="door-plaque">
+                <div
+                  class="font-mono-tech text-[9px] uppercase tracking-[0.22em] text-pink-700 mb-0.5"
+                >
+                  Portfolio
                 </div>
-                <div class="door-floor-light"></div>
+                <div
+                  class="font-editorial text-lg font-bold tracking-wider uppercase text-pink-950"
+                >
+                  Alanice Wisatzke
+                </div>
+                <div class="w-10 h-[1px] bg-pink-700/40 mx-auto my-1"></div>
+                <div
+                  class="font-mono-tech text-[9px] tracking-[0.16em] text-pink-800"
+                >
+                  PASSÉ • PRÉSENT • FUTUR
+                </div>
+              </div>
             </div>
+            <div class="door-handle-assembly" aria-hidden="true">
+              <div class="door-rosette"><div class="door-lever"></div></div>
+              <div class="door-keyhole"></div>
+            </div>
+            <div class="door-molding-bottom"></div>
+          </div>
+          <div class="door-floor-light"></div>
         </div>
-
-        <button id="enterRoomBtn" type="button"
-            class="mt-8 px-6 py-2.5 border border-pink-300/60 bg-pink-500/15 hover:bg-pink-500/30 text-pink-100 font-mono-tech text-xs uppercase tracking-[0.2em] rounded-[4px] transition-all cursor-pointer">
-            Cliquer sur la porte pour entrer
-        </button>
+      </div>
+      <button
+        id="enterRoomBtn"
+        type="button"
+        class="mt-8 px-6 py-2.5 border border-pink-300/60 bg-pink-500/15 hover:bg-pink-500/30 text-pink-100 font-mono-tech text-xs uppercase tracking-[0.2em] rounded-[4px] transition-all cursor-pointer"
+      >
+        Cliquer sur la porte pour entrer
+      </button>
     </div>
 
-    <!-- ================= 2. EN-TÊTE ÉDITORIAL SOBRE (SANS EMOJI) ================= -->
-    <header class="w-full z-20 border-b border-pink-400/20 bg-[#180e24]/90 backdrop-blur-md">
-        <div class="max-w-[1440px] mx-auto px-4 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-3">
-            <div class="flex items-center gap-3">
-                <button id="reopenDoorBtn" type="button" title="Refermer la porte de la chambre"
-                    class="flex items-center gap-2 px-2.5 py-1.5 rounded-[4px] border border-pink-400/30 bg-white/[0.03] hover:bg-pink-500/20 text-pink-200 text-xs font-mono-tech transition-colors cursor-pointer">
-                    <svg class="w-3.5 h-3.5 stroke-current" fill="none" stroke-width="1.75" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4M10 17l5-5-5-5M15 12H3"/>
-                    </svg>
-                    <span>Porte</span>
-                </button>
-
-                <div class="h-4 w-[1px] bg-pink-400/25"></div>
-
-                <div>
-                    <div class="flex items-center gap-2.5">
-                        <span class="font-editorial text-xl sm:text-2xl font-bold tracking-wide text-pink-50 leading-none">
-                            Alanice Wisatzke
-                        </span>
-                        <span class="hidden sm:inline-block font-mono-tech text-[10px] uppercase tracking-widest px-2 py-0.5 rounded-[3px] border border-pink-400/40 bg-pink-500/15 text-pink-200">
-                            BUT Informatique // IUT de Lens
-                        </span>
-                    </div>
-                </div>
+    <!-- ===== EN-TÊTE ===== -->
+    <header class="top" id="top">
+      <div class="wrap">
+        <div class="hd">
+          <a
+            href="#frise"
+            class="brand cond"
+            onclick="
+              go('present');
+              return false;
+            "
+            ><b>Alanice<br />Wisatzke</b
+            ><small>BUT Informatique · Lens</small></a
+          >
+          <div class="hd-right">
+            <div class="tools">
+              <button
+                class="tbtn"
+                id="reopenDoorBtn"
+                type="button"
+                title="Revenir à la porte d'entrée"
+              >
+                ↩ Porte
+              </button>
+              <button class="tbtn" type="button" onclick="openCv()">
+                Voir le CV
+              </button>
+              <button
+                class="tbtn fill"
+                type="button"
+                onclick="downloadCvFile()"
+              >
+                Télécharger ↓
+              </button>
             </div>
-
-            <div class="flex items-center gap-2">
-                <!-- Bouton Surbrillance -->
-                <button id="toggleHintsBtn" type="button"
-                    class="flex items-center gap-2 px-3 py-1.5 rounded-[4px] border border-pink-400/35 bg-white/[0.04] hover:bg-pink-500/20 text-pink-100 text-xs font-mono-tech tracking-wide transition-colors cursor-pointer">
-                    <svg class="w-3.5 h-3.5 stroke-current" fill="none" stroke-width="1.75" viewBox="0 0 24 24">
-                        <circle cx="12" cy="12" r="4"/>
-                        <path stroke-linecap="round" d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"/>
-                    </svg>
-                    <span id="hintBtnText">Surbrillance : OFF</span>
-                </button>
-
-                <!-- Accès direct CV -->
-                <button type="button" onclick="openInspector('cv')"
-                    class="flex items-center gap-1.5 px-3 py-1.5 rounded-[4px] border border-purple-400/40 bg-purple-500/15 hover:bg-purple-500/30 text-purple-100 text-xs font-mono-tech tracking-wide transition-colors cursor-pointer">
-                    <span>CV Interactif</span>
-                </button>
-
-                <!-- Accès direct Profil -->
-                <button type="button" onclick="openInspector('about')"
-                    class="flex items-center gap-1.5 px-3 py-1.5 rounded-[4px] border border-pink-400 bg-pink-500/80 hover:bg-pink-500 text-white text-xs font-mono-tech tracking-wide transition-colors cursor-pointer">
-                    <span>Profil &amp; Contact</span>
-                </button>
-            </div>
+            <nav class="nav" aria-label="Navigation principale">
+              <a data-nav="passe" onclick="go('passe')">Passé</a>
+              <a data-nav="present" onclick="go('present')">Présent</a>
+              <a data-nav="futur" onclick="go('futur')">Futur</a>
+              <a
+                href="#apropos"
+                onclick="
+                  document
+                    .querySelectorAll('[data-nav]')
+                    .forEach((x) => x.classList.remove('on'))
+                "
+                >À propos</a
+              >
+            </nav>
+          </div>
         </div>
+      </div>
+      <div style="border-bottom: 2px solid var(--line)"></div>
+      <div id="fb"></div>
     </header>
 
-    <!-- ================= 3. INFOBULLE FLOTTANTE NETTE (SANS EMOJI) ================= -->
-    <div id="cursorTooltip"
-        class="fixed z-30 pointer-events-none opacity-0 transition-opacity duration-150 transform -translate-x-1/2 -translate-y-full pb-2.5">
-        <div class="bg-[#1b0f29]/95 border border-pink-400/80 px-3 py-1.5 rounded-[4px] shadow-xl flex items-center gap-2.5 whitespace-nowrap">
-            <span class="w-1.5 h-1.5 bg-pink-400 inline-block"></span>
-            <div>
-                <div id="tooltipTitle" class="text-xs font-semibold text-pink-50 leading-tight">Composant</div>
-                <div id="tooltipSub" class="font-mono-tech text-[10px] uppercase tracking-wider text-pink-300/85">Catégorie</div>
+    <main class="wrap">
+      <section class="hero">
+        <div>
+          <div class="kicker">
+            Portfolio · IUT de Lens — Université d'Artois
+          </div>
+          <h1 class="cond">Dev & gestion de projet</h1>
+          <p>
+            Étudiante en 2e année de BUT Informatique, j'aime autant le
+            développement que les réseaux. Mais ce qui me plaît vraiment, c'est
+            la gestion de projet : coordonner une équipe, faire avancer les
+            choses et mener un projet jusqu'au bout.
+          </p>
+        </div>
+        <div class="next">
+          <div>
+            <div class="kicker">Contact</div>
+            <div class="cond">Me contacter</div>
+          </div>
+          <div class="contact-links">
+            <a href="mailto:alanicewisatzke@gmail.com">Mail ↗</a>
+            <a
+              href="https://www.linkedin.com/in/wisatzke-alanice/"
+              target="_blank"
+              rel="noopener"
+              >LinkedIn ↗</a
+            >
+          </div>
+        </div>
+      </section>
+
+      <!-- FRISE -->
+      <section id="frise" aria-label="Frise chronologique">
+        <div class="kicker" style="margin-bottom: 14px">
+          Frise chronologique — choisis une étape
+        </div>
+        <div class="frise">
+          <div class="steps" role="tablist">
+            <button
+              class="step"
+              role="tab"
+              data-step="passe"
+              onclick="go('passe')"
+            >
+              <span class="dot"></span><span class="n">01</span
+              ><span class="t">Passé</span
+              ><span class="d">Bac STI2D SIN · stage Européenne Sleeves</span>
+            </button>
+            <button
+              class="step on"
+              role="tab"
+              data-step="present"
+              onclick="go('present')"
+            >
+              <span class="dot"></span><span class="n">02</span
+              ><span class="t">Présent</span
+              ><span class="d">BUT Informatique · 6 projets</span>
+            </button>
+            <button
+              class="step"
+              role="tab"
+              data-step="futur"
+              onclick="go('futur')"
+            >
+              <span class="dot"></span><span class="n">03</span
+              ><span class="t">Futur</span
+              ><span class="d">Cafeyn · BUT 3 · labs réseau</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- PASSÉ -->
+        <div class="panel" id="p-passe">
+          <div class="ph">
+            <h2>Formation initiale &amp; premières expériences</h2>
+            <span class="kicker">Socle technique &amp; terrain</span>
+          </div>
+          <div class="rows" id="rows-passe"></div>
+        </div>
+
+        <!-- PRÉSENT -->
+        <div class="panel on" id="p-present">
+          <div class="ph">
+            <h2>BUT Informatique — IUT de Lens</h2>
+            <div class="seg" role="group" aria-label="Filtrer">
+              <button class="on" data-pv="all" onclick="pv('all')">Tout</button
+              ><button data-pv="intro" onclick="pv('intro')">Cursus</button
+              ><button data-pv="projets" onclick="pv('projets')">
+                Projets (6)
+              </button>
             </div>
+          </div>
+          <div id="pv-intro">
+            <p
+              style="
+                max-width: 75ch;
+                color: var(--mute);
+                line-height: 1.65;
+                font-size: 14.5px;
+                margin: 0 0 22px;
+              "
+            >
+              Je consolide un profil polyvalent : administration système et
+              réseaux Linux (IPv4/IPv6, routage, DHCP/DNS, pare-feu) et conduite
+              de projets en équipe (méthode agile, GitLab, qualité logicielle).
+            </p>
+            <div class="cols">
+              <div>
+                <span class="kicker">Réseaux &amp; système</span>
+                <h3>Linux · IPv4/IPv6</h3>
+                <p>Routage statique, DNS/DHCP, nftables.</p>
+              </div>
+              <div>
+                <span class="kicker">Gestion de projet</span>
+                <h3>Agile · Coordination</h3>
+                <p>Planification, recueil des besoins, recette.</p>
+              </div>
+              <div>
+                <span class="kicker">Génie logiciel &amp; web</span>
+                <h3>Java · SQL · Web</h3>
+                <p>JavaFX, design patterns, JUnit, HTML/CSS/PHP.</p>
+              </div>
+            </div>
+          </div>
+          <div id="pv-projets">
+            <div class="sub">
+              Projets réalisés
+              <span class="kicker" style="margin-left: 8px"
+                >clique sur une ligne pour la fiche</span
+              >
+            </div>
+            <div class="rows" id="rows-projets"></div>
+          </div>
         </div>
-    </div>
 
-    <!-- ================= 4. SCÈNE PRINCIPALE DU SETUP GAMING ================= -->
-    <main class="flex-1 flex items-center justify-center px-2 sm:px-5 py-2 relative overflow-hidden">
-        <div id="roomContainer" class="w-full max-w-[1380px] mx-auto relative">
-            <svg id="gamingSetupSvg" viewBox="0 0 1400 760" class="w-full h-auto rounded-[6px] border border-pink-400/25 bg-[#1b0f29] shadow-2xl" role="img" aria-label="Setup gaming interactif d'Alanice Wisatzke">
-                <defs>
-                    <linearGradient id="wallGrad" x1="0" y1="0" x2="0" y2="1">
-                        <stop offset="0%" stop-color="#1a0d26"/>
-                        <stop offset="55%" stop-color="#2c1640"/>
-                        <stop offset="100%" stop-color="#3f1f57"/>
-                    </linearGradient>
-
-                    <radialGradient id="ambientPinkGlow" cx="50%" cy="42%" r="55%">
-                        <stop offset="0%" stop-color="#ff6ec7" stop-opacity="0.22"/>
-                        <stop offset="55%" stop-color="#c084fc" stop-opacity="0.1"/>
-                        <stop offset="100%" stop-color="#1b0e29" stop-opacity="0"/>
-                    </radialGradient>
-
-                    <linearGradient id="deskTopGrad" x1="0" y1="0" x2="1" y2="0">
-                        <stop offset="0%" stop-color="#f9d8ea"/>
-                        <stop offset="50%" stop-color="#fff0f7"/>
-                        <stop offset="100%" stop-color="#f3d4f8"/>
-                    </linearGradient>
-
-                    <linearGradient id="deskFrontGrad" x1="0" y1="0" x2="0" y2="1">
-                        <stop offset="0%" stop-color="#f472b6"/>
-                        <stop offset="100%" stop-color="#be185d"/>
-                    </linearGradient>
-
-                    <linearGradient id="deskMatGrad" x1="0" y1="0" x2="1" y2="1">
-                        <stop offset="0%" stop-color="#fbcfe8"/>
-                        <stop offset="50%" stop-color="#e9d5ff"/>
-                        <stop offset="100%" stop-color="#f5d0fe"/>
-                    </linearGradient>
-
-                    <linearGradient id="pcCaseGlass" x1="0" y1="0" x2="1" y2="1">
-                        <stop offset="0%" stop-color="#ff85d0" stop-opacity="0.22"/>
-                        <stop offset="50%" stop-color="#c084fc" stop-opacity="0.14"/>
-                        <stop offset="100%" stop-color="#67e8f9" stop-opacity="0.2"/>
-                    </linearGradient>
-
-                    <linearGradient id="screenMainBg" x1="0" y1="0" x2="1" y2="1">
-                        <stop offset="0%" stop-color="#28123d"/>
-                        <stop offset="100%" stop-color="#160a24"/>
-                    </linearGradient>
-
-                    <linearGradient id="screenVertBg" x1="0" y1="0" x2="0" y2="1">
-                        <stop offset="0%" stop-color="#140c24"/>
-                        <stop offset="100%" stop-color="#24133d"/>
-                    </linearGradient>
-
-                    <filter id="neonGlow" x="-30%" y="-30%" width="160%" height="160%">
-                        <feGaussianBlur stdDeviation="3.5" result="blur"/>
-                        <feMerge>
-                            <feMergeNode in="blur"/>
-                            <feMergeNode in="SourceGraphic"/>
-                        </feMerge>
-                    </filter>
-
-                    <filter id="softShadow" x="-15%" y="-15%" width="130%" height="130%">
-                        <feDropShadow dx="0" dy="6" stdDeviation="6" flood-color="#10041c" flood-opacity="0.5"/>
-                    </filter>
-
-                    <clipPath id="mainScreenClip">
-                        <rect x="444" y="218" width="442" height="248" rx="6"/>
-                    </clipPath>
-
-                    <clipPath id="vertScreenClip">
-                        <rect x="246" y="182" width="156" height="278" rx="5"/>
-                    </clipPath>
-
-                    <clipPath id="pcWindowClip">
-                        <rect x="975" y="198" width="165" height="292" rx="6"/>
-                    </clipPath>
-                </defs>
-
-                <!-- ================= DÉCOR MURAL NON INTERACTIF ================= -->
-                <g class="decor-non-interactive">
-                    <rect x="0" y="0" width="1400" height="760" fill="url(#wallGrad)"/>
-                    <rect x="0" y="0" width="1400" height="760" fill="url(#ambientPinkGlow)"/>
-
-                    <!-- Panneaux muraux géométriques pastel -->
-                    <g opacity="0.42">
-                        <polygon points="110,120 135,105 160,120 160,148 135,163 110,148" fill="#4c286e" stroke="#f472b6" stroke-width="1.2"/>
-                        <polygon points="164,120 189,105 214,120 214,148 189,163 164,148" fill="#6b328a" stroke="#c084fc" stroke-width="1.2"/>
-                        <polygon points="137,166 162,151 187,166 187,194 162,209 137,194" fill="#83388e" stroke="#f9a8d4" stroke-width="1.2"/>
-                        <polygon points="83,166 108,151 133,166 133,194 108,209 83,194" fill="#3e2059" stroke="#e879f9" stroke-width="1.2"/>
-
-                        <polygon points="1210,140 1235,125 1260,140 1260,168 1235,183 1210,168" fill="#5e2a7d" stroke="#f472b6" stroke-width="1.2"/>
-                        <polygon points="1264,140 1289,125 1314,140 1314,168 1289,183 1264,168" fill="#432061" stroke="#c084fc" stroke-width="1.2"/>
-                        <polygon points="1237,186 1262,171 1287,186 1287,214 1262,229 1237,214" fill="#7c3387" stroke="#f9a8d4" stroke-width="1.2"/>
-                    </g>
-
-                    <!-- Étagère murale supérieure (support visuel) -->
-                    <g filter="url(#softShadow)">
-                        <rect x="470" y="92" width="420" height="12" rx="3" fill="#fce7f3"/>
-                        <rect x="470" y="101" width="420" height="5" rx="2" fill="#f472b6"/>
-                        <!-- Livres -->
-                        <rect x="495" y="46" width="14" height="46" rx="2" fill="#f9a8d4"/>
-                        <rect x="511" y="52" width="14" height="40" rx="2" fill="#d8b4fe"/>
-                        <rect x="527" y="42" width="16" height="50" rx="2" fill="#fbcfe8"/>
-                        <rect x="546" y="55" width="13" height="37" rx="2" fill="#a5f3fc" transform="rotate(-8 546 92)"/>
-
-                        <!-- Plante tombante -->
-                        <path d="M825,62 L855,62 L850,92 L830,92 Z" fill="#f472b6"/>
-                        <circle cx="832" cy="56" r="10" fill="#6ee7b7"/>
-                        <circle cx="846" cy="54" r="11" fill="#34d399"/>
-                        <circle cx="855" cy="64" r="8" fill="#a7f3d0"/>
-                        <path d="M852,72 Q865,95 858,125" stroke="#34d399" stroke-width="3.5" fill="none" stroke-linecap="round"/>
-                        <circle cx="860" cy="105" r="4.5" fill="#6ee7b7"/>
-                        <circle cx="858" cy="124" r="4.5" fill="#34d399"/>
-
-                        <!-- Figurine chat stylisée -->
-                        <g transform="translate(620, 44)">
-                            <ellipse cx="20" cy="32" rx="16" ry="16" fill="#fff1f2"/>
-                            <circle cx="20" cy="16" r="13" fill="#fff1f2"/>
-                            <polygon points="9,8 12,-2 18,6" fill="#fda4af"/>
-                            <polygon points="31,8 28,-2 22,6" fill="#fda4af"/>
-                            <circle cx="15" cy="15" r="1.8" fill="#4c1d95"/>
-                            <circle cx="25" cy="15" r="1.8" fill="#4c1d95"/>
-                            <ellipse cx="20" cy="19" rx="2.2" ry="1.4" fill="#fb7185"/>
-                            <rect x="13" y="25" width="14" height="3.5" rx="1.5" fill="#f43f5e"/>
-                            <circle cx="20" cy="28.5" r="2.8" fill="#fde047"/>
-                        </g>
-                    </g>
-
-                    <!-- Néon mural personnalisé "Alanice" -->
-                    <g class="neon-sign-text" transform="translate(575, 130)">
-                        <rect x="0" y="0" width="210" height="50" rx="6" fill="rgba(255, 110, 199, 0.07)" stroke="#ff6ec7" stroke-width="2" filter="url(#neonGlow)"/>
-                        <text x="105" y="33" text-anchor="middle" font-family="'Cormorant Garamond', serif" font-size="29" font-weight="700" fill="#ffd6f0" stroke="#ff3ea5" stroke-width="0.6" letter-spacing="3">
-                            ALANICE
-                        </text>
-                    </g>
-
-                    <!-- Guirlande lumineuse LED en haut -->
-                    <g>
-                        <path d="M0,18 Q230,68 460,22 Q700,72 940,22 Q1170,68 1400,18" fill="none" stroke="#f9a8d4" stroke-width="1.6" opacity="0.55"/>
-                        <circle class="fairy-bulb" cx="95" cy="36" r="4.5" fill="#fde047" style="animation-delay: 0.1s"/>
-                        <circle class="fairy-bulb" cx="215" cy="48" r="5" fill="#ff85d0" style="animation-delay: 0.6s"/>
-                        <circle class="fairy-bulb" cx="340" cy="40" r="4.5" fill="#a5f3fc" style="animation-delay: 1.1s"/>
-                        <circle class="fairy-bulb" cx="460" cy="23" r="5" fill="#fde047" style="animation-delay: 0.4s"/>
-                        <circle class="fairy-bulb" cx="585" cy="44" r="4.5" fill="#ff85d0" style="animation-delay: 1.4s"/>
-                        <circle class="fairy-bulb" cx="705" cy="48" r="5" fill="#d8b4fe" style="animation-delay: 0.8s"/>
-                        <circle class="fairy-bulb" cx="830" cy="40" r="4.5" fill="#fde047" style="animation-delay: 1.7s"/>
-                        <circle class="fairy-bulb" cx="950" cy="24" r="5" fill="#ff85d0" style="animation-delay: 0.3s"/>
-                        <circle class="fairy-bulb" cx="1080" cy="44" r="4.5" fill="#a5f3fc" style="animation-delay: 1.2s"/>
-                        <circle class="fairy-bulb" cx="1215" cy="44" r="5" fill="#fde047" style="animation-delay: 0.9s"/>
-                        <circle class="fairy-bulb" cx="1330" cy="30" r="4.5" fill="#ff85d0" style="animation-delay: 1.5s"/>
-                    </g>
-
-                    <!-- Pieds du bureau & Structure du caisson -->
-                    <rect x="130" y="555" width="34" height="205" rx="3" fill="#f9a8d4"/>
-                    <rect x="1236" y="555" width="34" height="205" rx="3" fill="#f9a8d4"/>
-                    <rect x="172" y="562" width="188" height="198" rx="4" fill="#fce7f3" stroke="#f472b6" stroke-width="2" filter="url(#softShadow)"/>
-
-                    <!-- Plateau du bureau -->
-                    <g filter="url(#softShadow)">
-                        <polygon points="95,500 1305,500 1355,546 45,546" fill="url(#deskTopGrad)"/>
-                        <rect x="45" y="544" width="1310" height="18" rx="3" fill="url(#deskFrontGrad)"/>
-                        <line x1="65" y1="562" x2="1335" y2="562" stroke="#ff6ec7" stroke-width="3.5" filter="url(#neonGlow)"/>
-                    </g>
-
-                    <!-- Tapis de souris XXL -->
-                    <g>
-                        <polygon points="340,506 955,506 985,540 310,540" fill="url(#deskMatGrad)" stroke="#f472b6" stroke-width="1.5"/>
-                        <circle cx="365" cy="526" r="8" fill="#ffffff" opacity="0.6"/>
-                        <circle cx="375" cy="524" r="10" fill="#ffffff" opacity="0.6"/>
-                        <circle cx="386" cy="527" r="7" fill="#ffffff" opacity="0.6"/>
-                        <circle cx="920" cy="524" r="9" fill="#ffffff" opacity="0.6"/>
-                        <circle cx="932" cy="522" r="11" fill="#ffffff" opacity="0.6"/>
-                        <circle cx="944" cy="525" r="8" fill="#ffffff" opacity="0.6"/>
-                    </g>
-
-                    <!-- Clavier mécanique rose rétroéclairé RGB (décoratif) -->
-                    <g transform="translate(475, 510)">
-                        <polygon points="10,0 320,0 332,25 -2,25" fill="#fff1f2" stroke="#f472b6" stroke-width="1.8"/>
-                        <polygon points="12,3 318,3 328,22 2,22" fill="#ff6ec7" opacity="0.42"/>
-                        <g fill="#fce7f3" stroke="#f9a8d4" stroke-width="0.7">
-                            <rect x="16" y="4" width="14" height="4" rx="1"/>
-                            <rect x="33" y="4" width="14" height="4" rx="1"/>
-                            <rect x="50" y="4" width="14" height="4" rx="1"/>
-                            <rect x="67" y="4" width="14" height="4" rx="1"/>
-                            <rect x="84" y="4" width="14" height="4" rx="1"/>
-                            <rect x="101" y="4" width="14" height="4" rx="1"/>
-                            <rect x="118" y="4" width="14" height="4" rx="1"/>
-                            <rect x="135" y="4" width="14" height="4" rx="1"/>
-                            <rect x="152" y="4" width="14" height="4" rx="1"/>
-                            <rect x="169" y="4" width="14" height="4" rx="1"/>
-                            <rect x="186" y="4" width="14" height="4" rx="1"/>
-                            <rect x="203" y="4" width="14" height="4" rx="1"/>
-                            <rect x="220" y="4" width="14" height="4" rx="1"/>
-                            <rect x="237" y="4" width="14" height="4" rx="1"/>
-                            <rect x="254" y="4" width="14" height="4" rx="1"/>
-                            <rect x="275" y="4" width="38" height="4" rx="1" fill="#f9a8d4"/>
-
-                            <rect x="12" y="10" width="22" height="4" rx="1" fill="#f9a8d4"/>
-                            <rect x="37" y="10" width="16" height="4" rx="1"/>
-                            <rect x="56" y="10" width="16" height="4" rx="1"/>
-                            <rect x="75" y="10" width="16" height="4" rx="1"/>
-                            <rect x="94" y="10" width="16" height="4" rx="1"/>
-                            <rect x="113" y="10" width="16" height="4" rx="1"/>
-                            <rect x="132" y="10" width="16" height="4" rx="1"/>
-                            <rect x="151" y="10" width="16" height="4" rx="1"/>
-                            <rect x="170" y="10" width="16" height="4" rx="1"/>
-                            <rect x="189" y="10" width="16" height="4" rx="1"/>
-                            <rect x="208" y="10" width="16" height="4" rx="1"/>
-                            <rect x="227" y="10" width="16" height="4" rx="1"/>
-                            <rect x="246" y="10" width="30" height="4" rx="1" fill="#e9d5ff"/>
-                            <rect x="280" y="10" width="36" height="4" rx="1"/>
-
-                            <rect x="8" y="16" width="24" height="5" rx="1" fill="#e9d5ff"/>
-                            <rect x="36" y="16" width="22" height="5" rx="1"/>
-                            <rect x="62" y="16" width="22" height="5" rx="1"/>
-                            <rect x="88" y="16" width="128" height="5" rx="1.5" fill="#f472b6"/>
-                            <rect x="220" y="16" width="22" height="5" rx="1"/>
-                            <rect x="246" y="16" width="22" height="5" rx="1"/>
-                            <rect x="272" y="16" width="46" height="5" rx="1" fill="#e9d5ff"/>
-                        </g>
-                    </g>
-
-                    <!-- Souris gaming sans fil rose pastel (décoratif) -->
-                    <g transform="translate(845, 513)">
-                        <ellipse cx="22" cy="11" rx="20" ry="10" fill="#fff1f2" stroke="#f472b6" stroke-width="1.8"/>
-                        <path d="M16,2 L16,11 M2,11 L24,11" stroke="#f9a8d4" stroke-width="1.4"/>
-                        <rect x="11" y="8" width="6" height="3" rx="1.5" fill="#ff6ec7"/>
-                    </g>
-
-                    <!-- Casque audio épuré sur support (décoratif) -->
-                    <g transform="translate(914, 382)">
-                        <rect x="18" y="25" width="6" height="96" rx="2" fill="#f9a8d4"/>
-                        <ellipse cx="21" cy="121" rx="20" ry="6" fill="#f472b6"/>
-                        <path d="M2,48 C2,16 40,16 40,48" fill="none" stroke="#fff1f2" stroke-width="6.5" stroke-linecap="round"/>
-                        <path d="M6,42 C6,21 36,21 36,42" fill="none" stroke="#f472b6" stroke-width="2.5" stroke-linecap="round"/>
-                        <ellipse cx="3" cy="52" rx="7" ry="13" fill="#fce7f3" stroke="#ff6ec7" stroke-width="2.2"/>
-                        <ellipse cx="39" cy="52" rx="7" ry="13" fill="#fce7f3" stroke="#ff6ec7" stroke-width="2.2"/>
-                        <circle cx="3" cy="52" r="3" fill="#c084fc"/>
-                        <circle cx="39" cy="52" r="3" fill="#c084fc"/>
-                    </g>
-
-                    <!-- Petite plante succulente décorative tout à droite -->
-                    <g transform="translate(1302, 462)">
-                        <polygon points="4,18 32,18 28,42 8,42" fill="#f9a8d4" stroke="#ec4899" stroke-width="1.8"/>
-                        <ellipse cx="18" cy="14" rx="6" ry="11" fill="#34d399"/>
-                        <ellipse cx="10" cy="16" rx="5" ry="9" fill="#6ee7b7" transform="rotate(-25 10 16)"/>
-                        <ellipse cx="26" cy="16" rx="5" ry="9" fill="#6ee7b7" transform="rotate(25 26 16)"/>
-                    </g>
-                </g>
-
-                <!-- ================= OBJETS INTERACTIFS (100% CLIQUABLES) ================= -->
-
-                <!-- 1. LAMPE GLOBE ÉTOILE SUR L'ÉTAGÈRE -> PROJECTION FUTUR -->
-                <g class="hotspot" data-key="future" tabindex="0" role="button" aria-label="Projection Futur - Lampe Globe Étoile">
-                    <rect x="720" y="24" width="70" height="70" fill="transparent"/>
-                    <g transform="translate(730, 32)">
-                        <path d="M8,48 L42,48 L38,60 L12,60 Z" fill="#f472b6" stroke="#fff1f2" stroke-width="1.5"/>
-                        <circle cx="25" cy="26" r="23" fill="rgba(192, 132, 252, 0.42)" stroke="#f9a8d4" stroke-width="2.2"/>
-                        <polygon points="25,9 29,19 39.5,19.5 31,26.5 34,36.5 25,30.5 16,36.5 19,26.5 10.5,19.5 21,19" fill="#fde047" filter="url(#neonGlow)"/>
-                        <circle cx="16" cy="15" r="2" fill="#ffffff"/>
-                        <circle cx="34" cy="14" r="1.8" fill="#ff85d0"/>
-                    </g>
-                </g>
-
-                <!-- 2. AFFICHE & VINYLE MURAL -> GAÏA FESTIVAL -->
-                <g class="hotspot" data-key="gaia" tabindex="0" role="button" aria-label="Projet Gaïa Festival - Affiche murale">
-                    <rect x="70" y="212" width="150" height="175" fill="transparent"/>
-                    <g filter="url(#softShadow)">
-                        <rect x="76" y="218" width="124" height="162" rx="4" fill="#fff1f2" stroke="#f472b6" stroke-width="3"/>
-                        <rect x="85" y="227" width="106" height="144" rx="2" fill="#1e293b"/>
-                        <circle cx="138" cy="276" r="28" fill="#fde047" opacity="0.9"/>
-                        <path d="M85,322 Q115,295 142,318 T191,310 L191,371 L85,371 Z" fill="#10b981"/>
-                        <path d="M85,338 Q125,318 191,334 L191,371 L85,371 Z" fill="#059669"/>
-                        <text x="138" y="250" text-anchor="middle" font-family="'Cormorant Garamond', serif" font-size="15" font-weight="700" fill="#fef08a" letter-spacing="2">GAÏA</text>
-                        <text x="138" y="357" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="8" font-weight="600" fill="#ecfdf5">ECO FESTIVAL</text>
-                    </g>
-                    <g transform="translate(182, 345)">
-                        <circle cx="0" cy="0" r="34" fill="#1f122b" stroke="#f472b6" stroke-width="2.2"/>
-                        <circle cx="0" cy="0" r="25" fill="none" stroke="#c084fc" stroke-width="0.8" opacity="0.5"/>
-                        <circle cx="0" cy="0" r="19" fill="none" stroke="#f9a8d4" stroke-width="0.8" opacity="0.5"/>
-                        <circle cx="0" cy="0" r="11" fill="#ff85d0"/>
-                        <circle cx="0" cy="0" r="3.5" fill="#fff1f2"/>
-                    </g>
-                </g>
-
-                <!-- 3. MONITEUR VERTICAL SECONDAIRE -> INFRASTRUCTURE RÉSEAU LINUX -->
-                <g class="hotspot" data-key="network" tabindex="0" role="button" aria-label="Projet Infrastructure Réseau Linux IPv4/IPv6 - Moniteur vertical">
-                    <rect x="314" y="455" width="20" height="50" rx="3" fill="#f9a8d4"/>
-                    <ellipse cx="324" cy="504" rx="34" ry="7" fill="#f472b6"/>
-                    <g filter="url(#softShadow)">
-                        <rect x="236" y="172" width="176" height="298" rx="6" fill="#fff1f2" stroke="#f472b6" stroke-width="3.5"/>
-                        <rect x="246" y="182" width="156" height="278" rx="4" fill="url(#screenVertBg)"/>
-                    </g>
-                    <g clip-path="url(#vertScreenClip)">
-                        <rect x="246" y="182" width="156" height="22" fill="#3b1d5e"/>
-                        <circle cx="258" cy="193" r="3.5" fill="#ff6ec7"/>
-                        <circle cx="269" cy="193" r="3.5" fill="#fde047"/>
-                        <circle cx="280" cy="193" r="3.5" fill="#6ee7b7"/>
-                        <text x="335" y="196" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="8" fill="#f5d0fe">root@router-ipv6:~</text>
-
-                        <text x="254" y="218" font-family="'JetBrains Mono', monospace" font-size="8" fill="#6ee7b7">$ ip -6 addr show</text>
-                        <text x="254" y="232" font-family="'JetBrains Mono', monospace" font-size="7.5" fill="#e9d5ff">eth0: 2001:db8:10::1/64</text>
-                        <text x="254" y="245" font-family="'JetBrains Mono', monospace" font-size="7.5" fill="#f9a8d4">eth1: 192.168.10.254/24</text>
-                        <text x="254" y="262" font-family="'JetBrains Mono', monospace" font-size="8" fill="#6ee7b7">$ nft list ruleset</text>
-                        <text x="254" y="275" font-family="'JetBrains Mono', monospace" font-size="7.5" fill="#93c5fd">table inet filter {</text>
-                        <text x="262" y="287" font-family="'JetBrains Mono', monospace" font-size="7.5" fill="#fde047">chain forward { accept }</text>
-                        <text x="254" y="299" font-family="'JetBrains Mono', monospace" font-size="7.5" fill="#93c5fd">}</text>
-
-                        <rect x="256" y="314" width="136" height="132" rx="4" fill="rgba(255,255,255,0.05)" stroke="#c084fc" stroke-width="1"/>
-                        <line x1="324" y1="342" x2="286" y2="392" stroke="#ff6ec7" stroke-width="2"/>
-                        <line x1="324" y1="342" x2="362" y2="392" stroke="#67e8f9" stroke-width="2"/>
-                        <line x1="286" y1="392" x2="362" y2="392" stroke="#c084fc" stroke-width="2" stroke-dasharray="3,2"/>
-
-                        <circle cx="324" cy="342" r="14" fill="#ec4899" stroke="#fff" stroke-width="1.5"/>
-                        <text x="324" y="345" text-anchor="middle" font-size="8" font-weight="bold" fill="#fff">R1</text>
-
-                        <circle cx="286" cy="396" r="13" fill="#8b5cf6" stroke="#fff" stroke-width="1.5"/>
-                        <text x="286" y="399" text-anchor="middle" font-size="8" font-weight="bold" fill="#fff">R2</text>
-
-                        <circle cx="362" cy="396" r="13" fill="#06b6d4" stroke="#fff" stroke-width="1.5"/>
-                        <text x="362" y="399" text-anchor="middle" font-size="8" font-weight="bold" fill="#fff">DNS</text>
-
-                        <text x="324" y="434" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="7.5" fill="#fbcfe8">DHCP • DNS • NFTABLES</text>
-                    </g>
-                </g>
-
-                <!-- 4. ÉCRAN PRINCIPAL INCURVÉ -> SITE COMMUNAUTAIRE SO LA LUNE -->
-                <g class="hotspot" data-key="solalune" tabindex="0" role="button" aria-label="Projet Site Communautaire So La Lune - Écran principal">
-                    <polygon points="650,474 680,474 692,504 638,504" fill="#fce7f3" stroke="#f472b6" stroke-width="2"/>
-                    <polygon points="595,502 735,502 745,508 585,508" fill="#f472b6"/>
-                    <g filter="url(#softShadow)">
-                        <rect x="432" y="206" width="466" height="272" rx="8" fill="#fff1f2" stroke="#f472b6" stroke-width="4"/>
-                        <rect x="444" y="218" width="442" height="248" rx="4" fill="url(#screenMainBg)"/>
-                    </g>
-                    <g clip-path="url(#mainScreenClip)">
-                        <rect x="444" y="218" width="442" height="30" fill="#32164d"/>
-                        <circle cx="462" cy="233" r="5" fill="#ff6ec7"/>
-                        <text x="476" y="237" font-family="'Plus Jakarta Sans', sans-serif" font-size="11" font-weight="700" fill="#fdf2f8" letter-spacing="1">SO LA LUNE // FAN CLUB</text>
-                        <rect x="745" y="225" width="58" height="16" rx="3" fill="#ec4899"/>
-                        <text x="774" y="236" text-anchor="middle" font-size="8.5" font-weight="700" fill="#fff">Tierlist</text>
-                        <rect x="810" y="225" width="62" height="16" rx="3" fill="#8b5cf6"/>
-                        <text x="841" y="236" text-anchor="middle" font-size="8.5" font-weight="700" fill="#fff">Mini-Jeux</text>
-
-                        <rect x="458" y="258" width="414" height="68" rx="4" fill="rgba(236, 72, 153, 0.2)" stroke="#f472b6" stroke-width="1"/>
-                        <circle cx="496" cy="292" r="22" fill="#fde047"/>
-                        <circle cx="504" cy="287" r="18" fill="#2d1445"/>
-                        <text x="534" y="286" font-family="'Cormorant Garamond', serif" font-size="17" font-weight="700" fill="#fce7f3">L'Univers Musical de So La Lune</text>
-                        <text x="534" y="305" font-size="9.5" fill="#f9a8d4">Actualités, Discographie, Tierlist Interactive &amp; Quiz PHP/HTML/CSS</text>
-
-                        <g transform="translate(458, 338)">
-                            <rect x="0" y="0" width="32" height="28" rx="3" fill="#fb7185"/>
-                            <text x="16" y="19" text-anchor="middle" font-weight="800" font-size="13" fill="#fff">S</text>
-                            <rect x="38" y="0" width="230" height="28" rx="3" fill="rgba(255,255,255,0.08)"/>
-                            <rect x="44" y="4" width="56" height="20" rx="2" fill="#f472b6"/>
-                            <text x="72" y="17" text-anchor="middle" font-size="8" font-weight="700" fill="#fff">Fissure de vie</text>
-                            <rect x="106" y="4" width="56" height="20" rx="2" fill="#c084fc"/>
-                            <text x="134" y="17" text-anchor="middle" font-size="8" font-weight="700" fill="#fff">Tsuki</text>
-                            <rect x="168" y="4" width="56" height="20" rx="2" fill="#60a5fa"/>
-                            <text x="196" y="17" text-anchor="middle" font-size="8" font-weight="700" fill="#fff">Rodéo</text>
-
-                            <rect x="0" y="35" width="32" height="28" rx="3" fill="#fbbf24"/>
-                            <text x="16" y="54" text-anchor="middle" font-weight="800" font-size="13" fill="#fff">A</text>
-                            <rect x="38" y="35" width="230" height="28" rx="3" fill="rgba(255,255,255,0.08)"/>
-                            <rect x="44" y="39" width="64" height="20" rx="2" fill="#34d399"/>
-                            <text x="76" y="52" text-anchor="middle" font-size="8" font-weight="700" fill="#fff">L'enfant de la pluie</text>
-                            <rect x="114" y="39" width="54" height="20" rx="2" fill="#f9a8d4"/>
-                            <text x="141" y="52" text-anchor="middle" font-size="8" font-weight="700" fill="#4c1d95">Nouveau</text>
-
-                            <rect x="0" y="70" width="32" height="28" rx="3" fill="#38bdf8"/>
-                            <text x="16" y="89" text-anchor="middle" font-weight="800" font-size="13" fill="#fff">B</text>
-                            <rect x="38" y="70" width="230" height="28" rx="3" fill="rgba(255,255,255,0.08)"/>
-                            <rect x="44" y="74" width="58" height="20" rx="2" fill="#a78bfa"/>
-                            <text x="73" y="87" text-anchor="middle" font-size="8" font-weight="700" fill="#fff">Orage</text>
-                        </g>
-
-                        <g transform="translate(740, 338)">
-                            <rect x="0" y="0" width="132" height="98" rx="4" fill="rgba(192, 132, 252, 0.2)" stroke="#c084fc" stroke-width="1"/>
-                            <text x="66" y="36" text-anchor="middle" font-weight="700" font-size="10.5" fill="#fdf2f8">Blindtest &amp; Quiz</text>
-                            <text x="66" y="54" text-anchor="middle" font-size="8.5" fill="#e9d5ff">Score communautaire</text>
-                            <rect x="26" y="68" width="80" height="18" rx="3" fill="#ff6ec7"/>
-                            <text x="66" y="80" text-anchor="middle" font-size="8.5" font-weight="700" fill="#fff">Explorer</text>
-                        </g>
-                    </g>
-                </g>
-
-                <!-- 5. TOUR PC VITRÉE RGB -> FRACTALENS JAVA -->
-                <g class="hotspot" data-key="fractalens" tabindex="0" role="button" aria-label="Projet Fractalens Java - Tour PC RGB">
-                    <g filter="url(#softShadow)">
-                        <rect x="960" y="180" width="195" height="324" rx="6" fill="#fff1f2" stroke="#f472b6" stroke-width="3.5"/>
-                        <rect x="975" y="198" width="165" height="292" rx="4" fill="#1e102e"/>
-                        <rect x="975" y="198" width="165" height="292" rx="4" fill="url(#pcCaseGlass)"/>
-                    </g>
-                    <g clip-path="url(#pcWindowClip)">
-                        <g transform="translate(1112, 238)">
-                            <circle cx="0" cy="0" r="22" fill="#2a1540" stroke="#ff6ec7" stroke-width="2.5"/>
-                            <g class="fan-spin">
-                                <path d="M0,-18 L4,-4 L18,0 L4,4 L0,18 L-4,4 L-18,0 L-4,-4 Z" fill="#f9a8d4"/>
-                            </g>
-                            <circle cx="0" cy="0" r="6" fill="#ff6ec7"/>
-                        </g>
-                        <g transform="translate(1112, 294)">
-                            <circle cx="0" cy="0" r="22" fill="#2a1540" stroke="#c084fc" stroke-width="2.5"/>
-                            <g class="fan-spin">
-                                <path d="M0,-18 L4,-4 L18,0 L4,4 L0,18 L-4,4 L-18,0 L-4,-4 Z" fill="#e9d5ff"/>
-                            </g>
-                            <circle cx="0" cy="0" r="6" fill="#c084fc"/>
-                        </g>
-                        <g transform="translate(1112, 350)">
-                            <circle cx="0" cy="0" r="22" fill="#2a1540" stroke="#67e8f9" stroke-width="2.5"/>
-                            <g class="fan-spin">
-                                <path d="M0,-18 L4,-4 L18,0 L4,4 L0,18 L-4,4 L-18,0 L-4,-4 Z" fill="#a5f3fc"/>
-                            </g>
-                            <circle cx="0" cy="0" r="6" fill="#67e8f9"/>
-                        </g>
-
-                        <g transform="translate(1030, 275)">
-                            <circle cx="0" cy="0" r="30" fill="#140821" stroke="#ff6ec7" stroke-width="3" filter="url(#neonGlow)"/>
-                            <circle cx="0" cy="0" r="12" fill="#ff6ec7"/>
-                            <circle cx="-13" cy="0" r="6" fill="#c084fc"/>
-                            <circle cx="0" cy="-13" r="5" fill="#67e8f9"/>
-                            <circle cx="0" cy="13" r="5" fill="#67e8f9"/>
-                            <circle cx="12" cy="0" r="4" fill="#fde047"/>
-                            <circle cx="-18" cy="-8" r="3" fill="#f9a8d4"/>
-                            <circle cx="-18" cy="8" r="3" fill="#f9a8d4"/>
-                        </g>
-
-                        <path d="M1030,245 Q1055,212 1085,220" fill="none" stroke="#f9a8d4" stroke-width="4.5" stroke-linecap="round"/>
-                        <path d="M1045,250 Q1065,222 1090,232" fill="none" stroke="#c084fc" stroke-width="4.5" stroke-linecap="round"/>
-
-                        <rect x="984" y="346" width="102" height="26" rx="3" fill="#fce7f3" stroke="#f472b6" stroke-width="1.8"/>
-                        <line x1="990" y1="359" x2="1080" y2="359" stroke="#ff6ec7" stroke-width="2.5" filter="url(#neonGlow)"/>
-                        <text x="1035" y="355" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="6.8" font-weight="bold" fill="#831843">RTX FRACTAL</text>
-
-                        <rect x="975" y="425" width="165" height="65" fill="#fce7f3"/>
-                        <text x="1057" y="456" text-anchor="middle" font-family="'Cormorant Garamond', serif" font-size="15" font-weight="700" fill="#db2777" letter-spacing="1.5">FRACTALENS</text>
-                        <text x="1057" y="472" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="8" fill="#701a75">Java • Design Patterns</text>
-                    </g>
-                </g>
-
-                <!-- 6. MINI BORNE D'ARCADE & MANETTE -> SPACE INVADERS JAVAFX -->
-                <g class="hotspot" data-key="spaceinvaders" tabindex="0" role="button" aria-label="Projet Space Invaders JavaFX - Borne d'arcade">
-                    <rect x="82" y="392" width="182" height="122" fill="transparent"/>
-                    <g transform="translate(88, 396)" filter="url(#softShadow)">
-                        <path d="M18,0 L92,0 L102,24 L96,108 L14,108 L8,24 Z" fill="#fbcfe8" stroke="#ec4899" stroke-width="2.5"/>
-                        <rect x="22" y="6" width="66" height="14" rx="2" fill="#4c1d95"/>
-                        <text x="55" y="16" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="8" font-weight="700" fill="#fde047">INVADERS FX</text>
-                        <rect x="20" y="25" width="70" height="46" rx="3" fill="#130722" stroke="#f472b6" stroke-width="1.8"/>
-                        <rect x="30" y="33" width="10" height="7" rx="1" fill="#ff6ec7"/>
-                        <rect x="50" y="33" width="10" height="7" rx="1" fill="#67e8f9"/>
-                        <rect x="70" y="33" width="10" height="7" rx="1" fill="#c084fc"/>
-                        <rect x="54" y="46" width="2.5" height="8" fill="#fde047"/>
-                        <polygon points="55,58 48,66 62,66" fill="#fff1f2"/>
-
-                        <polygon points="14,73 96,73 102,88 8,88" fill="#f472b6"/>
-                        <line x1="30" y1="80" x2="30" y2="71" stroke="#fff" stroke-width="2.2"/>
-                        <circle cx="30" cy="70" r="4" fill="#fde047"/>
-                        <circle cx="64" cy="79" r="3" fill="#67e8f9"/>
-                        <circle cx="75" cy="77" r="3" fill="#fde047"/>
-                        <circle cx="85" cy="80" r="3" fill="#fff1f2"/>
-                    </g>
-
-                    <g transform="translate(202, 488)">
-                        <path d="M12,6 C20,2 42,2 50,6 L58,20 C60,25 53,28 48,23 L41,17 L21,17 L14,23 C9,28 2,25 4,20 Z" fill="#fff1f2" stroke="#ec4899" stroke-width="1.8"/>
-                        <circle cx="18" cy="11" r="2.2" fill="#f472b6"/>
-                        <circle cx="44" cy="9" r="1.6" fill="#67e8f9"/>
-                        <circle cx="48" cy="12" r="1.6" fill="#ff6ec7"/>
-                        <circle cx="40" cy="12" r="1.6" fill="#fde047"/>
-                    </g>
-                </g>
-
-                <!-- 7. TABLETTE GRAPHIQUE & STYLET -> CABINET MÉDICAL -->
-                <g class="hotspot" data-key="medical" tabindex="0" role="button" aria-label="Projet Application Cabinet Médical - Tablette">
-                    <rect x="334" y="462" width="148" height="46" fill="transparent"/>
-                    <g transform="translate(338, 466)" filter="url(#softShadow)">
-                        <polygon points="12,0 112,0 124,38 0,38" fill="#fff1f2" stroke="#c084fc" stroke-width="2.2"/>
-                        <polygon points="18,4 106,4 115,34 9,34" fill="#f3e8ff"/>
-                        <rect x="25" y="11" width="14" height="5" rx="1" fill="#ec4899"/>
-                        <rect x="29.5" y="6.5" width="5" height="14" rx="1" fill="#ec4899"/>
-                        <line x1="48" y1="12" x2="96" y2="12" stroke="#a855f7" stroke-width="2.2" stroke-linecap="round"/>
-                        <line x1="48" y1="20" x2="84" y2="20" stroke="#f472b6" stroke-width="2.2" stroke-linecap="round"/>
-                        <line x1="48" y1="27" x2="92" y2="27" stroke="#c084fc" stroke-width="1.8" stroke-linecap="round"/>
-                        <line x1="126" y1="34" x2="138" y2="4" stroke="#ec4899" stroke-width="3.5" stroke-linecap="round"/>
-                        <circle cx="138" cy="4" r="1.8" fill="#fff"/>
-                    </g>
-                </g>
-
-                <!-- 8. CLASSEUR PORTFOLIO -> CV INTERACTIF -->
-                <g class="hotspot" data-key="cv" tabindex="0" role="button" aria-label="CV Interactif d'Alanice Wisatzke - Classeur sur le bureau">
-                    <rect x="962" y="503" width="124" height="36" fill="transparent"/>
-                    <g transform="translate(966, 507)" filter="url(#softShadow)">
-                        <polygon points="8,0 106,0 116,28 0,28" fill="#fce7f3" stroke="#ec4899" stroke-width="1.8"/>
-                        <polygon points="14,4 100,4 108,23 8,23" fill="#f3e8ff"/>
-                        <rect x="34" y="7" width="46" height="13" rx="2" fill="#ec4899"/>
-                        <text x="57" y="16.5" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="8.5" font-weight="700" fill="#ffffff">CV // AW</text>
-                    </g>
-                </g>
-
-                <!-- 9. PLATINE VINYLE, CARNET & FANION -> PASSIONS & CÔTÉ HUMAIN -->
-                <g class="hotspot" data-key="passions" tabindex="0" role="button" aria-label="Passions et Vie Perso - Platine vinyle et carnet">
-                    <rect x="1088" y="492" width="116" height="54" fill="transparent"/>
-                    <g transform="translate(1092, 502)" filter="url(#softShadow)">
-                        <rect x="0" y="6" width="68" height="32" rx="3" fill="#fff1f2" stroke="#f472b6" stroke-width="1.8"/>
-                        <g transform="translate(27, 22)">
-                            <circle cx="0" cy="0" r="14" fill="#1f122b" stroke="#c084fc" stroke-width="1.2"/>
-                            <g class="fan-spin">
-                                <circle cx="0" cy="0" r="9.5" fill="none" stroke="#f9a8d4" stroke-width="0.7" stroke-dasharray="4,3"/>
-                                <circle cx="0" cy="0" r="4.5" fill="#ff6ec7"/>
-                                <circle cx="0" cy="-2.2" r="1" fill="#ffffff"/>
-                            </g>
-                            <circle cx="0" cy="0" r="1.5" fill="#fff1f2"/>
-                        </g>
-                        <path d="M55,11 L55,21 L43,26" fill="none" stroke="#ec4899" stroke-width="1.8" stroke-linecap="round"/>
-                        <circle cx="55" cy="11" r="2.8" fill="#f472b6"/>
-
-                        <polygon points="62,24 96,24 102,40 56,40" fill="#fdf2f8" stroke="#a855f7" stroke-width="1.5"/>
-                        <line x1="65" y1="29" x2="90" y2="29" stroke="#d8b4fe" stroke-width="1.4"/>
-                        <line x1="63" y1="34" x2="86" y2="34" stroke="#f9a8d4" stroke-width="1.4"/>
-                        <line x1="98" y1="39" x2="108" y2="22" stroke="#fde047" stroke-width="2.8" stroke-linecap="round"/>
-
-                        <line x1="76" y1="23" x2="76" y2="-4" stroke="#fce7f3" stroke-width="2" stroke-linecap="round"/>
-                        <polygon points="77,-3 98,3 77,9" fill="#dc2626"/>
-                        <polygon points="77,1 92,3 77,6" fill="#facc15"/>
-                    </g>
-                </g>
-
-                <!-- 10. MUG & SMARTPHONE -> PROFIL & CONTACT -->
-                <g class="hotspot" data-key="about" tabindex="0" role="button" aria-label="Profil et Contact d'Alanice Wisatzke - Mug et Smartphone">
-                    <rect x="1178" y="422" width="116" height="90" fill="transparent"/>
-                    <path class="steam-path decor-non-interactive" d="M1200,446 Q1194,436 1202,426" fill="none" stroke="#fce7f3" stroke-width="2.2" stroke-linecap="round"/>
-                    <path class="steam-path decor-non-interactive" d="M1212,444 Q1218,434 1210,424" fill="none" stroke="#f9a8d4" stroke-width="2.2" stroke-linecap="round" style="animation-delay: 1s"/>
-
-                    <g transform="translate(1182, 452)" filter="url(#softShadow)">
-                        <path d="M40,10 C52,10 52,32 40,32" fill="none" stroke="#ff85d0" stroke-width="4.5" stroke-linecap="round"/>
-                        <rect x="4" y="4" width="38" height="44" rx="4" fill="#fff1f2" stroke="#f472b6" stroke-width="2.2"/>
-                        <path d="M23,32 C23,32 13,25 13,19 C13,16 16,14 19,14 C21,14 22.5,15.5 23,17 C23.5,15.5 25,14 27,14 C30,14 33,16 33,19 C33,25 23,32 23,32 Z" fill="#ff6ec7"/>
-                    </g>
-
-                    <g transform="translate(1248, 444)" filter="url(#softShadow)">
-                        <rect x="0" y="0" width="38" height="62" rx="4" fill="#fff1f2" stroke="#ec4899" stroke-width="2.2" transform="rotate(6 19 31)"/>
-                        <rect x="4" y="5" width="30" height="50" rx="2" fill="#2e1547" transform="rotate(6 19 31)"/>
-                        <circle cx="19" cy="22" r="7.5" fill="#ff85d0" transform="rotate(6 19 31)"/>
-                        <rect x="9" y="35" width="20" height="3.5" rx="1.5" fill="#f9a8d4" transform="rotate(6 19 31)"/>
-                        <rect x="11" y="42" width="16" height="5.5" rx="2" fill="#ec4899" transform="rotate(6 19 31)"/>
-                    </g>
-                </g>
-
-                <!-- 11. LES 3 TIROIRS ÉPURÉS (AUCUN TEXTE ÉCRIT SUR LES FAÇADES, ANIMATION AU SURVOL + BULLE) -->
-                <!-- Tiroir 1 (Haut) -->
-                <g class="drawer-hotspot" data-key="drawer1" tabindex="0" role="button" aria-label="Tiroir 01 - Projets à venir : Réseau, Infra et Sécurité">
-                    <rect x="183" y="574" width="166" height="53" rx="3" fill="#fbcfe8" stroke="#ec4899" stroke-width="1.6"/>
-                    <rect x="242" y="597" width="48" height="7" rx="2" fill="#ec4899"/>
-                </g>
-
-                <!-- Tiroir 2 (Milieu) -->
-                <g class="drawer-hotspot" data-key="drawer2" tabindex="0" role="button" aria-label="Tiroir 02 - Projets à venir : Gestion de Projet et Produit">
-                    <rect x="183" y="635" width="166" height="53" rx="3" fill="#f3e8ff" stroke="#a855f7" stroke-width="1.6"/>
-                    <rect x="242" y="658" width="48" height="7" rx="2" fill="#9333ea"/>
-                </g>
-
-                <!-- Tiroir 3 (Bas) -->
-                <g class="drawer-hotspot" data-key="drawer3" tabindex="0" role="button" aria-label="Tiroir 03 - Projets à venir : Labs Créatifs et Web">
-                    <rect x="183" y="696" width="166" height="53" rx="3" fill="#ffe4e6" stroke="#f43f5e" stroke-width="1.6"/>
-                    <rect x="242" y="719" width="48" height="7" rx="2" fill="#e11d48"/>
-                </g>
-            </svg>
+        <!-- FUTUR -->
+        <div class="panel" id="p-futur">
+          <div class="ph"><h2>Projection &amp; projets à venir</h2></div>
+          <p
+            style="
+              max-width: 75ch;
+              color: var(--mute);
+              line-height: 1.65;
+              font-size: 14.5px;
+              margin: 0 0 22px;
+            "
+          >
+            Plutôt qu'un rôle centré sur le développement pur, je vise des
+            fonctions à vision d'ensemble : utiliser mes compétences en
+            informatique tout en gérant des projets, plutôt que de faire
+            uniquement du développement.
+          </p>
+          <div class="rows" id="rows-futur"></div>
+          <div class="sub">Idées de projets</div>
+          <div class="cols">
+            <div>
+              <img
+                src="img/salle.png"
+                alt="App de suivi"
+                style="
+                  width: 100%;
+                  border: 2px solid #141414;
+                  margin-bottom: 14px;
+                  display: block;
+                "
+              />
+              <span class="kicker">Axe 01 · Tracking </span>
+              <h3>App Tracking & Performance</h3>
+              <p>
+                Créer une application pour suivre mes performances à la salle :
+                séances, charges et progression.
+              </p>
+            </div>
+            <div>
+              <img
+                src="img/planning.png"
+                alt="App de gestion"
+                style="
+                  width: 100%;
+                  border: 2px solid #141414;
+                  margin-bottom: 14px;
+                  display: block;
+                "
+              />
+              <span class="kicker">Axe 02 · Gestion</span>
+              <h3>Gestion & travail</h3>
+              <p>
+                Un outil pour organiser mon travail : savoir quand bosser sur
+                quel DS ou quel projet, selon mon emploi du temps.
+              </p>
+            </div>
+            <div>
+              <img
+                src="img/collection.png"
+                alt="App de collection"
+                style="
+                  width: 100%;
+                  border: 2px solid #141414;
+                  margin-bottom: 14px;
+                  display: block;
+                "
+              />
+              <span class="kicker">Axe 03 · Collection</span>
+              <h3>Collection & utilitaires</h3>
+              <p>
+                Un site pour gérer ma collection de Lego par thème (Star Wars,
+                etc.) : les sets terminés, ceux en cours, avec un aperçu de
+                chacun.
+              </p>
+            </div>
+          </div>
         </div>
+      </section>
+
+      <section class="about" id="apropos">
+        <div class="ph">
+          <h2>À propos</h2>
+          <span class="kicker">Au-delà des études</span>
+        </div>
+        <div class="ab" id="about-grid"></div>
+      </section>
     </main>
 
-    <!-- ================= 5. BARRE DE NAVIGATION ÉPURÉE (100% CLIQUABLE, SANS EMOJI) ================= -->
-    <nav aria-label="Navigation directe des rubriques du setup" class="w-full z-20 border-t border-pink-400/20 bg-[#180e24]/95 backdrop-blur-md">
-        <div class="max-w-[1440px] mx-auto px-3 sm:px-6 py-2 flex items-center justify-start xl:justify-center gap-1.5 overflow-x-auto custom-scroll">
-            <button type="button" data-nav="solalune" onclick="openInspector('solalune')"
-                class="nav-item shrink-0 px-3 py-1.5 rounded-[4px] font-mono-tech text-[11px] tracking-wide border border-pink-400/25 bg-white/[0.03] hover:bg-pink-500/25 hover:border-pink-400 text-pink-100 transition-colors cursor-pointer">
-                So La Lune
-            </button>
-            <button type="button" data-nav="network" onclick="openInspector('network')"
-                class="nav-item shrink-0 px-3 py-1.5 rounded-[4px] font-mono-tech text-[11px] tracking-wide border border-pink-400/25 bg-white/[0.03] hover:bg-pink-500/25 hover:border-pink-400 text-pink-100 transition-colors cursor-pointer">
-                Infra Réseau
-            </button>
-            <button type="button" data-nav="fractalens" onclick="openInspector('fractalens')"
-                class="nav-item shrink-0 px-3 py-1.5 rounded-[4px] font-mono-tech text-[11px] tracking-wide border border-pink-400/25 bg-white/[0.03] hover:bg-pink-500/25 hover:border-pink-400 text-pink-100 transition-colors cursor-pointer">
-                Fractalens
-            </button>
-            <button type="button" data-nav="spaceinvaders" onclick="openInspector('spaceinvaders')"
-                class="nav-item shrink-0 px-3 py-1.5 rounded-[4px] font-mono-tech text-[11px] tracking-wide border border-pink-400/25 bg-white/[0.03] hover:bg-pink-500/25 hover:border-pink-400 text-pink-100 transition-colors cursor-pointer">
-                Space Invaders
-            </button>
-            <button type="button" data-nav="medical" onclick="openInspector('medical')"
-                class="nav-item shrink-0 px-3 py-1.5 rounded-[4px] font-mono-tech text-[11px] tracking-wide border border-pink-400/25 bg-white/[0.03] hover:bg-pink-500/25 hover:border-pink-400 text-pink-100 transition-colors cursor-pointer">
-                Cabinet Médical
-            </button>
-            <button type="button" data-nav="gaia" onclick="openInspector('gaia')"
-                class="nav-item shrink-0 px-3 py-1.5 rounded-[4px] font-mono-tech text-[11px] tracking-wide border border-pink-400/25 bg-white/[0.03] hover:bg-pink-500/25 hover:border-pink-400 text-pink-100 transition-colors cursor-pointer">
-                Gaïa Festival
-            </button>
+    <footer>
+      <div class="wrap">
+        <span
+          ><b>Alanice Wisatzke</b> — Portfolio BUT Informatique, IUT de
+          Lens</span
+        ><span
+          ><button onclick="openCv()">Consulter le CV</button
+          ><button onclick="downloadCvFile()">Télécharger le CV</button></span
+        >
+      </div>
+    </footer>
 
-            <span class="h-4 w-[1px] bg-pink-400/25 mx-1 shrink-0"></span>
-
-            <button type="button" data-nav="drawer1" onclick="openInspector('drawer1')"
-                class="nav-item shrink-0 px-3 py-1.5 rounded-[4px] font-mono-tech text-[11px] tracking-wide border border-purple-400/35 bg-purple-500/10 hover:bg-purple-500/30 hover:border-purple-300 text-purple-100 transition-colors cursor-pointer">
-                Tiroirs : À venir
-            </button>
-            <button type="button" data-nav="cv" onclick="openInspector('cv')"
-                class="nav-item shrink-0 px-3 py-1.5 rounded-[4px] font-mono-tech text-[11px] tracking-wide border border-purple-400/35 bg-purple-500/10 hover:bg-purple-500/30 hover:border-purple-300 text-purple-100 transition-colors cursor-pointer">
-                CV Interactif
-            </button>
-            <button type="button" data-nav="future" onclick="openInspector('future')"
-                class="nav-item shrink-0 px-3 py-1.5 rounded-[4px] font-mono-tech text-[11px] tracking-wide border border-purple-400/35 bg-purple-500/10 hover:bg-purple-500/30 hover:border-purple-300 text-purple-100 transition-colors cursor-pointer">
-                Projection Futur
-            </button>
-            <button type="button" data-nav="passions" onclick="openInspector('passions')"
-                class="nav-item shrink-0 px-3 py-1.5 rounded-[4px] font-mono-tech text-[11px] tracking-wide border border-purple-400/35 bg-purple-500/10 hover:bg-purple-500/30 hover:border-purple-300 text-purple-100 transition-colors cursor-pointer">
-                Passions
-            </button>
-            <button type="button" data-nav="about" onclick="openInspector('about')"
-                class="nav-item shrink-0 px-3 py-1.5 rounded-[4px] font-mono-tech text-[11px] tracking-wide border border-pink-400/50 bg-pink-500/20 hover:bg-pink-500/40 text-pink-50 transition-colors cursor-pointer">
-                Profil &amp; Contact
-            </button>
+    <!-- PANNEAU -->
+    <div id="bd"></div>
+    <aside id="dr" role="dialog" aria-modal="true" aria-labelledby="dT">
+      <div class="dh">
+        <div>
+          <div id="dR" class="kicker"></div>
+          <h2 id="dT"></h2>
+          <div id="dS" class="kicker"></div>
         </div>
-    </nav>
-
-    <!-- ================= 6. PANNEAU LATÉRAL ÉDITORIAL D'INSPECTION ================= -->
-    <div id="inspectorBackdrop"></div>
-
-    <aside id="inspectorDrawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
-        <!-- En-tête éditorial net -->
-        <div class="px-6 py-5 border-b border-pink-400/25 bg-[#160c22] flex items-start justify-between gap-4">
-            <div>
-                <div id="drawerRef" class="font-mono-tech text-[11px] uppercase tracking-[0.2em] text-pink-400 mb-1.5">
-                    DOSSIER 01 // DÉVELOPPEMENT WEB
-                </div>
-                <h2 id="drawerTitle" class="font-editorial text-2xl sm:text-3xl font-bold text-pink-50 leading-tight">
-                    Titre du projet
-                </h2>
-                <p id="drawerObjectLabel" class="font-mono-tech text-[11px] text-purple-300/75 mt-1">
-                    Objet du setup : Écran principal
-                </p>
-            </div>
-
-            <button id="closeDrawerBtn" type="button" aria-label="Fermer le panneau"
-                class="w-9 h-9 rounded-[4px] border border-pink-400/35 bg-white/[0.04] hover:bg-pink-500/30 text-pink-100 flex items-center justify-center transition-colors shrink-0 cursor-pointer">
-                <svg class="w-4 h-4 stroke-current" fill="none" stroke-width="2" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
-                </svg>
-            </button>
+        <button id="dX" class="tbtn" type="button" aria-label="Fermer">
+          ✕
+        </button>
+      </div>
+      <div class="db">
+        <div id="vCv">
+          <div class="seg" style="margin-bottom: 18px">
+            <button class="on" data-f="all" onclick="fcv('all')">Tout</button
+            ><button data-f="reseau" onclick="fcv('reseau')">Réseaux</button
+            ><button data-f="gestion" onclick="fcv('gestion')">Gestion</button
+            ><button data-f="dev" onclick="fcv('dev')">Dev</button>
+          </div>
+          <div class="cvi" data-cat="gestion">
+            <b>Stage cheffe de projet — Cafeyn (Paris)</b
+            ><span>12 avr. 2027 · 10 sem.</span>
+            <p>
+              Coordination produit et technique, suivi des sprints, pilotage de
+              projet.
+            </p>
+          </div>
+          <div class="cvi" data-cat="reseau gestion dev">
+            <b>BUT Informatique (2<sup>e</sup> année) — IUT de Lens</b
+            ><span>En cours</span>
+            <p>
+              Réseaux &amp; systèmes Linux, gestion de projet agile,
+              Java/JavaFX, SQL, web.
+            </p>
+          </div>
+          <div class="cvi" data-cat="gestion">
+            <b>Stage responsable de production — Européenne Sleeves</b
+            ><span>Expérience</span>
+            <p>
+              Organisation de la production, suivi qualité, coordination
+              d'équipe, respect des délais.
+            </p>
+          </div>
+          <div class="cvi" data-cat="reseau dev">
+            <b>Baccalauréat STI2D — spécialité SIN</b><span>Diplôme</span>
+            <p>
+              Réseaux informatiques, systèmes numériques, conduite de projets
+              technologiques.
+            </p>
+          </div>
+          <div style="margin-top: 18px">
+            <span class="tag cvi-t" data-cat="reseau"
+              >Linux Debian · IPv4/IPv6</span
+            ><span class="tag cvi-t" data-cat="reseau"
+              >Routage · DHCP/DNS · nftables</span
+            ><span class="tag cvi-t" data-cat="gestion">Gestion de projet</span
+            ><span class="tag cvi-t" data-cat="gestion">Agile · GitLab</span
+            ><span class="tag cvi-t" data-cat="dev">Java · JavaFX · JUnit</span
+            ><span class="tag cvi-t" data-cat="dev"
+              >HTML · CSS · PHP · SQL</span
+            >
+          </div>
         </div>
-
-        <!-- Corps défilant du panneau -->
-        <div class="p-6 overflow-y-auto custom-scroll flex-1 space-y-6 text-pink-50/95">
-            <!-- Navigation entre les 3 tiroirs (visible uniquement pour les tiroirs) -->
-            <div id="drawerTabs" class="hidden grid grid-cols-3 gap-2">
-                <button type="button" onclick="openInspector('drawer1')" id="tab-drawer1"
-                    class="px-2.5 py-2 rounded-[4px] font-mono-tech text-[11px] uppercase tracking-wider border text-center transition-colors cursor-pointer">
-                    Tiroir 01
-                </button>
-                <button type="button" onclick="openInspector('drawer2')" id="tab-drawer2"
-                    class="px-2.5 py-2 rounded-[4px] font-mono-tech text-[11px] uppercase tracking-wider border text-center transition-colors cursor-pointer">
-                    Tiroir 02
-                </button>
-                <button type="button" onclick="openInspector('drawer3')" id="tab-drawer3"
-                    class="px-2.5 py-2 rounded-[4px] font-mono-tech text-[11px] uppercase tracking-wider border text-center transition-colors cursor-pointer">
-                    Tiroir 03
-                </button>
-            </div>
-
-            <!-- Vue dédiée au CV Interactif -->
-            <div id="cvSection" class="hidden space-y-5">
-                <div class="flex flex-wrap items-center gap-1.5 p-2 rounded-[4px] border border-pink-400/25 bg-white/[0.02]">
-                    <span class="font-mono-tech text-[10px] uppercase tracking-wider text-pink-300 px-2">Domaine :</span>
-                    <button type="button" onclick="filterCv('all')" data-filter="all"
-                        class="cv-filter-btn px-2.5 py-1 rounded-[3px] font-mono-tech text-[11px] bg-pink-500 text-white cursor-pointer">
-                        Tout
-                    </button>
-                    <button type="button" onclick="filterCv('reseau')" data-filter="reseau"
-                        class="cv-filter-btn px-2.5 py-1 rounded-[3px] font-mono-tech text-[11px] bg-white/5 text-pink-100 hover:bg-pink-500/25 cursor-pointer">
-                        Réseaux &amp; Infra
-                    </button>
-                    <button type="button" onclick="filterCv('gestion')" data-filter="gestion"
-                        class="cv-filter-btn px-2.5 py-1 rounded-[3px] font-mono-tech text-[11px] bg-white/5 text-pink-100 hover:bg-pink-500/25 cursor-pointer">
-                        Gestion de Projet
-                    </button>
-                    <button type="button" onclick="filterCv('dev')" data-filter="dev"
-                        class="cv-filter-btn px-2.5 py-1 rounded-[3px] font-mono-tech text-[11px] bg-white/5 text-pink-100 hover:bg-pink-500/25 cursor-pointer">
-                        Développement
-                    </button>
-                </div>
-
-                <div>
-                    <h3 class="font-mono-tech text-[11px] uppercase tracking-[0.18em] text-pink-300 mb-2.5">
-                        Compétences Techniques &amp; Méthodologiques
-                    </h3>
-                    <div class="flex flex-wrap gap-1.5">
-                        <span data-cat="reseau" class="cv-item px-2.5 py-1 rounded-[3px] font-mono-tech text-[11px] border border-cyan-400/35 bg-cyan-500/10 text-cyan-100">Linux Debian / Administration</span>
-                        <span data-cat="reseau" class="cv-item px-2.5 py-1 rounded-[3px] font-mono-tech text-[11px] border border-cyan-400/35 bg-cyan-500/10 text-cyan-100">Réseaux IPv4 / IPv6 &amp; Routage</span>
-                        <span data-cat="reseau" class="cv-item px-2.5 py-1 rounded-[3px] font-mono-tech text-[11px] border border-cyan-400/35 bg-cyan-500/10 text-cyan-100">Pare-feu nftables, DHCP &amp; DNS</span>
-                        <span data-cat="gestion" class="cv-item px-2.5 py-1 rounded-[3px] font-mono-tech text-[11px] border border-purple-400/35 bg-purple-500/10 text-purple-100">Pilotage &amp; Gestion de Projet</span>
-                        <span data-cat="gestion" class="cv-item px-2.5 py-1 rounded-[3px] font-mono-tech text-[11px] border border-purple-400/35 bg-purple-500/10 text-purple-100">Méthodes Agiles &amp; Suivi Produit</span>
-                        <span data-cat="dev" class="cv-item px-2.5 py-1 rounded-[3px] font-mono-tech text-[11px] border border-pink-400/35 bg-pink-500/10 text-pink-100">Java &amp; JavaFX (POO / Patterns)</span>
-                        <span data-cat="dev" class="cv-item px-2.5 py-1 rounded-[3px] font-mono-tech text-[11px] border border-pink-400/35 bg-pink-500/10 text-pink-100">HTML5 / CSS3 &amp; PHP / Laravel</span>
-                        <span data-cat="dev" class="cv-item px-2.5 py-1 rounded-[3px] font-mono-tech text-[11px] border border-pink-400/35 bg-pink-500/10 text-pink-100">Python &amp; SQL</span>
-                    </div>
-                </div>
-
-                <div class="space-y-3">
-                    <h3 class="font-mono-tech text-[11px] uppercase tracking-[0.18em] text-pink-300">
-                        Expériences &amp; Formation
-                    </h3>
-
-                    <details open data-cat="gestion" class="cv-item border border-pink-400/30 bg-white/[0.03] rounded-[4px] p-4">
-                        <summary class="flex items-center justify-between gap-2 font-semibold text-sm text-white cursor-pointer list-none">
-                            <span>Stage Cheffe de Projet — Cafeyn (Paris)</span>
-                            <span class="font-mono-tech text-[10px] px-2 py-0.5 border border-pink-400/40 text-pink-200 shrink-0">Avril 2027</span>
-                        </summary>
-                        <p class="text-xs text-purple-100/85 mt-2.5 leading-relaxed">
-                            Stage de 10 semaines au sein de la plateforme de presse numérique Cafeyn à Paris : coordination des équipes produit et techniques, planification des livrables, suivi agile et amélioration continue.
-                        </p>
-                    </details>
-
-                    <details open data-cat="reseau gestion dev" class="cv-item border border-pink-400/30 bg-white/[0.03] rounded-[4px] p-4">
-                        <summary class="flex items-center justify-between gap-2 font-semibold text-sm text-white cursor-pointer list-none">
-                            <span>BUT Informatique (2e année) — IUT de Lens</span>
-                            <span class="font-mono-tech text-[10px] px-2 py-0.5 border border-purple-400/40 text-purple-200 shrink-0">2025 — 2028</span>
-                        </summary>
-                        <p class="text-xs text-purple-100/85 mt-2.5 leading-relaxed">
-                            Formation supérieure orientée administration des réseaux et systèmes Linux, génie logiciel (Java/JavaFX, qualité logicielle), bases de données et gestion de projet informatique.
-                        </p>
-                    </details>
-
-                    <details data-cat="gestion" class="cv-item border border-pink-400/30 bg-white/[0.03] rounded-[4px] p-4">
-                        <summary class="flex items-center justify-between gap-2 font-semibold text-sm text-white cursor-pointer list-none">
-                            <span>Stage Responsable de Production — Européenne Sleeves</span>
-                            <span class="font-mono-tech text-[10px] px-2 py-0.5 border border-white/20 text-pink-200 shrink-0">Terrain</span>
-                        </summary>
-                        <p class="text-xs text-purple-100/85 mt-2.5 leading-relaxed">
-                            Organisation des flux de production, suivi qualité, coordination opérationnelle des équipes et respect des contraintes de délais en environnement industriel.
-                        </p>
-                    </details>
-
-                    <details data-cat="reseau dev" class="cv-item border border-pink-400/30 bg-white/[0.03] rounded-[4px] p-4">
-                        <summary class="flex items-center justify-between gap-2 font-semibold text-sm text-white cursor-pointer list-none">
-                            <span>Baccalauréat STI2D — Spécialité SIN</span>
-                            <span class="font-mono-tech text-[10px] px-2 py-0.5 border border-white/20 text-pink-200 shrink-0">Lycée</span>
-                        </summary>
-                        <p class="text-xs text-purple-100/85 mt-2.5 leading-relaxed">
-                            Systèmes d'Information et Numérique : bases des réseaux informatiques, systèmes embarqués, traitement de l'information et conduite de projets technologiques.
-                        </p>
-                    </details>
-                </div>
-            </div>
-
-            <!-- Vue Standard (Projets, Tiroirs, Futur, Passions, Profil) -->
-            <div id="standardSection" class="space-y-6">
-                <div>
-                    <h3 id="secDescHeading" class="font-mono-tech text-[11px] uppercase tracking-[0.18em] text-pink-300 mb-2">
-                        Présentation
-                    </h3>
-                    <p id="secDescription" class="text-sm leading-relaxed text-pink-50/90">
-                        Description...
-                    </p>
-                </div>
-
-                <!-- Grille éditoriale 2x2 pour les Passions -->
-                <div id="passionsGrid" class="hidden grid grid-cols-1 sm:grid-cols-2 gap-3">
-                    <div class="border border-pink-400/30 bg-white/[0.03] rounded-[4px] p-3.5">
-                        <div class="font-mono-tech text-[10px] uppercase tracking-wider text-pink-400 mb-1">01 // Son</div>
-                        <div class="font-semibold text-sm text-white">Musique &amp; Vinyles</div>
-                        <p class="text-xs text-purple-100/80 mt-1.5 leading-relaxed">Collection de vinyles, concerts live et culture rap français &amp; pop.</p>
-                    </div>
-                    <div class="border border-purple-400/30 bg-white/[0.03] rounded-[4px] p-3.5">
-                        <div class="font-mono-tech text-[10px] uppercase tracking-wider text-purple-300 mb-1">02 // Discipline</div>
-                        <div class="font-semibold text-sm text-white">Musculation (4-5x / sem.)</div>
-                        <p class="text-xs text-purple-100/80 mt-1.5 leading-relaxed">Rigueur, régularité et dépassement de soi appliqués au quotidien.</p>
-                    </div>
-                    <div class="border border-fuchsia-400/30 bg-white/[0.03] rounded-[4px] p-3.5">
-                        <div class="font-mono-tech text-[10px] uppercase tracking-wider text-fuchsia-300 mb-1">03 // Création</div>
-                        <div class="font-semibold text-sm text-white">Dessin &amp; Gaming PC</div>
-                        <p class="text-xs text-purple-100/80 mt-1.5 leading-relaxed">Croquis au crayon, sens du détail visuel et jeux en équipe.</p>
-                    </div>
-                    <div class="border border-rose-400/30 bg-white/[0.03] rounded-[4px] p-3.5">
-                        <div class="font-mono-tech text-[10px] uppercase tracking-wider text-rose-300 mb-1">04 // Collectif</div>
-                        <div class="font-semibold text-sm text-white">Supportrice RC Lens</div>
-                        <p class="text-xs text-purple-100/80 mt-1.5 leading-relaxed">Ferveur collective, solidarité sur le terrain et esprit d'équipe.</p>
-                    </div>
-                </div>
-
-                <div>
-                    <h3 id="secTechHeading" class="font-mono-tech text-[11px] uppercase tracking-[0.18em] text-pink-300 mb-2.5">
-                        Technologies &amp; Outils
-                    </h3>
-                    <div id="secTechList" class="flex flex-wrap gap-1.5"></div>
-                </div>
-
-                <div class="border border-pink-400/25 bg-white/[0.02] rounded-[4px] p-4">
-                    <h3 id="secFeaturesHeading" class="font-mono-tech text-[11px] uppercase tracking-[0.18em] text-pink-300 mb-3">
-                        Points Clés &amp; Réalisations
-                    </h3>
-                    <ul id="secFeaturesList" class="space-y-2.5 text-sm text-pink-50/90"></ul>
-                </div>
-
-                <div id="secExtraBox" class="hidden border border-pink-400/35 bg-pink-500/[0.08] rounded-[4px] p-4"></div>
-            </div>
+        <div id="vPr" class="hidden">
+          <p
+            id="pD"
+            style="
+              font-size: 14.5px;
+              line-height: 1.65;
+              color: var(--mute);
+              margin-top: 0;
+            "
+          ></p>
+          <div id="pT" style="margin: 18px 0"></div>
+          <ul id="pP" class="pts"></ul>
         </div>
-
-        <!-- Pied du panneau avec bouton d'action net -->
-        <div class="px-6 py-4 border-t border-pink-400/25 bg-[#160c22] flex items-center justify-between gap-3">
-            <span id="drawerStatusMsg" class="font-mono-tech text-[11px] text-pink-300/85 truncate">
-                Prêt
-            </span>
-            <button id="drawerActionBtn" type="button"
-                class="px-4 py-2 rounded-[4px] border border-pink-400 bg-pink-500/85 hover:bg-pink-500 text-white font-mono-tech text-xs uppercase tracking-wider transition-colors shrink-0 cursor-pointer">
-                Action
-            </button>
-        </div>
+      </div>
+      <div class="df">
+        <span id="dSt" class="kicker"></span
+        ><span
+          ><button id="pr" class="tbtn" onclick="window.print()">
+            Imprimer
+          </button>
+          <button class="tbtn fill" onclick="downloadCvFile()">
+            Télécharger CV
+          </button></span
+        >
+      </div>
     </aside>
 
     <script>
-        // ================= SYNTHÉTISEUR AUDIO WEB AUDIO API (BRUIT DE PORTE RÉALISTE) =================
-        function playDoorOpenSound() {
-            try {
-                const AudioCtx = window.AudioContext || window.webkitAudioContext;
-                if (!AudioCtx) return;
-                const ctx = new AudioCtx();
-                const now = ctx.currentTime;
-
-                // 1. Clic métallique du loquet / de la poignée
-                const latchOsc = ctx.createOscillator();
-                const latchGain = ctx.createGain();
-                latchOsc.type = 'triangle';
-                latchOsc.frequency.setValueAtTime(520, now);
-                latchOsc.frequency.exponentialRampToValueAtTime(140, now + 0.07);
-                latchGain.gain.setValueAtTime(0.28, now);
-                latchGain.gain.exponentialRampToValueAtTime(0.001, now + 0.08);
-                latchOsc.connect(latchGain);
-                latchGain.connect(ctx.destination);
-                latchOsc.start(now);
-                latchOsc.stop(now + 0.085);
-
-                // Second petit clic mécanique
-                const click2 = ctx.createOscillator();
-                const click2Gain = ctx.createGain();
-                click2.type = 'sine';
-                click2.frequency.setValueAtTime(780, now + 0.06);
-                click2.frequency.exponentialRampToValueAtTime(220, now + 0.11);
-                click2Gain.gain.setValueAtTime(0.18, now + 0.06);
-                click2Gain.gain.exponentialRampToValueAtTime(0.001, now + 0.12);
-                click2.connect(click2Gain);
-                click2Gain.connect(ctx.destination);
-                click2.start(now + 0.06);
-                click2.stop(now + 0.125);
-
-                // 2. Grincement doux des gonds en bois (harmoniques modulées)
-                const creakOsc = ctx.createOscillator();
-                const creakMod = ctx.createOscillator();
-                const creakModGain = ctx.createGain();
-                const creakGain = ctx.createGain();
-
-                creakOsc.type = 'sawtooth';
-                creakOsc.frequency.setValueAtTime(195, now + 0.12);
-                creakOsc.frequency.linearRampToValueAtTime(265, now + 0.45);
-                creakOsc.frequency.linearRampToValueAtTime(215, now + 0.85);
-
-                creakMod.type = 'sine';
-                creakMod.frequency.setValueAtTime(24, now + 0.12);
-                creakModGain.gain.setValueAtTime(18, now + 0.12);
-
-                const creakFilter = ctx.createBiquadFilter();
-                creakFilter.type = 'bandpass';
-                creakFilter.frequency.setValueAtTime(480, now + 0.12);
-                creakFilter.Q.setValueAtTime(5.5, now + 0.12);
-
-                creakGain.gain.setValueAtTime(0.001, now + 0.12);
-                creakGain.gain.linearRampToValueAtTime(0.075, now + 0.25);
-                creakGain.gain.exponentialRampToValueAtTime(0.001, now + 0.9);
-
-                creakMod.connect(creakModGain);
-                creakModGain.connect(creakOsc.frequency);
-                creakOsc.connect(creakFilter);
-                creakFilter.connect(creakGain);
-                creakGain.connect(ctx.destination);
-
-                creakMod.start(now + 0.12);
-                creakOsc.start(now + 0.12);
-                creakMod.stop(now + 0.92);
-                creakOsc.stop(now + 0.92);
-
-                // 3. Souffle d'air de l'ouverture de la porte (bruit filtré)
-                const bufferSize = Math.floor(ctx.sampleRate * 0.85);
-                const noiseBuffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
-                const data = noiseBuffer.getChannelData(0);
-                for (let i = 0; i < bufferSize; i++) {
-                    data[i] = Math.random() * 2 - 1;
-                }
-
-                const noise = ctx.createBufferSource();
-                noise.buffer = noiseBuffer;
-
-                const airFilter = ctx.createBiquadFilter();
-                airFilter.type = 'lowpass';
-                airFilter.frequency.setValueAtTime(180, now + 0.1);
-                airFilter.frequency.linearRampToValueAtTime(420, now + 0.45);
-                airFilter.frequency.linearRampToValueAtTime(140, now + 0.95);
-
-                const airGain = ctx.createGain();
-                airGain.gain.setValueAtTime(0.001, now + 0.1);
-                airGain.gain.linearRampToValueAtTime(0.14, now + 0.35);
-                airGain.gain.exponentialRampToValueAtTime(0.001, now + 0.95);
-
-                noise.connect(airFilter);
-                airFilter.connect(airGain);
-                airGain.connect(ctx.destination);
-
-                noise.start(now + 0.1);
-                noise.stop(now + 0.96);
-            } catch (e) {
-                // Fallback silencieux si audio bloqué
-            }
+      // ===== SON PORTE (INCHANGÉ) =====
+      function playDoorOpenSound() {
+        try {
+          const A = window.AudioContext || window.webkitAudioContext;
+          if (!A) return;
+          const ctx = new A();
+          const now = ctx.currentTime;
+          const latchOsc = ctx.createOscillator(),
+            latchGain = ctx.createGain();
+          latchOsc.type = "triangle";
+          latchOsc.frequency.setValueAtTime(520, now);
+          latchOsc.frequency.exponentialRampToValueAtTime(140, now + 0.07);
+          latchGain.gain.setValueAtTime(0.28, now);
+          latchGain.gain.exponentialRampToValueAtTime(0.001, now + 0.08);
+          latchOsc.connect(latchGain);
+          latchGain.connect(ctx.destination);
+          latchOsc.start(now);
+          latchOsc.stop(now + 0.085);
+          const click2 = ctx.createOscillator(),
+            click2Gain = ctx.createGain();
+          click2.type = "sine";
+          click2.frequency.setValueAtTime(780, now + 0.06);
+          click2.frequency.exponentialRampToValueAtTime(220, now + 0.11);
+          click2Gain.gain.setValueAtTime(0.18, now + 0.06);
+          click2Gain.gain.exponentialRampToValueAtTime(0.001, now + 0.12);
+          click2.connect(click2Gain);
+          click2Gain.connect(ctx.destination);
+          click2.start(now + 0.06);
+          click2.stop(now + 0.125);
+          const creakOsc = ctx.createOscillator(),
+            creakMod = ctx.createOscillator(),
+            creakModGain = ctx.createGain(),
+            creakGain = ctx.createGain();
+          creakOsc.type = "sawtooth";
+          creakOsc.frequency.setValueAtTime(195, now + 0.12);
+          creakOsc.frequency.linearRampToValueAtTime(265, now + 0.45);
+          creakOsc.frequency.linearRampToValueAtTime(215, now + 0.85);
+          creakMod.type = "sine";
+          creakMod.frequency.setValueAtTime(24, now + 0.12);
+          creakModGain.gain.setValueAtTime(18, now + 0.12);
+          const creakFilter = ctx.createBiquadFilter();
+          creakFilter.type = "bandpass";
+          creakFilter.frequency.setValueAtTime(480, now + 0.12);
+          creakFilter.Q.setValueAtTime(5.5, now + 0.12);
+          creakGain.gain.setValueAtTime(0.001, now + 0.12);
+          creakGain.gain.linearRampToValueAtTime(0.075, now + 0.25);
+          creakGain.gain.exponentialRampToValueAtTime(0.001, now + 0.9);
+          creakMod.connect(creakModGain);
+          creakModGain.connect(creakOsc.frequency);
+          creakOsc.connect(creakFilter);
+          creakFilter.connect(creakGain);
+          creakGain.connect(ctx.destination);
+          creakMod.start(now + 0.12);
+          creakOsc.start(now + 0.12);
+          creakMod.stop(now + 0.92);
+          creakOsc.stop(now + 0.92);
+          const bs = Math.floor(ctx.sampleRate * 0.85),
+            nb = ctx.createBuffer(1, bs, ctx.sampleRate),
+            d = nb.getChannelData(0);
+          for (let i = 0; i < bs; i++) d[i] = Math.random() * 2 - 1;
+          const noise = ctx.createBufferSource();
+          noise.buffer = nb;
+          const af = ctx.createBiquadFilter();
+          af.type = "lowpass";
+          af.frequency.setValueAtTime(180, now + 0.1);
+          af.frequency.linearRampToValueAtTime(420, now + 0.45);
+          af.frequency.linearRampToValueAtTime(140, now + 0.95);
+          const ag = ctx.createGain();
+          ag.gain.setValueAtTime(0.001, now + 0.1);
+          ag.gain.linearRampToValueAtTime(0.14, now + 0.35);
+          ag.gain.exponentialRampToValueAtTime(0.001, now + 0.95);
+          noise.connect(af);
+          af.connect(ag);
+          ag.connect(ctx.destination);
+          noise.start(now + 0.1);
+          noise.stop(now + 0.96);
+        } catch (e) {}
+      }
+      const doorOverlay = document.getElementById("doorOverlay"),
+        roomDoorLeaf = document.getElementById("roomDoorLeaf"),
+        enterRoomBtn = document.getElementById("enterRoomBtn"),
+        reopenDoorBtn = document.getElementById("reopenDoorBtn");
+      let doorOpened = false;
+      function triggerOpenDoor() {
+        if (doorOpened) return;
+        doorOpened = true;
+        playDoorOpenSound();
+        roomDoorLeaf.classList.add("is-open");
+        setTimeout(() => doorOverlay.classList.add("door-hidden"), 680);
+      }
+      function triggerCloseDoor() {
+        doorOpened = false;
+        closeDr();
+        roomDoorLeaf.classList.remove("is-open");
+        doorOverlay.classList.remove("door-hidden");
+      }
+      roomDoorLeaf.addEventListener("click", triggerOpenDoor);
+      roomDoorLeaf.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          triggerOpenDoor();
         }
+      });
+      enterRoomBtn.addEventListener("click", triggerOpenDoor);
+      reopenDoorBtn.addEventListener("click", triggerCloseDoor);
 
-        // ================= GESTION DE L'OUVERTURE / FERMETURE DE LA PORTE =================
-        const doorOverlay = document.getElementById('doorOverlay');
-        const roomDoorLeaf = document.getElementById('roomDoorLeaf');
-        const enterRoomBtn = document.getElementById('enterRoomBtn');
-        const reopenDoorBtn = document.getElementById('reopenDoorBtn');
-        let doorOpened = false;
+      // ===== DONNÉES =====
+      const PASSE = [
+        [
+          "Diplôme",
+          "Baccalauréat STI2D — spécialité SIN",
+          "Systèmes d'Information et Numérique : réseaux, traitement de l'information, systèmes embarqués, démarche de projet,python , C (Langage procédural) .",
+          "Lycée",
+        ],
+        [
+          "Expérience",
+          "Stage responsable de production — Européenne Sleeves",
+          "Organisation des flux, suivi qualité, coordination des équipes et respect des délais en milieu industriel.",
+          "Entreprise",
+        ],
+        [
+          "Transition",
+          "Choix du BUT Informatique à Lens",
+          "Je voulais continuer dans l'informatique, avec du réseau, du développement et de la gestion de projet, dans une formation qui mêle cours et projets concrets.",
+          "Orientation",
+        ],
+      ];
+      const FUTUR = [
+        [
+          "Avril 2027",
+          "Stage cheffe de projet — Cafeyn",
+          "10 semaines à partir du 12 avril 2027 à Paris.",
+          "Paris",
+        ],
+        [
+          "Horizon BUT 3",
+          "Stage ou alternance en entreprise",
+          "Je veux continuer à progresser dans tous mes domaines (dev, réseau, gestion de projet) et évoluer en entreprise.",
+          "2027–2028",
+        ],
+      ];
+      const PROJECTS_DATA = {
+        network: {
+          n: "01",
+          cat: "Réseaux & système",
+          tag: "Linux · IPv4/IPv6 · nftables",
+          title: "Infrastructure réseau Linux IPv4/IPv6",
+          subtitle: "Administration réseau · double pile",
+          description:
+            "Architecture multi-routeurs sous Linux en double pile IPv4/IPv6 avec routage inter-réseaux, attribution d'adresses, résolution de noms et filtrage des flux.",
+          techs: [
+            "Linux Debian",
+            "IPv4 / IPv6",
+            "Routage statique",
+            "DHCP / DNS",
+            "nftables",
+          ],
+          points: [
+            "Segmentation en sous-réseaux et plan d'adressage dual-stack.",
+            "Routage entre routeurs Linux, services DHCP et DNS.",
+            "Règles de filtrage inter-zones sous nftables.",
+          ],
+        },
+        fractalens: {
+          n: "02",
+          cat: "Génie logiciel",
+          tag: "Java · JavaFX · JUnit",
+          title: "Fractalens",
+          subtitle: "Java · conception orientée objet",
+          description:
+            "Application Java de génération et d'exploration de fractales, structurée autour de design patterns, d'une interface JavaFX et de tests unitaires.",
+          techs: [
+            "Java",
+            "JavaFX",
+            "Design Patterns",
+            "JUnit / Mockito",
+            "GitLab",
+          ],
+          points: [
+            "Moteur de calcul découplé du rendu grâce aux design patterns.",
+            "Exploration interactive et paramètres de rendu personnalisables.",
+            "Tests unitaires et intégration sur GitLab.",
+          ],
+        },
+        spaceinvaders: {
+          n: "03",
+          cat: "Temps réel",
+          tag: "Java · JavaFX · MVC",
+          title: "Space Invaders JavaFX",
+          subtitle: "Java · architecture MVC",
+          description:
+            "Jeu d'arcade en JavaFX : boucle de rendu temps réel, collisions et vagues d'ennemis progressives.",
+          techs: ["Java", "JavaFX", "AnimationTimer", "MVC"],
+          points: [
+            "Animation fluide, déplacements et collisions précis.",
+            "Niveaux, états de jeu structurés, score.",
+            "Code modulaire pour le travail collaboratif.",
+          ],
+        },
+        medical: {
+          n: "04",
+          cat: "Application métier",
+          tag: "Java · SQL · IHM",
+          title: "Application cabinet médical",
+          subtitle: "Java · base de données relationnelle",
+          description:
+            "Logiciel de gestion pour un cabinet médical : dossiers patients, rendez-vous et suivi administratif avec persistance SQL.",
+          techs: ["Java", "IHM", "SQL / JDBC", "Modélisation"],
+          points: [
+            "Création, recherche et mise à jour des dossiers et consultations.",
+            "Requêtes structurées vers la base relationnelle.",
+            "Interface adaptée au secrétariat médical.",
+          ],
+        },
+        solalune: {
+          n: "05",
+          cat: "Web & communauté",
+          tag: "HTML · CSS · PHP · JS",
+          title: "Site communautaire So La Lune",
+          subtitle: "Développement web · tierlist & mini-jeux",
+          description:
+            "Site communautaire dédié à l'artiste So La Lune : actualités, tierlist interactive des morceaux et mini-jeux.",
+          techs: ["HTML5", "CSS3", "PHP", "JavaScript"],
+          points: [
+            "Tierlist interactive pour classer et comparer les titres.",
+            "Actualités dynamiques, quiz et mini-jeux.",
+            "Interface responsive ordinateur et mobile.",
+          ],
+        },
+        gaia: {
+          n: "06",
+          cat: "Web & événementiel",
+          tag: "HTML5 · CSS3 · UI/UX",
+          title: "Gaïa Festival",
+          subtitle: "Projet web · identité & programmation",
+          description:
+            "Site vitrine pour un festival de musique éco-responsable : programmation par scène et informations pratiques.",
+          techs: ["HTML5", "CSS3", "UI / UX", "Responsive"],
+          points: [
+            "Hiérarchisation claire de la programmation.",
+            "Identité visuelle cohérente, navigation fluide sur tous écrans.",
+          ],
+        },
+      };
 
-        function triggerOpenDoor() {
-            if (doorOpened) return;
-            doorOpened = true;
-            playDoorOpenSound();
-            roomDoorLeaf.classList.add('is-open');
-            setTimeout(() => {
-                doorOverlay.classList.add('door-hidden');
-            }, 680);
-        }
+      const row = (i, t, p, tg, tag = "div", extra = "") =>
+        `<${tag} class="row" ${extra}><span class="i">${i}</span><span><h3>${t}</h3><p>${p}</p></span><span class="tg">${tg}</span></${tag}>`;
+      document.getElementById("rows-passe").innerHTML = PASSE.map((r) =>
+        row(r[0], r[1], r[2], r[3]),
+      ).join("");
+      document.getElementById("rows-futur").innerHTML = FUTUR.map((r) =>
+        row(r[0], r[1], r[2], r[3]),
+      ).join("");
+      document.getElementById("rows-projets").innerHTML = Object.entries(
+        PROJECTS_DATA,
+      )
+        .map(([k, p]) =>
+          row(
+            p.n,
+            p.title,
+            p.description.split(":")[0].slice(0, 110) + "…",
+            p.tag + " →",
+            "button",
+            `type="button" onclick="openProject('${k}')"`,
+          ),
+        )
+        .join("");
 
-        function triggerCloseDoor() {
-            doorOpened = false;
-            closeInspector();
-            roomDoorLeaf.classList.remove('is-open');
-            doorOverlay.classList.remove('door-hidden');
-        }
-
-        roomDoorLeaf.addEventListener('click', triggerOpenDoor);
-        roomDoorLeaf.addEventListener('keydown', (e) => {
-            if (e.key === 'Enter' || e.key === ' ') {
-                e.preventDefault();
-                triggerOpenDoor();
-            }
+      // ===== FRISE / NAV =====
+      function go(stage) {
+        ["passe", "present", "futur"].forEach((k) => {
+          document.getElementById("p-" + k).classList.toggle("on", k === stage);
+          const s = document.querySelector(`[data-step="${k}"]`);
+          s.classList.toggle("on", k === stage);
+          s.setAttribute("aria-selected", k === stage);
+          document
+            .querySelector(`[data-nav="${k}"]`)
+            .classList.toggle("on", k === stage);
         });
-        enterRoomBtn.addEventListener('click', triggerOpenDoor);
-        reopenDoorBtn.addEventListener('click', triggerCloseDoor);
-
-        // ================= BASE DE DONNÉES COMPLÈTE DES PROJETS & RUBRIQUES =================
-        const PORTFOLIO_ITEMS = {
-            solalune: {
-                ref: "DOSSIER 01 // WEB & COMMUNAUTÉ",
-                title: "Site Communautaire So La Lune",
-                objectLabel: "Écran principal incurvé",
-                descHeading: "Concept & Architecture",
-                description: "Conception et développement d'une plateforme web dédiée à l'univers musical de l'artiste So La Lune. Le site réunit sa communauté autour d'un espace interactif permettant de suivre son actualité, d'explorer sa discographie et de classer ses morceaux favoris.",
-                techHeading: "Stack Technique",
-                techs: ["HTML5", "CSS3", "PHP", "JavaScript", "MySQL", "Responsive Design"],
-                featuresHeading: "Fonctionnalités Réalisées",
-                features: [
-                    "Tierlist interactive en glisser-déposer permettant de classer et partager les titres et projets de l'artiste.",
-                    "Fil d'actualités dynamiques administré en PHP avec gestion des sorties, concerts et annonces.",
-                    "Mini-jeux communautaires (quiz musical, blindtest et devinettes sur les paroles) avec calcul de score.",
-                    "Identité visuelle sombre et lunaire fidèle à l'univers graphique de l'artiste."
-                ],
-                extraHtml: `
-                    <div class="flex items-center justify-between gap-3 text-xs">
-                        <div>
-                            <div class="font-semibold text-pink-200">Architecture Back-End &amp; Front-End</div>
-                            <div class="text-purple-200/80 mt-0.5">Gestion des sessions utilisateurs, base de données relationnelle et interface fluide.</div>
-                        </div>
-                        <span class="px-2 py-1 border border-pink-400/40 font-mono-tech text-[10px] text-pink-200 shrink-0">PHP // WEB</span>
-                    </div>
-                `,
-                actionLabel: "Tester la démonstration",
-                statusAction: "Aperçu interactif So La Lune initialisé"
-            },
-            network: {
-                ref: "DOSSIER 02 // RÉSEAUX & SYSTÈME",
-                title: "Infrastructure Réseau Linux IPv4/IPv6",
-                objectLabel: "Écran vertical secondaire",
-                descHeading: "Architecture & Déploiement",
-                description: "Déploiement complet d'une infrastructure réseau multi-routeurs sous Linux en double pile IPv4 et IPv6. Ce projet met en œuvre l'interconnexion de plusieurs sous-réseaux cloisonnés, la distribution dynamique d'adresses et la résolution de noms.",
-                techHeading: "Protocoles & Services",
-                techs: ["Linux Debian", "IPv4 / IPv6", "Routage Statique", "DHCP / SLAAC", "DNS (BIND9)", "Pare-feu nftables"],
-                featuresHeading: "Configuration Technique",
-                features: [
-                    "Plan d'adressage complet dual-stack IPv4 et IPv6 segmenté en plusieurs sous-réseaux distincts.",
-                    "Configuration du routage statique inter-routeurs et activation du forwarding noyau Linux.",
-                    "Déploiement des serveurs DHCP et DNS faisant autorité (zones directe et inverse).",
-                    "Filtrage strict des flux inter-zones et translation d'adresses via pare-feu nftables."
-                ],
-                extraHtml: `
-                    <div class="font-mono-tech text-xs text-purple-100 space-y-1">
-                        <div class="text-pink-300 font-semibold">// Validation de l'infrastructure</div>
-                        <div>[OK] Connectivité IPv4 &amp; IPv6 inter-réseaux vérifiée</div>
-                        <div>[OK] Politique de sécurité par défaut DROP sous nftables</div>
-                    </div>
-                `,
-                actionLabel: "Vérifier la topologie",
-                statusAction: "Topologie multi-routeurs IPv4/IPv6 opérationnelle"
-            },
-            fractalens: {
-                ref: "DOSSIER 03 // GÉNIE LOGICIEL JAVA",
-                title: "Fractalens",
-                objectLabel: "Tour PC vitrée RGB",
-                descHeading: "Présentation du Logiciel",
-                description: "Application Java de génération et d'exploration mathématique de fractales complexes (ensembles de Mandelbrot, Julia, tapis de Sierpinski) conçue selon une architecture modulaire orientée objet.",
-                techHeading: "Technologies & Qualité",
-                techs: ["Java", "JavaFX", "Design Patterns", "JUnit", "Mockito", "GitLab"],
-                featuresHeading: "Conception & Architecture",
-                features: [
-                    "Application rigoureuse des patrons de conception (Builder, Strategy, Factory) pour découpler le calcul mathématique du rendu.",
-                    "Calcul haute précision sur les nombres complexes avec zoom profond et palettes colorimétriques personnalisables.",
-                    "Exportation des rendus haute définition et génération de séquences d'animation.",
-                    "Couverture de tests unitaires automatisés avec JUnit et Mockito."
-                ],
-                extraHtml: `
-                    <div class="flex items-center justify-between gap-3 text-xs">
-                        <div>
-                            <div class="font-semibold text-pink-200">Qualité Logicielle &amp; Travail Collaboratif</div>
-                            <div class="text-purple-200/80 mt-0.5">Intégration continue sur GitLab, revue de code et tests unitaires systématiques.</div>
-                        </div>
-                        <span class="px-2 py-1 border border-pink-400/40 font-mono-tech text-[10px] text-pink-200 shrink-0">JAVA // POO</span>
-                    </div>
-                `,
-                actionLabel: "Inspecter l'architecture",
-                statusAction: "Module de rendu Fractalens chargé"
-            },
-            spaceinvaders: {
-                ref: "DOSSIER 04 // JEU VIDÉO & POO",
-                title: "Space Invaders JavaFX",
-                objectLabel: "Mini borne d'arcade & manette",
-                descHeading: "Mécaniques & Conception",
-                description: "Réinterprétation complète du classique arcade Space Invaders développée en Java avec JavaFX. Le projet repose sur une boucle de jeu temps réel fluide et une gestion modulaire des entités.",
-                techHeading: "Stack & Concepts",
-                techs: ["Java", "JavaFX", "AnimationTimer", "Architecture MVC", "Gestion des collisions", "Git"],
-                featuresHeading: "Fonctionnalités du Jeu",
-                features: [
-                    "Boucle de rendu temps réel à 60 images par seconde pilotée par AnimationTimer.",
-                    "Système complet de vagues d'ennemis progressives, boucliers destructibles, bonus et niveaux de difficulté.",
-                    "Détection précise des collisions, gestion des états de jeu (menu, pause, victoire, game over) et tableau des scores.",
-                    "Séparation nette entre le moteur logique du jeu et l'affichage graphique JavaFX."
-                ],
-                actionLabel: "Lancer la simulation",
-                statusAction: "Moteur arcade JavaFX prêt"
-            },
-            medical: {
-                ref: "DOSSIER 05 // APPLICATION MÉTIER",
-                title: "Application de Gestion — Cabinet Médical",
-                objectLabel: "Tablette graphique & stylet",
-                descHeading: "Contexte & Besoin Métier",
-                description: "Logiciel de gestion destiné au secrétariat et aux praticiens d'un cabinet médical permettant d'organiser les dossiers patients, les plannings de consultations et le suivi administratif.",
-                techHeading: "Technologies Utilisées",
-                techs: ["Java", "JavaFX", "SQL / JDBC", "Architecture MVC", "Ergonomie IHM"],
-                featuresHeading: "Modules Développés",
-                features: [
-                    "Gestion complète des fiches patients (création, recherche multicritère, historique médical).",
-                    "Agenda interactif de prise de rendez-vous avec contrôle des disponibilités des praticiens.",
-                    "Persistance sécurisée des données en base relationnelle SQL via JDBC.",
-                    "Interface claire conçue pour réduire le temps de saisie au secrétariat."
-                ],
-                actionLabel: "Consulter le dossier",
-                statusAction: "Base de données cabinet médical synchronisée"
-            },
-            gaia: {
-                ref: "DOSSIER 06 // WEB & ÉVÉNEMENTIEL",
-                title: "Gaïa Festival",
-                objectLabel: "Affiche murale & vinyle",
-                descHeading: "Identité & Plateforme Web",
-                description: "Création de l'identité numérique et du site vitrine/billetterie d'un festival de musique éco-responsable. Le projet allie direction artistique soignée, programmation scénique et informations pratiques.",
-                techHeading: "Technologies & Design",
-                techs: ["HTML5", "CSS3", "PHP / Laravel", "UI/UX Design", "Responsive"],
-                featuresHeading: "Réalisations",
-                features: [
-                    "Mise en scène de la programmation artistique par scène et par jour.",
-                    "Module de réservation et présentation des engagements écologiques de l'événement.",
-                    "Charte graphique éditoriale contrastée adaptée à tous les écrans mobiles et ordinateurs."
-                ],
-                actionLabel: "Explorer la programmation",
-                statusAction: "Vitrine Gaïa Festival affichée"
-            },
-            drawer1: {
-                ref: "TIROIR 01 // PROJETS À VENIR",
-                title: "Réseau, Infra & Sécurité",
-                isDrawer: true,
-                objectLabel: "Caisson sous bureau — Tiroir supérieur",
-                descHeading: "Cap sur l'architecture système & la cybersécurité",
-                description: "Ce premier tiroir regroupe mes prochains laboratoires techniques autour de l'administration système avancée et de la sécurisation d'infrastructures, dans la continuité de mon architecture Linux IPv4/IPv6.",
-                techHeading: "Pistes Techniques Explorées",
-                techs: ["VPN WireGuard / IPsec", "Supervision Prometheus & Grafana", "Segmentation VLAN", "Conteneurisation", "Hardening Linux", "Parcours BUT3 Réseaux"],
-                featuresHeading: "Chantiers en Préparation",
-                features: [
-                    "Déploiement d'un tunnel VPN chiffré inter-sites avec authentification par clés et filtrage strict.",
-                    "Mise en place d'une supervision temps réel (métriques réseau, alertes de disponibilité et journaux système).",
-                    "Tests de résilience et segmentation avancée multi-zones pour préparer ma spécialisation BUT3 Réseaux & Sécurité.",
-                    "Automatisation du déploiement de machines virtuelles et de configurations réseau reproductibles."
-                ],
-                extraHtml: `
-                    <div class="flex items-center justify-between text-xs font-mono-tech">
-                        <span class="text-pink-200">Statut : En expérimentation sur labo Linux</span>
-                        <span class="px-2 py-0.5 border border-cyan-400/40 text-cyan-200">INFRA // 2026-2027</span>
-                    </div>
-                `,
-                actionLabel: "Ouvrir Tiroir 02",
-                nextKey: "drawer2",
-                statusAction: "Tiroir 01 inspecté"
-            },
-            drawer2: {
-                ref: "TIROIR 02 // PROJETS À VENIR",
-                title: "Gestion de Projet & Produit",
-                isDrawer: true,
-                objectLabel: "Caisson sous bureau — Tiroir central",
-                descHeading: "Structurer, coordonner et piloter des projets",
-                description: "Mon deuxième tiroir rassemble mes initiatives liées au pilotage de projet, à l'organisation d'équipe et à la vision produit, avec en ligne de mire mon futur stage de cheffe de projet chez Cafeyn à Paris.",
-                techHeading: "Méthodes & Outils Visés",
-                techs: ["Gestion de Projet Agile", "Coordination d'Équipe", "Cahier des Charges", "Roadmap Produit", "GitLab / Kanban", "Recette & Qualité"],
-                featuresHeading: "Objectifs & Livrables à Venir",
-                features: [
-                    "Préparation de mon stage de 10 semaines comme Cheffe de Projet chez Cafeyn (Paris, dès avril 2027).",
-                    "Élaboration d'un kit méthodologique personnel (cadrage, découpage en sprints, gestion des risques et suivi).",
-                    "Pilotage de la coordination sur les projets collectifs de 2e et 3e année de BUT Informatique.",
-                    "Capitalisation d'expérience entre terrain industriel (Européenne Sleeves) et environnement produit tech (Cafeyn)."
-                ],
-                extraHtml: `
-                    <div class="flex items-center justify-between text-xs font-mono-tech">
-                        <span class="text-purple-200">Cap avril 2027 : Stage Cheffe de Projet à Paris</span>
-                        <span class="px-2 py-0.5 border border-purple-400/40 text-purple-200">PRODUCT // PM</span>
-                    </div>
-                `,
-                actionLabel: "Ouvrir Tiroir 03",
-                nextKey: "drawer3",
-                statusAction: "Tiroir 02 inspecté"
-            },
-            drawer3: {
-                ref: "TIROIR 03 // PROJETS À VENIR",
-                title: "Labs Créatifs, Web & Perso",
-                isDrawer: true,
-                objectLabel: "Caisson sous bureau — Tiroir inférieur",
-                descHeading: "Espace d'expérimentation web & outils personnels",
-                description: "Le troisième tiroir est dédié à mes prototypes créatifs, aux évolutions de mes projets web existants et à la conception d'outils pratiques pour mon quotidien.",
-                techHeading: "Terrain d'Expérimentation",
-                techs: ["HTML5 / CSS3", "PHP / Laravel", "UI/UX Design", "Mini-jeux Web", "Outils Personnels", "Prototypage"],
-                featuresHeading: "Idées en Préparation",
-                features: [
-                    "Nouvelle version du Fan Hub So La Lune : ajout de modes de blindtest inédits et d'un classement communautaire.",
-                    "Création d'un tableau de bord personnel pour suivre mes séances d'entraînement et objectifs hebdomadaires.",
-                    "Exploration d'interfaces interactives mêlant illustration vectorielle et ergonomie éditoriale."
-                ],
-                extraHtml: `
-                    <div class="flex items-center justify-between text-xs font-mono-tech">
-                        <span class="text-rose-200">Boîte à idées ouverte en continu</span>
-                        <span class="px-2 py-0.5 border border-pink-400/40 text-pink-200">SANDBOX // LAB</span>
-                    </div>
-                `,
-                actionLabel: "Revenir au Tiroir 01",
-                nextKey: "drawer1",
-                statusAction: "Tiroir 03 inspecté"
-            },
-            cv: {
-                ref: "CURRICULUM VITAE // INTERACTIF",
-                title: "Alanice Wisatzke",
-                isCv: true,
-                objectLabel: "Classeur CV sur le bureau",
-                actionLabel: "Imprimer / Exporter PDF",
-                isPrint: true,
-                statusAction: "CV filtrable par domaine"
-            },
-            future: {
-                ref: "VISION // PROJECTION PROFESSIONNELLE",
-                title: "Où je me projette dans le futur",
-                objectLabel: "Lampe globe étoile sur l'étagère murale",
-                descHeading: "Bâtir, piloter et sécuriser des systèmes concrets",
-                description: "Plutôt que de passer mes journées à coder de façon isolée, ce qui m'anime vraiment, c'est d'avoir une vision globale : concevoir et sécuriser des infrastructures réseau fiables, ou piloter des projets numériques en coordonnant les équipes et les besoins.",
-                techHeading: "Piliers de ma Trajectoire",
-                techs: ["Administration Réseau & Système", "Sécurité des Infrastructures", "Gestion de Projet / Product", "Autonomie & Terrain", "Apprentissage par la Pratique"],
-                featuresHeading: "Feuille de Route",
-                features: [
-                    "Court terme (2026-2027) : Valider mes semestres S3 et S4 en BUT Informatique à l'IUT de Lens en consolidant mes acquis système et réseau.",
-                    "Avril 2027 (10 semaines) : Rejoindre Cafeyn à Paris en tant que stagiaire Cheffe de Projet pour vivre le pilotage produit au cœur d'une équipe tech.",
-                    "Horizon BUT 3 : Intégrer une spécialisation orientée Réseaux, Infrastructure & Sécurité pour approfondir l'architecture système et la cybersécurité.",
-                    "État d'esprit : Apprendre en faisant (« monter, tester, comprendre »), rester curieuse et apporter une dynamique structurée aux équipes."
-                ],
-                extraHtml: `
-                    <div class="flex items-center justify-between text-xs font-mono-tech">
-                        <span class="text-pink-200">Objectif : Allier maîtrise réseau et sens de l'organisation</span>
-                        <span class="px-2 py-0.5 border border-purple-400/40 text-purple-200">CAP 2027+</span>
-                    </div>
-                `,
-                actionLabel: "Consulter mon CV",
-                nextKey: "cv",
-                statusAction: "Feuille de route affichée"
-            },
-            passions: {
-                ref: "PORTRAIT // ÉQUILIBRE & PASSIONS",
-                title: "Passions & Côté Humain",
-                isPassions: true,
-                objectLabel: "Platine vinyle, carnet & fanion",
-                descHeading: "Au-delà des écrans et des terminaux Linux",
-                description: "Parce qu'un parcours informatique est aussi une aventure humaine, voici ce qui nourrit mon énergie, ma discipline et ma créativité au quotidien.",
-                techHeading: "Centres d'Intérêt",
-                techs: ["Musique & Vinyles", "Musculation (4-5x/sem.)", "Dessin au crayon", "Gaming PC", "Supportrice RC Lens", "Esprit d'équipe"],
-                featuresHeading: "Ce que cela apporte à ma façon de travailler",
-                features: [
-                    "Régularité & persévérance : la discipline acquise à la salle de sport se reflète directement dans ma constance sur les projets longs.",
-                    "Sens du détail & créativité : le dessin et la musique nourrissent mon exigence visuelle et mon goût pour les interfaces soignées.",
-                    "Collectif & énergie : l'esprit d'équipe du gaming et la ferveur du RC Lens me poussent à fédérer et à garder le cap."
-                ],
-                actionLabel: "Voir Profil & Contact",
-                nextKey: "about",
-                statusAction: "Rubrique Passions affichée"
-            },
-            about: {
-                ref: "PROFIL // CONTACT & RÉSEAUX",
-                title: "Alanice Wisatzke",
-                objectLabel: "Mug & Smartphone sur le bureau",
-                descHeading: "Profil Professionnel",
-                description: "Étudiante en 2ème année de BUT Informatique à l'IUT de Lens (issue d'un Bac STI2D option SIN), je m'oriente vers l'administration des réseaux, les infrastructures système et la gestion de projet informatique.",
-                techHeading: "Domaines de Compétence",
-                techs: ["Réseaux & Télécoms", "Linux / IPv4 & IPv6", "Gestion de Projet", "Java / JavaFX", "Web (HTML/CSS/PHP/Laravel)", "Python & SQL"],
-                featuresHeading: "Parcours & Positionnement",
-                features: [
-                    "Orientation Réseaux & Infrastructure : conception d'architectures Linux IPv4/IPv6, routage, services DHCP/DNS et filtrage pare-feu.",
-                    "Pilotage & Gestion de Projet : coordination d'équipe, organisation agile et future expérience de Cheffe de Projet chez Cafeyn (Paris, avril 2027).",
-                    "Expérience terrain : stage de responsable de production chez Européenne Sleeves, forgeant mon sens des responsabilités et des délais.",
-                    "Socle logiciel solide : développement orienté objet en Java/JavaFX, qualité logicielle (JUnit, Mockito) et développement web."
-                ],
-                extraHtml: `
-                    <div class="flex flex-wrap items-center justify-between gap-3">
-                        <div class="text-xs text-pink-200">
-                            <span class="font-semibold">Contact direct :</span> alanice.wisatzke@etudiant-but-info.fr
-                        </div>
-                        <div class="flex items-center gap-2">
-                            <button type="button" onclick="copyContactEmail()" class="px-2.5 py-1 rounded-[3px] border border-pink-400/50 bg-pink-500/20 hover:bg-pink-500/40 font-mono-tech text-[11px] text-white cursor-pointer">
-                                Copier e-mail
-                            </button>
-                            <a href="https://gitlab.com" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-[3px] border border-purple-400/50 bg-purple-500/20 hover:bg-purple-500/40 font-mono-tech text-[11px] text-white">
-                                GitLab
-                            </a>
-                            <a href="https://www.linkedin.com" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-[3px] border border-sky-400/50 bg-sky-500/20 hover:bg-sky-500/40 font-mono-tech text-[11px] text-white">
-                                LinkedIn
-                            </a>
-                        </div>
-                    </div>
-                `,
-                actionLabel: "Copier mon e-mail",
-                isCopyEmail: true,
-                statusAction: "Coordonnées disponibles"
-            }
-        };
-
-        // ================= GESTION INTERACTIVE DU SETUP & DU PANNEAU LATÉRAL =================
-        const roomContainer = document.getElementById('roomContainer');
-        const toggleHintsBtn = document.getElementById('toggleHintsBtn');
-        const hintBtnText = document.getElementById('hintBtnText');
-        const cursorTooltip = document.getElementById('cursorTooltip');
-        const tooltipTitle = document.getElementById('tooltipTitle');
-        const tooltipSub = document.getElementById('tooltipSub');
-
-        const inspectorBackdrop = document.getElementById('inspectorBackdrop');
-        const inspectorDrawer = document.getElementById('inspectorDrawer');
-        const closeDrawerBtn = document.getElementById('closeDrawerBtn');
-        const drawerActionBtn = document.getElementById('drawerActionBtn');
-        const drawerStatusMsg = document.getElementById('drawerStatusMsg');
-
-        let hintsEnabled = false;
-        let activeKey = null;
-
-        // Surbrillance globale
-        toggleHintsBtn.addEventListener('click', () => {
-            hintsEnabled = !hintsEnabled;
-            roomContainer.classList.toggle('hints-active', hintsEnabled);
-            hintBtnText.textContent = hintsEnabled ? 'Surbrillance : ON' : 'Surbrillance : OFF';
-            toggleHintsBtn.classList.toggle('border-pink-400', hintsEnabled);
-            toggleHintsBtn.classList.toggle('bg-pink-500/25', hintsEnabled);
+        if (stage === "present") pv("all");
+        const f = document.getElementById("frise");
+        window.scrollTo({
+          top: f.getBoundingClientRect().top + scrollY - 150,
+          behavior: "smooth",
         });
+      }
+      function pv(m) {
+        document
+          .querySelectorAll("[data-pv]")
+          .forEach((b) => b.classList.toggle("on", b.dataset.pv === m));
+        document
+          .getElementById("pv-intro")
+          .classList.toggle("hidden", m === "projets");
+        document
+          .getElementById("pv-projets")
+          .classList.toggle("hidden", m === "intro");
+      }
+      document.querySelector('[data-nav="present"]').classList.add("on");
+      const hd = document.getElementById("top");
+      addEventListener(
+        "scroll",
+        () => hd.classList.toggle("compact", scrollY > 60),
+        { passive: true },
+      );
 
-        // Gestion de tous les éléments interactifs SVG (objets + 3 tiroirs)
-        const interactiveNodes = document.querySelectorAll('.hotspot, .drawer-hotspot');
-        interactiveNodes.forEach(node => {
-            const key = node.getAttribute('data-key');
-            const item = PORTFOLIO_ITEMS[key];
+      // ===== PANNEAU =====
+      const bd = document.getElementById("bd"),
+        dr = document.getElementById("dr"),
+        vCv = document.getElementById("vCv"),
+        vPr = document.getElementById("vPr");
+      const $ = (id) => document.getElementById(id);
+      function shell() {
+        bd.classList.add("open");
+        dr.classList.add("open");
+      }
+      function closeDr() {
+        bd.classList.remove("open");
+        dr.classList.remove("open");
+      }
+      function openCv() {
+        $("dR").textContent = "Curriculum vitae";
+        $("dT").textContent = "Alanice Wisatzke";
+        $("dS").textContent = "BUT Informatique · IUT de Lens";
+        vCv.classList.remove("hidden");
+        vPr.classList.add("hidden");
+        $("dSt").textContent = "CV filtrable par domaine";
+        fcv("all");
+        shell();
+      }
+      function openProject(k) {
+        const p = PROJECTS_DATA[k];
+        if (!p) return;
+        $("dR").textContent = "Projet " + p.n + " · " + p.cat;
+        $("dT").textContent = p.title;
+        $("dS").textContent = p.subtitle;
+        vCv.classList.add("hidden");
+        vPr.classList.remove("hidden");
+        $("pD").textContent = p.description;
+        $("pT").innerHTML = p.techs
+          .map((t) => `<span class="tag">${t}</span>`)
+          .join("");
+        $("pP").innerHTML = p.points.map((t) => `<li>${t}</li>`).join("");
+        $("dSt").textContent = "Fiche projet";
+        shell();
+      }
+      $("dX").addEventListener("click", closeDr);
+      bd.addEventListener("click", closeDr);
+      addEventListener("keydown", (e) => {
+        if (e.key === "Escape") closeDr();
+      });
+      function fcv(c) {
+        document
+          .querySelectorAll("[data-f]")
+          .forEach((b) => b.classList.toggle("on", b.dataset.f === c));
+        document
+          .querySelectorAll(".cvi,.cvi-t")
+          .forEach((i) =>
+            i.classList.toggle(
+              "hidden",
+              !(c === "all" || i.dataset.cat.split(" ").includes(c)),
+            ),
+          );
+      }
 
-            node.addEventListener('mouseenter', () => {
-                if (!item) return;
-                tooltipTitle.textContent = item.title;
-                tooltipSub.textContent = item.ref;
-                cursorTooltip.classList.remove('opacity-0');
-                cursorTooltip.classList.add('opacity-100');
-            });
+      // ===== À PROPOS : ajoute tes images dans le dossier img/ puis renseigne le chemin dans "img" =====
+      const ABOUT = [
+        {
+          t: "Sport",
+          p: "Musculation 4 à 5 fois par semaine : discipline et constance.",
+          img: "img/sport.jpeg",
+        },
+        {
+          t: "Musique",
+          p: "Vinyles, concerts, culture musicale francophone et internationale.",
+          img: "img/musique.jpeg",
+        },
+        {
+          t: "Dessin",
+          p: "Croquis au crayon, attention aux proportions, goût pour le design épuré.",
+          img: "img/dessin.jpeg",
+        },
+        {
+          t: "RC Lens",
+          p: "Supporter du RC Lens, attachement aux valeurs collectives.",
+          img: "img/lens.jpeg",
+        },
+        {
+          t: "Jeux vidéo",
+          p: "Jeux en équipe : communication, stratégie et esprit collectif.",
+          img: "img/jeux.jpeg",
+        },
+      ];
+      $("about-grid").innerHTML = ABOUT.map(
+        (a, i) =>
+          `<article><figure><img src="${a.img}" alt="${a.t}" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'+ ${a.img || "image"}'}))"><\/figure><span class="kicker">0${i + 1}</span><h3>${a.t}</h3><p>${a.p}</p></article>`,
+      ).join("");
 
-            node.addEventListener('mousemove', (e) => {
-                const x = Math.min(Math.max(e.clientX, 120), window.innerWidth - 120);
-                const y = Math.max(e.clientY - 12, 68);
-                cursorTooltip.style.left = `${x}px`;
-                cursorTooltip.style.top = `${y}px`;
-            });
-
-            node.addEventListener('mouseleave', () => {
-                cursorTooltip.classList.remove('opacity-100');
-                cursorTooltip.classList.add('opacity-0');
-            });
-
-            node.addEventListener('click', (e) => {
-                e.stopPropagation();
-                cursorTooltip.classList.remove('opacity-100');
-                cursorTooltip.classList.add('opacity-0');
-                openInspector(key);
-            });
-
-            node.addEventListener('keydown', (e) => {
-                if (e.key === 'Enter' || e.key === ' ') {
-                    e.preventDefault();
-                    openInspector(key);
-                }
-            });
-        });
-
-        // Ouverture du panneau d'inspection latéral
-        function openInspector(key) {
-            const data = PORTFOLIO_ITEMS[key];
-            if (!data) return;
-
-            activeKey = key;
-
-            // Mise en surbrillance de l'élément actif sur le setup et dans la barre de nav
-            document.querySelectorAll('.hotspot, .drawer-hotspot').forEach(el => {
-                el.classList.toggle('is-active', el.getAttribute('data-key') === key);
-            });
-            document.querySelectorAll('.nav-item').forEach(btn => {
-                const navKey = btn.getAttribute('data-nav');
-                const isDrawerMatch = (key.startsWith('drawer') && navKey === 'drawer1');
-                const isSelected = (navKey === key || isDrawerMatch);
-                btn.classList.toggle('border-pink-400', isSelected);
-                btn.classList.toggle('bg-pink-500/30', isSelected);
-            });
-
-            document.getElementById('drawerRef').textContent = data.ref;
-            document.getElementById('drawerTitle').textContent = data.title;
-            document.getElementById('drawerObjectLabel').textContent = `Élément du setup : ${data.objectLabel}`;
-            drawerActionBtn.textContent = data.actionLabel;
-            drawerStatusMsg.textContent = data.statusAction || 'Prêt';
-
-            // Gestion des onglets Tiroirs
-            const drawerTabs = document.getElementById('drawerTabs');
-            if (data.isDrawer) {
-                drawerTabs.classList.remove('hidden');
-                ['drawer1', 'drawer2', 'drawer3'].forEach(dKey => {
-                    const tab = document.getElementById(`tab-${dKey}`);
-                    if (dKey === key) {
-                        tab.className = 'px-2.5 py-2 rounded-[4px] font-mono-tech text-[11px] uppercase tracking-wider border border-pink-400 bg-pink-500 text-white text-center cursor-pointer';
-                    } else {
-                        tab.className = 'px-2.5 py-2 rounded-[4px] font-mono-tech text-[11px] uppercase tracking-wider border border-pink-400/25 bg-white/[0.03] text-pink-200 hover:bg-pink-500/20 text-center cursor-pointer';
-                    }
-                });
-            } else {
-                drawerTabs.classList.add('hidden');
-            }
-
-            // Bascule CV Interactif vs Fiche Standard
-            const cvSection = document.getElementById('cvSection');
-            const standardSection = document.getElementById('standardSection');
-
-            if (data.isCv) {
-                cvSection.classList.remove('hidden');
-                standardSection.classList.add('hidden');
-                filterCv('all');
-            } else {
-                cvSection.classList.add('hidden');
-                standardSection.classList.remove('hidden');
-
-                document.getElementById('secDescHeading').textContent = data.descHeading || 'Présentation';
-                document.getElementById('secDescription').textContent = data.description;
-                document.getElementById('secTechHeading').textContent = data.techHeading || 'Technologies & Outils';
-                document.getElementById('secFeaturesHeading').textContent = data.featuresHeading || 'Points Clés';
-
-                const passionsGrid = document.getElementById('passionsGrid');
-                if (data.isPassions) {
-                    passionsGrid.classList.remove('hidden');
-                } else {
-                    passionsGrid.classList.add('hidden');
-                }
-
-                const techList = document.getElementById('secTechList');
-                techList.innerHTML = '';
-                (data.techs || []).forEach(tech => {
-                    const tag = document.createElement('span');
-                    tag.className = 'px-2.5 py-1 rounded-[3px] font-mono-tech text-[11px] border border-pink-400/35 bg-pink-500/10 text-pink-100';
-                    tag.textContent = tech;
-                    techList.appendChild(tag);
-                });
-
-                const featuresList = document.getElementById('secFeaturesList');
-                featuresList.innerHTML = '';
-                (data.features || []).forEach(feat => {
-                    const li = document.createElement('li');
-                    li.className = 'flex items-start gap-2.5';
-                    li.innerHTML = `<span class="w-1.5 h-1.5 bg-pink-400 mt-2 shrink-0"></span><span>${feat}</span>`;
-                    featuresList.appendChild(li);
-                });
-
-                const extraBox = document.getElementById('secExtraBox');
-                if (data.extraHtml) {
-                    extraBox.innerHTML = data.extraHtml;
-                    extraBox.classList.remove('hidden');
-                } else {
-                    extraBox.classList.add('hidden');
-                }
-            }
-
-            inspectorBackdrop.classList.add('open');
-            inspectorDrawer.classList.add('open');
+      // ===== CV =====
+      function downloadCvFile() {
+        const h = `<!DOCTYPE html><html lang="fr"><head><meta charset="UTF-8"><title>CV — Alanice Wisatzke</title><style>body{font-family:-apple-system,"Segoe UI",Roboto,sans-serif;max-width:780px;margin:40px auto;color:#18181B;line-height:1.55;padding:0 20px}h1{margin-bottom:4px;font-size:26px}.sub{color:#DB2777;font-weight:600;margin-bottom:18px;font-size:14px}h2{font-size:13px;text-transform:uppercase;letter-spacing:.08em;border-bottom:1px solid #FBCFE8;padding-bottom:5px;color:#9D174D;margin-top:26px}ul{padding-left:18px;color:#3F3F46}li{margin-bottom:8px}</style></head><body><h1>Alanice Wisatzke</h1><div class="sub">Étudiante en BUT Informatique (2e année) — IUT de Lens</div><p>Orientée vers l'administration des réseaux et infrastructures ainsi que la gestion de projet informatique.</p><h2>Formation &amp; Parcours</h2><ul><li><strong>BUT Informatique (2e année)</strong> — IUT de Lens : réseaux &amp; systèmes Linux (IPv4/IPv6, routage, nftables), gestion de projet agile, Java/JavaFX, SQL, web.</li><li><strong>Baccalauréat STI2D — Spécialité SIN</strong> : réseaux, systèmes numériques et projets technologiques.</li></ul><h2>Expériences Professionnelles</h2><ul><li><strong>Stage Cheffe de Projet — Cafeyn (Paris)</strong> : 10 semaines à compter du 12 avril 2027.</li><li><strong>Stage Responsable de Production — Européenne Sleeves</strong> : planification, suivi qualité, coordination d'équipe.</li></ul><h2>Projets Réalisés</h2><ul><li><strong>Infrastructure Réseau Linux IPv4/IPv6</strong> : multi-routeurs, DHCP/DNS, nftables.</li><li><strong>Fractalens</strong> : Java / JavaFX, design patterns, JUnit.</li><li><strong>Space Invaders JavaFX</strong> &amp; <strong>Application Cabinet Médical</strong> : Java, IHM, SQL.</li><li><strong>So La Lune</strong> &amp; <strong>Gaïa Festival</strong> : développement web.</li></ul></body></html>`;
+        try {
+          const u = URL.createObjectURL(
+              new Blob([h], { type: "text/html;charset=utf-8" }),
+            ),
+            a = document.createElement("a");
+          a.href = u;
+          a.download = "CV-Alanice-Wisatzke.html";
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          setTimeout(() => URL.revokeObjectURL(u), 1000);
+          fb("Téléchargement lancé : CV-Alanice-Wisatzke.html");
+        } catch (e) {
+          fb("Téléchargement indisponible ici.");
         }
-
-        function closeInspector() {
-            inspectorBackdrop.classList.remove('open');
-            inspectorDrawer.classList.remove('open');
-            document.querySelectorAll('.hotspot, .drawer-hotspot').forEach(el => el.classList.remove('is-active'));
-            document.querySelectorAll('.nav-item').forEach(btn => {
-                btn.classList.remove('border-pink-400', 'bg-pink-500/30');
-            });
-            activeKey = null;
-        }
-
-        closeDrawerBtn.addEventListener('click', closeInspector);
-        inspectorBackdrop.addEventListener('click', closeInspector);
-        document.addEventListener('keydown', (e) => {
-            if (e.key === 'Escape' && inspectorDrawer.classList.contains('open')) {
-                closeInspector();
-            }
-        });
-
-        // Filtrage du CV Interactif
-        function filterCv(category) {
-            document.querySelectorAll('.cv-filter-btn').forEach(btn => {
-                const isSelected = btn.getAttribute('data-filter') === category;
-                btn.className = isSelected
-                    ? 'cv-filter-btn px-2.5 py-1 rounded-[3px] font-mono-tech text-[11px] bg-pink-500 text-white cursor-pointer'
-                    : 'cv-filter-btn px-2.5 py-1 rounded-[3px] font-mono-tech text-[11px] bg-white/5 text-pink-100 hover:bg-pink-500/25 cursor-pointer';
-            });
-
-            document.querySelectorAll('.cv-item').forEach(item => {
-                const cats = (item.getAttribute('data-cat') || '').split(' ');
-                if (category === 'all' || cats.includes(category)) {
-                    item.classList.remove('hidden');
-                } else {
-                    item.classList.add('hidden');
-                }
-            });
-        }
-
-        // Bouton d'action du panneau latéral
-        drawerActionBtn.addEventListener('click', () => {
-            if (!activeKey) return;
-            const data = PORTFOLIO_ITEMS[activeKey];
-            if (data.isCopyEmail) {
-                copyContactEmail();
-            } else if (data.isPrint) {
-                drawerStatusMsg.textContent = 'Ouverture de la fenêtre d’impression...';
-                setTimeout(() => window.print(), 200);
-            } else if (data.nextKey) {
-                openInspector(data.nextKey);
-            } else {
-                drawerStatusMsg.textContent = data.statusAction || 'Action exécutée';
-            }
-        });
-
-        function copyContactEmail() {
-            const email = 'alanice.wisatzke@etudiant-but-info.fr';
-            const input = document.createElement('input');
-            input.value = email;
-            document.body.appendChild(input);
-            input.select();
-            try {
-                document.execCommand('copy');
-                drawerStatusMsg.textContent = `Copié : ${email}`;
-            } catch (err) {
-                drawerStatusMsg.textContent = email;
-            }
-            document.body.removeChild(input);
-        }
+      }
+      function fb(m) {
+        const b = $("fb");
+        b.textContent = m;
+        b.style.display = "block";
+        clearTimeout(window.__t);
+        window.__t = setTimeout(() => (b.style.display = "none"), 3500);
+      }
     </script>
-</body>
+  </body>
 </html>
