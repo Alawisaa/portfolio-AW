@@ -1,0 +1,1758 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alanice Wisatzke — Setup Gaming & Portfolio BUT Informatique</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700&family=Fredoka:wght@500;600;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-wall-top: #1d122b;
+            --bg-wall-bottom: #331c47;
+            --pink-neon: #ff6ec7;
+            --pink-soft: #ffb3e6;
+            --lavender-neon: #c084fc;
+            --cyan-soft: #8be9fd;
+            --desk-surface: #fce7f3;
+            --desk-edge: #f472b6;
+        }
+
+        * {
+            box-sizing: border-box;
+            user-select: none;
+        }
+
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background: radial-gradient(circle at 50% 25%, #3d2159 0%, #1a0f28 70%, #10081a 100%);
+            color: #fdf2f8;
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        h1, h2, h3, .font-display {
+            font-family: 'Fredoka', sans-serif;
+        }
+
+        .font-mono-code {
+            font-family: 'Fira Code', monospace;
+        }
+
+        /* Animations ambiantes */
+        @keyframes neonPulse {
+            0%, 100% {
+                filter: drop-shadow(0 0 6px #ff6ec7) drop-shadow(0 0 16px #ff1493);
+                opacity: 1;
+            }
+            50% {
+                filter: drop-shadow(0 0 3px #ff6ec7) drop-shadow(0 0 10px #ff1493);
+                opacity: 0.88;
+            }
+        }
+
+        @keyframes fairyTwinkle {
+            0%, 100% { opacity: 0.45; transform: scale(0.95); }
+            50% { opacity: 1; transform: scale(1.15); }
+        }
+
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-4px); }
+        }
+
+        @keyframes rgbCycle {
+            0% { stop-color: #ff6ec7; }
+            33% { stop-color: #c084fc; }
+            66% { stop-color: #67e8f9; }
+            100% { stop-color: #ff6ec7; }
+        }
+
+        @keyframes spinSlow {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        @keyframes steamRise {
+            0% { transform: translateY(0) scale(1); opacity: 0.7; }
+            100% { transform: translateY(-18px) scale(1.4); opacity: 0; }
+        }
+
+        @keyframes hintPulse {
+            0%, 100% {
+                filter: drop-shadow(0 0 8px #ff6ec7) drop-shadow(0 0 18px #f472b6);
+            }
+            50% {
+                filter: drop-shadow(0 0 16px #fde047) drop-shadow(0 0 28px #ff6ec7);
+            }
+        }
+
+        .neon-sign-text {
+            animation: neonPulse 3.5s infinite ease-in-out;
+        }
+
+        .fairy-bulb {
+            animation: fairyTwinkle 2.8s infinite ease-in-out;
+            transform-box: fill-box;
+            transform-origin: center;
+        }
+
+        .fan-spin {
+            animation: spinSlow 4s linear infinite;
+            transform-box: fill-box;
+            transform-origin: center;
+        }
+
+        .steam-path {
+            animation: steamRise 2.6s infinite ease-out;
+        }
+
+        .float-item {
+            animation: floatSlow 4s ease-in-out infinite;
+        }
+
+        /* Zones interactives SVG */
+        .interactive-hotspot {
+            cursor: pointer;
+            transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.25s ease;
+            transform-box: fill-box;
+            transform-origin: center bottom;
+        }
+
+        .interactive-hotspot:hover {
+            transform: scale(1.035) translateY(-3px);
+            filter: drop-shadow(0 0 14px rgba(255, 110, 199, 0.9)) drop-shadow(0 0 26px rgba(192, 132, 252, 0.75));
+        }
+
+        .interactive-hotspot:focus {
+            outline: none;
+            transform: scale(1.035) translateY(-3px);
+            filter: drop-shadow(0 0 14px #fde047);
+        }
+
+        /* Mode Indices activé */
+        .hints-active .interactive-hotspot {
+            animation: hintPulse 1.8s infinite ease-in-out;
+        }
+
+        .hint-badge {
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease, transform 0.3s ease;
+            transform: translateY(4px);
+        }
+
+        .hints-active .hint-badge {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Custom Scrollbar pour la modale */
+        .modal-scroll::-webkit-scrollbar {
+            width: 8px;
+        }
+        .modal-scroll::-webkit-scrollbar-track {
+            background: rgba(255, 228, 242, 0.3);
+            border-radius: 9999px;
+        }
+        .modal-scroll::-webkit-scrollbar-thumb {
+            background: linear-gradient(180deg, #f472b6, #c084fc);
+            border-radius: 9999px;
+        }
+
+        /* Glassmorphism girly */
+        .glass-panel {
+            background: rgba(34, 18, 52, 0.78);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1.5px solid rgba(255, 182, 230, 0.32);
+            box-shadow: 0 10px 35px rgba(14, 5, 25, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.15);
+        }
+
+        .modal-card {
+            background: linear-gradient(145deg, rgba(44, 22, 68, 0.96) 0%, rgba(28, 13, 44, 0.98) 100%);
+            border: 2px solid rgba(244, 114, 182, 0.5);
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.75), 0 0 40px rgba(244, 114, 182, 0.25);
+        }
+
+        /* Animation tiroir au survol */
+        .drawer-hotspot {
+            cursor: pointer;
+            transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.25s ease;
+        }
+        .drawer-hotspot:hover {
+            transform: translateX(8px);
+            filter: drop-shadow(0 0 10px rgba(255, 110, 199, 0.95));
+        }
+        .hints-active .drawer-hotspot {
+            animation: hintPulse 1.8s infinite ease-in-out;
+        }
+
+        /* Styles propres pour l'impression du CV */
+        @media print {
+            body * {
+                visibility: hidden;
+            }
+            #projectModal, #projectModal * {
+                visibility: visible;
+            }
+            #projectModal {
+                position: absolute;
+                left: 0;
+                top: 0;
+                width: 100%;
+                background: #ffffff !important;
+                color: #1f122b !important;
+                padding: 0 !important;
+            }
+            #modalDialog {
+                max-width: 100% !important;
+                max-height: none !important;
+                box-shadow: none !important;
+                border: none !important;
+                background: #ffffff !important;
+                color: #1f122b !important;
+            }
+            #closeModalBtn, #modalActionBtn {
+                display: none !important;
+            }
+        }
+    </style>
+</head>
+<body class="selection:bg-pink-400 selection:text-white">
+
+    <!-- Barre supérieure flottante -->
+    <header class="w-full z-20 px-4 pt-3 pb-1 sm:px-6">
+        <div class="max-w-7xl mx-auto glass-panel rounded-2xl px-4 py-2.5 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-pink-500 via-fuchsia-400 to-purple-400 flex items-center justify-center shadow-lg shadow-pink-500/30 text-xl">
+                    🌸
+                </div>
+                <div>
+                    <div class="flex items-center gap-2">
+                        <h1 class="text-base sm:text-lg font-bold tracking-wide text-pink-100">Alanice Wisatzke</h1>
+                        <span class="hidden sm:inline-block text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-pink-500/25 text-pink-200 border border-pink-400/40">
+                            BUT Informatique • 2e année
+                        </span>
+                    </div>
+                    <p class="text-xs text-purple-200/85">Clique sur un objet du setup gaming pour explorer mes projets ✨</p>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-2.5">
+                <!-- Bouton Mode Indices / Surbrillance -->
+                <button id="toggleHintsBtn" type="button"
+                    class="group flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all duration-200 bg-pink-500/20 hover:bg-pink-500/35 text-pink-100 border border-pink-400/50 shadow-md shadow-pink-950/40 active:scale-95">
+                    <span id="hintIcon" class="text-base transition-transform group-hover:rotate-12">✨</span>
+                    <span id="hintBtnText">Indices : OFF</span>
+                </button>
+
+                <!-- Bouton rapide CV Interactif -->
+                <button type="button" onclick="openProjectModal('cv')"
+                    class="flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-purple-500/25 hover:bg-purple-500/40 text-pink-100 border border-purple-400/50 shadow-md transition-all active:scale-95">
+                    <span>📄</span>
+                    <span class="hidden sm:inline">CV Interactif</span>
+                </button>
+
+                <!-- Bouton rapide À propos -->
+                <button type="button" onclick="openProjectModal('about')"
+                    class="flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-gradient-to-r from-pink-500 to-purple-500 hover:from-pink-400 hover:to-purple-400 text-white shadow-lg shadow-pink-500/30 transition-all active:scale-95">
+                    <span>💌</span>
+                    <span class="hidden md:inline">Profil & Contact</span>
+                    <span class="md:hidden">Profil</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Infobulle flottante au survol -->
+    <div id="cursorTooltip"
+        class="fixed z-40 pointer-events-none opacity-0 transition-opacity duration-150 transform -translate-x-1/2 -translate-y-full pb-3">
+        <div class="bg-[#28133d]/95 backdrop-blur-md border-2 border-pink-400 text-pink-50 px-3.5 py-2 rounded-2xl shadow-xl shadow-pink-500/30 flex items-center gap-2.5 whitespace-nowrap">
+            <span id="tooltipEmoji" class="text-lg">🖥️</span>
+            <div>
+                <div id="tooltipTitle" class="text-xs font-bold text-pink-200 leading-tight">Titre du projet</div>
+                <div id="tooltipSub" class="text-[11px] text-purple-200/80">Cliquer pour ouvrir la fiche</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scène principale du Setup Gaming SVG -->
+    <main class="flex-1 flex items-center justify-center px-2 sm:px-6 py-2 relative overflow-hidden">
+        <div id="roomContainer" class="w-full max-w-7xl mx-auto relative">
+            <!-- SVG Illustratif complet du bureau gaming -->
+            <svg id="gamingSetupSvg" viewBox="0 0 1400 760" class="w-full h-auto rounded-3xl shadow-2xl border border-pink-400/25 bg-[#1b0f29]" role="img" aria-label="Setup gaming girly interactif d'Alanice Wisatzke">
+                <defs>
+                    <!-- Dégradés d'ambiance -->
+                    <linearGradient id="wallGrad" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" stop-color="#1b0e29"/>
+                        <stop offset="55%" stop-color="#2e1844"/>
+                        <stop offset="100%" stop-color="#43215c"/>
+                    </linearGradient>
+
+                    <radialGradient id="ambientPinkGlow" cx="50%" cy="42%" r="55%">
+                        <stop offset="0%" stop-color="#ff6ec7" stop-opacity="0.28"/>
+                        <stop offset="55%" stop-color="#c084fc" stop-opacity="0.12"/>
+                        <stop offset="100%" stop-color="#1b0e29" stop-opacity="0"/>
+                    </radialGradient>
+
+                    <linearGradient id="deskTopGrad" x1="0" y1="0" x2="1" y2="0">
+                        <stop offset="0%" stop-color="#f9d8ea"/>
+                        <stop offset="50%" stop-color="#fff0f7"/>
+                        <stop offset="100%" stop-color="#f3d4f8"/>
+                    </linearGradient>
+
+                    <linearGradient id="deskFrontGrad" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" stop-color="#f472b6"/>
+                        <stop offset="100%" stop-color="#be185d"/>
+                    </linearGradient>
+
+                    <linearGradient id="deskMatGrad" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0%" stop-color="#fbcfe8"/>
+                        <stop offset="50%" stop-color="#e9d5ff"/>
+                        <stop offset="100%" stop-color="#f5d0fe"/>
+                    </linearGradient>
+
+                    <linearGradient id="pcCaseGlass" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0%" stop-color="#ff85d0" stop-opacity="0.25"/>
+                        <stop offset="50%" stop-color="#c084fc" stop-opacity="0.15"/>
+                        <stop offset="100%" stop-color="#67e8f9" stop-opacity="0.22"/>
+                    </linearGradient>
+
+                    <linearGradient id="screenMainBg" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0%" stop-color="#28123d"/>
+                        <stop offset="100%" stop-color="#160a24"/>
+                    </linearGradient>
+
+                    <linearGradient id="screenVertBg" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" stop-color="#140c24"/>
+                        <stop offset="100%" stop-color="#24133d"/>
+                    </linearGradient>
+
+                    <filter id="neonGlow" x="-30%" y="-30%" width="160%" height="160%">
+                        <feGaussianBlur stdDeviation="4" result="blur"/>
+                        <feMerge>
+                            <feMergeNode in="blur"/>
+                            <feMergeNode in="SourceGraphic"/>
+                        </feMerge>
+                    </filter>
+
+                    <filter id="softShadow" x="-20%" y="-20%" width="140%" height="140%">
+                        <feDropShadow dx="0" dy="8" stdDeviation="8" flood-color="#12051f" flood-opacity="0.55"/>
+                    </filter>
+
+                    <clipPath id="mainScreenClip">
+                        <rect x="444" y="218" width="442" height="248" rx="10"/>
+                    </clipPath>
+
+                    <clipPath id="vertScreenClip">
+                        <rect x="246" y="182" width="156" height="278" rx="8"/>
+                    </clipPath>
+
+                    <clipPath id="pcWindowClip">
+                        <rect x="975" y="198" width="165" height="292" rx="10"/>
+                    </clipPath>
+                </defs>
+
+                <!-- ================= ARRIÈRE-PLAN CHAMBRE COSY ================= -->
+                <rect x="0" y="0" width="1400" height="760" fill="url(#wallGrad)"/>
+                <rect x="0" y="0" width="1400" height="760" fill="url(#ambientPinkGlow)"/>
+
+                <!-- Panneaux muraux acoustiques hexagonaux pastel -->
+                <g opacity="0.45">
+                    <polygon points="110,120 135,105 160,120 160,148 135,163 110,148" fill="#4c286e" stroke="#f472b6" stroke-width="1.5"/>
+                    <polygon points="164,120 189,105 214,120 214,148 189,163 164,148" fill="#6b328a" stroke="#c084fc" stroke-width="1.5"/>
+                    <polygon points="137,166 162,151 187,166 187,194 162,209 137,194" fill="#83388e" stroke="#f9a8d4" stroke-width="1.5"/>
+                    <polygon points="83,166 108,151 133,166 133,194 108,209 83,194" fill="#3e2059" stroke="#e879f9" stroke-width="1.5"/>
+
+                    <!-- Hexagones côté droit -->
+                    <polygon points="1210,140 1235,125 1260,140 1260,168 1235,183 1210,168" fill="#5e2a7d" stroke="#f472b6" stroke-width="1.5"/>
+                    <polygon points="1264,140 1289,125 1314,140 1314,168 1289,183 1264,168" fill="#432061" stroke="#c084fc" stroke-width="1.5"/>
+                    <polygon points="1237,186 1262,171 1287,186 1287,214 1262,229 1237,214" fill="#7c3387" stroke="#f9a8d4" stroke-width="1.5"/>
+                </g>
+
+                <!-- Étagère murale supérieure avec déco kawaii -->
+                <g filter="url(#softShadow)">
+                    <rect x="470" y="92" width="420" height="14" rx="7" fill="#fce7f3"/>
+                    <rect x="470" y="102" width="420" height="6" rx="3" fill="#f472b6"/>
+                    <!-- Petits livres pastel -->
+                    <rect x="495" y="46" width="14" height="46" rx="3" fill="#f9a8d4"/>
+                    <rect x="511" y="52" width="14" height="40" rx="3" fill="#d8b4fe"/>
+                    <rect x="527" y="42" width="16" height="50" rx="3" fill="#fbcfe8"/>
+                    <rect x="546" y="55" width="13" height="37" rx="3" fill="#a5f3fc" transform="rotate(-8 546 92)"/>
+
+                    <!-- Petite plante tombante -->
+                    <path d="M825,62 L855,62 L850,92 L830,92 Z" fill="#f472b6"/>
+                    <circle cx="832" cy="56" r="10" fill="#6ee7b7"/>
+                    <circle cx="846" cy="54" r="11" fill="#34d399"/>
+                    <circle cx="855" cy="64" r="8" fill="#a7f3d0"/>
+                    <path d="M852,72 Q865,95 858,125" stroke="#34d399" stroke-width="4" fill="none" stroke-linecap="round"/>
+                    <circle cx="860" cy="105" r="5" fill="#6ee7b7"/>
+                    <circle cx="858" cy="124" r="5" fill="#34d399"/>
+
+                    <!-- Figurine chat porte-bonheur rose -->
+                    <g transform="translate(620, 44)">
+                        <ellipse cx="20" cy="32" rx="16" ry="16" fill="#fff1f2"/>
+                        <circle cx="20" cy="16" r="13" fill="#fff1f2"/>
+                        <polygon points="9,8 12,-2 18,6" fill="#fda4af"/>
+                        <polygon points="31,8 28,-2 22,6" fill="#fda4af"/>
+                        <circle cx="15" cy="15" r="2" fill="#4c1d95"/>
+                        <circle cx="25" cy="15" r="2" fill="#4c1d95"/>
+                        <ellipse cx="20" cy="19" rx="2.5" ry="1.5" fill="#fb7185"/>
+                        <rect x="13" y="25" width="14" height="4" rx="2" fill="#f43f5e"/>
+                        <circle cx="20" cy="29" r="3" fill="#fde047"/>
+                    </g>
+
+                    <!-- ================= ÉLÉMENT INTERACTIF DÉDIÉ : OÙ JE ME PROJETTE / FUTUR (LAMPE GLOBE ÉTOILE SUR L'ÉTAGÈRE) ================= -->
+                    <g class="interactive-hotspot" data-project="future" tabindex="0" role="button" aria-label="Où je me projette dans le futur - Lampe Globe Étoile sur l'étagère">
+                        <g transform="translate(730, 32)">
+                            <!-- Socle rose & doré posé sur l'étagère -->
+                            <path d="M8,48 L42,48 L38,60 L12,60 Z" fill="#f472b6" stroke="#fff1f2" stroke-width="1.5"/>
+                            <!-- Globe lumineux -->
+                            <circle cx="25" cy="26" r="23" fill="rgba(192, 132, 252, 0.38)" stroke="#f9a8d4" stroke-width="2.2"/>
+                            <!-- Étoile brillante à l'intérieur -->
+                            <polygon points="25,9 29,19 39.5,19.5 31,26.5 34,36.5 25,30.5 16,36.5 19,26.5 10.5,19.5 21,19" fill="#fde047" filter="url(#neonGlow)"/>
+                            <circle cx="16" cy="15" r="2" fill="#ffffff"/>
+                            <circle cx="34" cy="14" r="1.8" fill="#ff85d0"/>
+                        </g>
+                        <!-- Badge indice -->
+                        <g class="hint-badge" transform="translate(696, 4)">
+                            <rect x="0" y="0" width="118" height="24" rx="12" fill="#a855f7" stroke="#ffffff" stroke-width="1.5"/>
+                            <text x="59" y="16" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">🚀 Mon Futur</text>
+                        </g>
+                    </g>
+                </g>
+
+                <!-- Néon mural personnalisé "Alanice" -->
+                <g class="neon-sign-text" transform="translate(575, 130)">
+                    <rect x="0" y="0" width="210" height="52" rx="26" fill="rgba(255, 110, 199, 0.08)" stroke="#ff6ec7" stroke-width="2.5" filter="url(#neonGlow)"/>
+                    <text x="105" y="35" text-anchor="middle" font-family="'Fredoka', cursive" font-size="27" font-weight="700" fill="#ffd6f0" stroke="#ff3ea5" stroke-width="0.8" letter-spacing="2">
+                        ♡ Alanice ♡
+                    </text>
+                </g>
+
+                <!-- Guirlande lumineuse LED en haut -->
+                <g>
+                    <path d="M0,18 Q230,68 460,22 Q700,72 940,22 Q1170,68 1400,18" fill="none" stroke="#f9a8d4" stroke-width="2" opacity="0.65"/>
+                    <circle class="fairy-bulb" cx="95" cy="36" r="5" fill="#fde047" style="animation-delay: 0.1s"/>
+                    <circle class="fairy-bulb" cx="215" cy="48" r="5.5" fill="#ff85d0" style="animation-delay: 0.6s"/>
+                    <circle class="fairy-bulb" cx="340" cy="40" r="5" fill="#a5f3fc" style="animation-delay: 1.1s"/>
+                    <circle class="fairy-bulb" cx="460" cy="23" r="5.5" fill="#fde047" style="animation-delay: 0.4s"/>
+                    <circle class="fairy-bulb" cx="585" cy="44" r="5" fill="#ff85d0" style="animation-delay: 1.4s"/>
+                    <circle class="fairy-bulb" cx="705" cy="48" r="5.5" fill="#d8b4fe" style="animation-delay: 0.8s"/>
+                    <circle class="fairy-bulb" cx="830" cy="40" r="5" fill="#fde047" style="animation-delay: 1.7s"/>
+                    <circle class="fairy-bulb" cx="950" cy="24" r="5.5" fill="#ff85d0" style="animation-delay: 0.3s"/>
+                    <circle class="fairy-bulb" cx="1080" cy="44" r="5" fill="#a5f3fc" style="animation-delay: 1.2s"/>
+                    <circle class="fairy-bulb" cx="1215" cy="44" r="5.5" fill="#fde047" style="animation-delay: 0.9s"/>
+                    <circle class="fairy-bulb" cx="1330" cy="30" r="5" fill="#ff85d0" style="animation-delay: 1.5s"/>
+                </g>
+
+                <!-- ================= BUREAU & TAPIS DE SOURIS XXL ================= -->
+                <!-- Pieds du bureau -->
+                <rect x="130" y="555" width="36" height="205" rx="6" fill="#f9a8d4"/>
+                <rect x="1234" y="555" width="36" height="205" rx="6" fill="#f9a8d4"/>
+
+                <!-- CAISSON 3 TIROIRS INTERACTIF : PROJETS À VENIR -->
+                <g filter="url(#softShadow)">
+                    <!-- Structure du caisson -->
+                    <rect x="172" y="562" width="188" height="198" rx="12" fill="#fce7f3" stroke="#f472b6" stroke-width="2.5"/>
+
+                    <!-- Tiroir 1 : Réseau, Infra & Sécurité -->
+                    <g class="drawer-hotspot" data-project="drawer1" tabindex="0" role="button" aria-label="Tiroir 1 - Projets à venir : Réseau, Infra et Sécurité">
+                        <rect x="183" y="574" width="166" height="53" rx="8" fill="#fbcfe8" stroke="#ec4899" stroke-width="1.5"/>
+                        <rect x="242" y="587" width="48" height="7" rx="3.5" fill="#ec4899"/>
+                        <text x="266" y="614" text-anchor="middle" font-family="'Fredoka', sans-serif" font-size="10.5" font-weight="700" fill="#831843">🔒 01. Réseau & Sécurité</text>
+                        <g class="hint-badge" transform="translate(362, 588)">
+                            <rect x="0" y="0" width="142" height="22" rx="11" fill="#ec4899" stroke="#ffffff" stroke-width="1.2"/>
+                            <text x="71" y="14.5" text-anchor="middle" font-size="10" font-weight="700" fill="#ffffff">Tiroir 1 : Futur Infra</text>
+                        </g>
+                    </g>
+
+                    <!-- Tiroir 2 : Gestion de projet & Produit -->
+                    <g class="drawer-hotspot" data-project="drawer2" tabindex="0" role="button" aria-label="Tiroir 2 - Projets à venir : Gestion de projet et Produit">
+                        <rect x="183" y="635" width="166" height="53" rx="8" fill="#f3e8ff" stroke="#a855f7" stroke-width="1.5"/>
+                        <rect x="242" y="648" width="48" height="7" rx="3.5" fill="#9333ea"/>
+                        <text x="266" y="675" text-anchor="middle" font-family="'Fredoka', sans-serif" font-size="10.5" font-weight="700" fill="#581c87">📋 02. Gestion de Projet</text>
+                        <g class="hint-badge" transform="translate(362, 649)">
+                            <rect x="0" y="0" width="148" height="22" rx="11" fill="#9333ea" stroke="#ffffff" stroke-width="1.2"/>
+                            <text x="74" y="14.5" text-anchor="middle" font-size="10" font-weight="700" fill="#ffffff">Tiroir 2 : Cafeyn & PM</text>
+                        </g>
+                    </g>
+
+                    <!-- Tiroir 3 : Labs créatifs, Web & Perso -->
+                    <g class="drawer-hotspot" data-project="drawer3" tabindex="0" role="button" aria-label="Tiroir 3 - Projets à venir : Labs créatifs, Web et Perso">
+                        <rect x="183" y="696" width="166" height="53" rx="8" fill="#ffe4e6" stroke="#f43f5e" stroke-width="1.5"/>
+                        <rect x="242" y="709" width="48" height="7" rx="3.5" fill="#e11d48"/>
+                        <text x="266" y="736" text-anchor="middle" font-family="'Fredoka', sans-serif" font-size="10.5" font-weight="700" fill="#881337">✨ 03. Labs Créatifs & Web</text>
+                        <g class="hint-badge" transform="translate(362, 710)">
+                            <rect x="0" y="0" width="146" height="22" rx="11" fill="#e11d48" stroke="#ffffff" stroke-width="1.2"/>
+                            <text x="73" y="14.5" text-anchor="middle" font-size="10" font-weight="700" fill="#ffffff">Tiroir 3 : Idées & Labs</text>
+                        </g>
+                    </g>
+                </g>
+
+                <!-- Plateau du bureau -->
+                <g filter="url(#softShadow)">
+                    <polygon points="95,500 1305,500 1355,546 45,546" fill="url(#deskTopGrad)"/>
+                    <rect x="45" y="544" width="1310" height="18" rx="8" fill="url(#deskFrontGrad)"/>
+                    <!-- Bandeau LED sous le bureau -->
+                    <line x1="65" y1="562" x2="1335" y2="562" stroke="#ff6ec7" stroke-width="4" filter="url(#neonGlow)"/>
+                </g>
+
+                <!-- Tapis de souris XXL kawaii nuages & étoiles -->
+                <g>
+                    <polygon points="340,506 955,506 985,540 310,540" fill="url(#deskMatGrad)" stroke="#f472b6" stroke-width="2"/>
+                    <!-- Motifs nuages sur le tapis -->
+                    <circle cx="365" cy="526" r="8" fill="#ffffff" opacity="0.65"/>
+                    <circle cx="375" cy="524" r="10" fill="#ffffff" opacity="0.65"/>
+                    <circle cx="386" cy="527" r="7" fill="#ffffff" opacity="0.65"/>
+                    <circle cx="920" cy="524" r="9" fill="#ffffff" opacity="0.65"/>
+                    <circle cx="932" cy="522" r="11" fill="#ffffff" opacity="0.65"/>
+                    <circle cx="944" cy="525" r="8" fill="#ffffff" opacity="0.65"/>
+                </g>
+
+                <!-- Clavier mécanique rose rétroéclairé RGB (décoratif) -->
+                <g transform="translate(475, 510)">
+                    <polygon points="10,0 320,0 332,25 -2,25" fill="#fff1f2" stroke="#f472b6" stroke-width="2"/>
+                    <!-- Rétroéclairage sous les touches -->
+                    <polygon points="12,3 318,3 328,22 2,22" fill="#ff6ec7" opacity="0.45"/>
+                    <!-- Rangées de touches pastel -->
+                    <g fill="#fce7f3" stroke="#f9a8d4" stroke-width="0.8">
+                        <rect x="16" y="4" width="14" height="4" rx="1"/>
+                        <rect x="33" y="4" width="14" height="4" rx="1"/>
+                        <rect x="50" y="4" width="14" height="4" rx="1"/>
+                        <rect x="67" y="4" width="14" height="4" rx="1"/>
+                        <rect x="84" y="4" width="14" height="4" rx="1"/>
+                        <rect x="101" y="4" width="14" height="4" rx="1"/>
+                        <rect x="118" y="4" width="14" height="4" rx="1"/>
+                        <rect x="135" y="4" width="14" height="4" rx="1"/>
+                        <rect x="152" y="4" width="14" height="4" rx="1"/>
+                        <rect x="169" y="4" width="14" height="4" rx="1"/>
+                        <rect x="186" y="4" width="14" height="4" rx="1"/>
+                        <rect x="203" y="4" width="14" height="4" rx="1"/>
+                        <rect x="220" y="4" width="14" height="4" rx="1"/>
+                        <rect x="237" y="4" width="14" height="4" rx="1"/>
+                        <rect x="254" y="4" width="14" height="4" rx="1"/>
+                        <rect x="275" y="4" width="38" height="4" rx="1" fill="#f9a8d4"/>
+
+                        <rect x="12" y="10" width="22" height="4" rx="1" fill="#f9a8d4"/>
+                        <rect x="37" y="10" width="16" height="4" rx="1"/>
+                        <rect x="56" y="10" width="16" height="4" rx="1"/>
+                        <rect x="75" y="10" width="16" height="4" rx="1"/>
+                        <rect x="94" y="10" width="16" height="4" rx="1"/>
+                        <rect x="113" y="10" width="16" height="4" rx="1"/>
+                        <rect x="132" y="10" width="16" height="4" rx="1"/>
+                        <rect x="151" y="10" width="16" height="4" rx="1"/>
+                        <rect x="170" y="10" width="16" height="4" rx="1"/>
+                        <rect x="189" y="10" width="16" height="4" rx="1"/>
+                        <rect x="208" y="10" width="16" height="4" rx="1"/>
+                        <rect x="227" y="10" width="16" height="4" rx="1"/>
+                        <rect x="246" y="10" width="30" height="4" rx="1" fill="#e9d5ff"/>
+                        <rect x="280" y="10" width="36" height="4" rx="1"/>
+
+                        <!-- Barre espace rose -->
+                        <rect x="8" y="16" width="24" height="5" rx="1.5" fill="#e9d5ff"/>
+                        <rect x="36" y="16" width="22" height="5" rx="1.5"/>
+                        <rect x="62" y="16" width="22" height="5" rx="1.5"/>
+                        <rect x="88" y="16" width="128" height="5" rx="2" fill="#f472b6"/>
+                        <rect x="220" y="16" width="22" height="5" rx="1.5"/>
+                        <rect x="246" y="16" width="22" height="5" rx="1.5"/>
+                        <rect x="272" y="16" width="46" height="5" rx="1.5" fill="#e9d5ff"/>
+                    </g>
+                </g>
+
+                <!-- Souris gaming sans fil rose pastel (décoratif) -->
+                <g transform="translate(845, 513)">
+                    <ellipse cx="22" cy="11" rx="20" ry="10" fill="#fff1f2" stroke="#f472b6" stroke-width="2"/>
+                    <path d="M16,2 L16,11 M2,11 L24,11" stroke="#f9a8d4" stroke-width="1.5"/>
+                    <rect x="11" y="8" width="6" height="3" rx="1.5" fill="#ff6ec7"/>
+                </g>
+
+                <!-- ================= ÉLÉMENT INTERACTIF 6 : AFFICHE / VINYLE AU MUR ================= -->
+                <g class="interactive-hotspot" data-project="gaia" tabindex="0" role="button" aria-label="Projet Gaïa Festival - Affiche et Vinyle mural">
+                    <!-- Cadre Poster Gaïa Festival -->
+                    <g filter="url(#softShadow)">
+                        <rect x="76" y="218" width="124" height="162" rx="10" fill="#fff1f2" stroke="#f472b6" stroke-width="3.5"/>
+                        <rect x="85" y="227" width="106" height="144" rx="6" fill="#1e293b"/>
+                        <!-- Illustration Soleil & Nature éco-festival -->
+                        <circle cx="138" cy="276" r="28" fill="#fde047" opacity="0.9"/>
+                        <path d="M85,322 Q115,295 142,318 T191,310 L191,371 L85,371 Z" fill="#10b981"/>
+                        <path d="M85,338 Q125,318 191,334 L191,371 L85,371 Z" fill="#059669"/>
+                        <text x="138" y="250" text-anchor="middle" font-family="'Fredoka', sans-serif" font-size="13" font-weight="700" fill="#fef08a" letter-spacing="1">GAÏA</text>
+                        <text x="138" y="357" text-anchor="middle" font-family="'Quicksand', sans-serif" font-size="9" font-weight="700" fill="#ecfdf5">ECO FESTIVAL</text>
+                    </g>
+
+                    <!-- Vinyle décoratif rose pastel à côté -->
+                    <g transform="translate(182, 345)">
+                        <circle cx="0" cy="0" r="34" fill="#1f122b" stroke="#f472b6" stroke-width="2.5"/>
+                        <circle cx="0" cy="0" r="25" fill="none" stroke="#c084fc" stroke-width="0.8" opacity="0.5"/>
+                        <circle cx="0" cy="0" r="19" fill="none" stroke="#f9a8d4" stroke-width="0.8" opacity="0.5"/>
+                        <circle cx="0" cy="0" r="11" fill="#ff85d0"/>
+                        <circle cx="0" cy="0" r="3.5" fill="#fff1f2"/>
+                    </g>
+
+                    <!-- Badge indice -->
+                    <g class="hint-badge" transform="translate(76, 186)">
+                        <rect x="0" y="0" width="128" height="24" rx="12" fill="#ec4899" stroke="#ffffff" stroke-width="1.5"/>
+                        <text x="64" y="16" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">🌿 Gaïa Festival</text>
+                    </g>
+                </g>
+
+                <!-- ================= ÉLÉMENT INTERACTIF 2 : MONITEUR VERTICAL SECONDAIRE ================= -->
+                <g class="interactive-hotspot" data-project="network" tabindex="0" role="button" aria-label="Projet Infrastructure Réseau Linux IPv4/IPv6 - Moniteur vertical">
+                    <!-- Bras support moniteur -->
+                    <rect x="314" y="455" width="20" height="50" rx="4" fill="#f9a8d4"/>
+                    <ellipse cx="324" cy="504" rx="34" ry="7" fill="#f472b6"/>
+
+                    <!-- Châssis moniteur vertical rose pastel -->
+                    <g filter="url(#softShadow)">
+                        <rect x="236" y="172" width="176" height="298" rx="16" fill="#fff1f2" stroke="#f472b6" stroke-width="4"/>
+                        <rect x="246" y="182" width="156" height="278" rx="8" fill="url(#screenVertBg)"/>
+                    </g>
+
+                    <!-- Contenu terminal Linux / Topologie réseau -->
+                    <g clip-path="url(#vertScreenClip)">
+                        <!-- Barre titre terminal -->
+                        <rect x="246" y="182" width="156" height="22" fill="#3b1d5e"/>
+                        <circle cx="258" cy="193" r="4" fill="#ff6ec7"/>
+                        <circle cx="270" cy="193" r="4" fill="#fde047"/>
+                        <circle cx="282" cy="193" r="4" fill="#6ee7b7"/>
+                        <text x="335" y="196" text-anchor="middle" font-family="'Fira Code', monospace" font-size="8.5" fill="#f5d0fe">root@router-ipv6:~</text>
+
+                        <!-- Code & logs réseau -->
+                        <text x="254" y="218" font-family="'Fira Code', monospace" font-size="8.5" fill="#6ee7b7">$ ip -6 addr show</text>
+                        <text x="254" y="232" font-family="'Fira Code', monospace" font-size="8" fill="#e9d5ff">eth0: 2001:db8:10::1/64</text>
+                        <text x="254" y="245" font-family="'Fira Code', monospace" font-size="8" fill="#f9a8d4">eth1: 192.168.10.254/24</text>
+                        <text x="254" y="262" font-family="'Fira Code', monospace" font-size="8.5" fill="#6ee7b7">$ nft list ruleset</text>
+                        <text x="254" y="275" font-family="'Fira Code', monospace" font-size="8" fill="#93c5fd">table inet filter {</text>
+                        <text x="262" y="287" font-family="'Fira Code', monospace" font-size="8" fill="#fde047">chain forward { accept }</text>
+                        <text x="254" y="299" font-family="'Fira Code', monospace" font-size="8" fill="#93c5fd">}</text>
+
+                        <!-- Mini schéma topologie multi-routeurs -->
+                        <rect x="256" y="314" width="136" height="132" rx="8" fill="rgba(255,255,255,0.05)" stroke="#c084fc" stroke-width="1"/>
+                        <line x1="324" y1="342" x2="286" y2="392" stroke="#ff6ec7" stroke-width="2"/>
+                        <line x1="324" y1="342" x2="362" y2="392" stroke="#67e8f9" stroke-width="2"/>
+                        <line x1="286" y1="392" x2="362" y2="392" stroke="#c084fc" stroke-width="2" stroke-dasharray="3,2"/>
+
+                        <circle cx="324" cy="342" r="14" fill="#ec4899" stroke="#fff" stroke-width="1.5"/>
+                        <text x="324" y="345" text-anchor="middle" font-size="8" font-weight="bold" fill="#fff">R1</text>
+
+                        <circle cx="286" cy="396" r="13" fill="#8b5cf6" stroke="#fff" stroke-width="1.5"/>
+                        <text x="286" y="399" text-anchor="middle" font-size="8" font-weight="bold" fill="#fff">R2</text>
+
+                        <circle cx="362" cy="396" r="13" fill="#06b6d4" stroke="#fff" stroke-width="1.5"/>
+                        <text x="362" y="399" text-anchor="middle" font-size="8" font-weight="bold" fill="#fff">DNS</text>
+
+                        <text x="324" y="434" text-anchor="middle" font-family="'Fira Code', monospace" font-size="8" fill="#fbcfe8">DHCP • DNS • NFTABLES</text>
+                    </g>
+
+                    <!-- Badge indice -->
+                    <g class="hint-badge" transform="translate(244, 140)">
+                        <rect x="0" y="0" width="160" height="24" rx="12" fill="#8b5cf6" stroke="#ffffff" stroke-width="1.5"/>
+                        <text x="80" y="16" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">🌐 Réseau Linux IPv6</text>
+                    </g>
+                </g>
+
+                <!-- ================= ÉLÉMENT INTERACTIF 1 : ÉCRAN PRINCIPAL INCURVÉ ================= -->
+                <g class="interactive-hotspot" data-project="solalune" tabindex="0" role="button" aria-label="Projet Site Communautaire So La Lune - Écran principal">
+                    <!-- Pied design rose & blanc du moniteur -->
+                    <polygon points="650,474 680,474 692,504 638,504" fill="#fce7f3" stroke="#f472b6" stroke-width="2"/>
+                    <polygon points="595,502 735,502 745,508 585,508" fill="#f472b6"/>
+
+                    <!-- Châssis écran principal incurvé -->
+                    <g filter="url(#softShadow)">
+                        <rect x="432" y="206" width="466" height="272" rx="18" fill="#fff1f2" stroke="#f472b6" stroke-width="4.5"/>
+                        <rect x="444" y="218" width="442" height="248" rx="10" fill="url(#screenMainBg)"/>
+                    </g>
+
+                    <!-- Interface Web "So La Lune Fan Hub" affichée sur l'écran -->
+                    <g clip-path="url(#mainScreenClip)">
+                        <!-- Navbar site web -->
+                        <rect x="444" y="218" width="442" height="30" fill="#32164d"/>
+                        <circle cx="462" cy="233" r="6" fill="#ff6ec7"/>
+                        <text x="476" y="237" font-family="'Fredoka', sans-serif" font-size="12" font-weight="700" fill="#fdf2f8">SO LA LUNE • FAN CLUB</text>
+                        <rect x="745" y="225" width="58" height="16" rx="8" fill="#ec4899"/>
+                        <text x="774" y="236" text-anchor="middle" font-size="8.5" font-weight="700" fill="#fff">Tierlist</text>
+                        <rect x="810" y="225" width="62" height="16" rx="8" fill="#8b5cf6"/>
+                        <text x="841" y="236" text-anchor="middle" font-size="8.5" font-weight="700" fill="#fff">Mini-Jeux</text>
+
+                        <!-- Bannière artiste + croissant de lune -->
+                        <rect x="458" y="258" width="414" height="68" rx="10" fill="rgba(236, 72, 153, 0.22)" stroke="#f472b6" stroke-width="1"/>
+                        <circle cx="496" cy="292" r="22" fill="#fde047"/>
+                        <circle cx="504" cy="287" r="18" fill="#2d1445"/>
+                        <text x="534" y="286" font-family="'Fredoka', sans-serif" font-size="15" font-weight="700" fill="#fce7f3">L'Univers Musical de So La Lune</text>
+                        <text x="534" y="305" font-size="10" fill="#f9a8d4">Actualités, Discographie, Tierlist Interactive & Quiz PHP/HTML/CSS</text>
+
+                        <!-- Aperçu Tierlist S / A / B -->
+                        <g transform="translate(458, 338)">
+                            <!-- Rang S -->
+                            <rect x="0" y="0" width="32" height="28" rx="5" fill="#fb7185"/>
+                            <text x="16" y="19" text-anchor="middle" font-weight="800" font-size="13" fill="#fff">S</text>
+                            <rect x="38" y="0" width="230" height="28" rx="5" fill="rgba(255,255,255,0.08)"/>
+                            <rect x="44" y="4" width="56" height="20" rx="4" fill="#f472b6"/>
+                            <text x="72" y="17" text-anchor="middle" font-size="8" font-weight="700" fill="#fff">Fissure de vie</text>
+                            <rect x="106" y="4" width="56" height="20" rx="4" fill="#c084fc"/>
+                            <text x="134" y="17" text-anchor="middle" font-size="8" font-weight="700" fill="#fff">Tsuki</text>
+                            <rect x="168" y="4" width="56" height="20" rx="4" fill="#60a5fa"/>
+                            <text x="196" y="17" text-anchor="middle" font-size="8" font-weight="700" fill="#fff">Rodéo</text>
+
+                            <!-- Rang A -->
+                            <rect x="0" y="35" width="32" height="28" rx="5" fill="#fbbf24"/>
+                            <text x="16" y="54" text-anchor="middle" font-weight="800" font-size="13" fill="#fff">A</text>
+                            <rect x="38" y="35" width="230" height="28" rx="5" fill="rgba(255,255,255,0.08)"/>
+                            <rect x="44" y="39" width="64" height="20" rx="4" fill="#34d399"/>
+                            <text x="76" y="52" text-anchor="middle" font-size="8" font-weight="700" fill="#fff">L'enfant de la pluie</text>
+                            <rect x="114" y="39" width="54" height="20" rx="4" fill="#f9a8d4"/>
+                            <text x="141" y="52" text-anchor="middle" font-size="8" font-weight="700" fill="#4c1d95">Nouveau</text>
+
+                            <!-- Rang B -->
+                            <rect x="0" y="70" width="32" height="28" rx="5" fill="#38bdf8"/>
+                            <text x="16" y="89" text-anchor="middle" font-weight="800" font-size="13" fill="#fff">B</text>
+                            <rect x="38" y="70" width="230" height="28" rx="5" fill="rgba(255,255,255,0.08)"/>
+                            <rect x="44" y="74" width="58" height="20" rx="4" fill="#a78bfa"/>
+                            <text x="73" y="87" text-anchor="middle" font-size="8" font-weight="700" fill="#fff">Orage</text>
+                        </g>
+
+                        <!-- Carte Mini-jeu à droite sur l'écran -->
+                        <g transform="translate(740, 338)">
+                            <rect x="0" y="0" width="132" height="98" rx="10" fill="rgba(192, 132, 252, 0.2)" stroke="#c084fc" stroke-width="1.2"/>
+                            <text x="66" y="24" text-anchor="middle" font-size="18">🎮</text>
+                            <text x="66" y="44" text-anchor="middle" font-weight="700" font-size="10" fill="#fdf2f8">Blindtest & Quiz</text>
+                            <text x="66" y="60" text-anchor="middle" font-size="8.5" fill="#e9d5ff">Score communautaire</text>
+                            <rect x="26" y="70" width="80" height="18" rx="9" fill="#ff6ec7"/>
+                            <text x="66" y="82" text-anchor="middle" font-size="8.5" font-weight="700" fill="#fff">Jouer →</text>
+                        </g>
+                    </g>
+
+                    <!-- Badge indice -->
+                    <g class="hint-badge" transform="translate(565, 174)">
+                        <rect x="0" y="0" width="200" height="26" rx="13" fill="#ff1493" stroke="#ffffff" stroke-width="1.5"/>
+                        <text x="100" y="17" text-anchor="middle" font-size="11.5" font-weight="700" fill="#ffffff">🌙 Site So La Lune (Web)</text>
+                    </g>
+                </g>
+
+                <!-- CASQUE GAMER CLASSIQUE ROSE & LAVANDE (DÉCORATIF, SANS OREILLES DE CHAT) -->
+                <g transform="translate(914, 382)" class="float-item">
+                    <!-- Support casque -->
+                    <rect x="18" y="25" width="6" height="96" rx="3" fill="#f9a8d4"/>
+                    <ellipse cx="21" cy="121" rx="20" ry="6" fill="#f472b6"/>
+                    <!-- Arceau casque épuré -->
+                    <path d="M2,48 C2,16 40,16 40,48" fill="none" stroke="#fff1f2" stroke-width="6.5" stroke-linecap="round"/>
+                    <path d="M6,42 C6,21 36,21 36,42" fill="none" stroke="#f472b6" stroke-width="2.5" stroke-linecap="round"/>
+                    <!-- Oreillettes RGB -->
+                    <ellipse cx="3" cy="52" rx="7" ry="13" fill="#fce7f3" stroke="#ff6ec7" stroke-width="2.5"/>
+                    <ellipse cx="39" cy="52" rx="7" ry="13" fill="#fce7f3" stroke="#ff6ec7" stroke-width="2.5"/>
+                    <circle cx="3" cy="52" r="3" fill="#c084fc"/>
+                    <circle cx="39" cy="52" r="3" fill="#c084fc"/>
+                </g>
+
+                <!-- ================= ÉLÉMENT INTERACTIF DÉDIÉ : CV INTERACTIF (CLASSEUR PORTFOLIO PASTEL) ================= -->
+                <g class="interactive-hotspot" data-project="cv" tabindex="0" role="button" aria-label="CV Interactif d'Alanice Wisatzke - Classeur Portfolio sur le bureau">
+                    <g transform="translate(966, 507)" filter="url(#softShadow)">
+                        <!-- Classeur / Dossier CV rose & lavande posé à droite du tapis -->
+                        <polygon points="8,0 106,0 116,28 0,28" fill="#fce7f3" stroke="#ec4899" stroke-width="2"/>
+                        <polygon points="14,4 100,4 108,23 8,23" fill="#f3e8ff"/>
+                        <!-- Étiquette CV -->
+                        <rect x="30" y="7" width="54" height="13" rx="4" fill="#ec4899"/>
+                        <text x="57" y="16.5" text-anchor="middle" font-family="'Fredoka', sans-serif" font-size="9" font-weight="700" fill="#ffffff">MON CV ✨</text>
+                    </g>
+                    <!-- Badge indice -->
+                    <g class="hint-badge" transform="translate(965, 476)">
+                        <rect x="0" y="0" width="118" height="24" rx="12" fill="#db2777" stroke="#ffffff" stroke-width="1.5"/>
+                        <text x="59" y="16" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">📄 CV Interactif</text>
+                    </g>
+                </g>
+
+                <!-- ================= ÉLÉMENT INTERACTIF DÉDIÉ : PASSIONS & VIE PERSO (PLATINE VINYLE, CARNET CROQUIS & FANION RC LENS) ================= -->
+                <g class="interactive-hotspot" data-project="passions" tabindex="0" role="button" aria-label="Passions et Côté Humain - Platine vinyle, carnet de dessin et fanion sang et or">
+                    <g transform="translate(1092, 502)" filter="url(#softShadow)">
+                        <!-- Platine Vinyle Pastel -->
+                        <rect x="0" y="6" width="68" height="32" rx="6" fill="#fff1f2" stroke="#f472b6" stroke-width="2"/>
+                        <!-- Disque Vinyle en rotation -->
+                        <g transform="translate(27, 22)">
+                            <circle cx="0" cy="0" r="14" fill="#1f122b" stroke="#c084fc" stroke-width="1.2"/>
+                            <g class="fan-spin">
+                                <circle cx="0" cy="0" r="9.5" fill="none" stroke="#f9a8d4" stroke-width="0.7" stroke-dasharray="4,3"/>
+                                <circle cx="0" cy="0" r="4.5" fill="#ff6ec7"/>
+                                <circle cx="0" cy="-2.2" r="1" fill="#ffffff"/>
+                            </g>
+                            <circle cx="0" cy="0" r="1.5" fill="#fff1f2"/>
+                        </g>
+                        <!-- Bras de lecture -->
+                        <path d="M55,11 L55,21 L43,26" fill="none" stroke="#ec4899" stroke-width="2" stroke-linecap="round"/>
+                        <circle cx="55" cy="11" r="3" fill="#f472b6"/>
+
+                        <!-- Carnet de croquis & crayon posé devant -->
+                        <polygon points="62,24 96,24 102,40 56,40" fill="#fdf2f8" stroke="#a855f7" stroke-width="1.6"/>
+                        <line x1="65" y1="29" x2="90" y2="29" stroke="#d8b4fe" stroke-width="1.5"/>
+                        <line x1="63" y1="34" x2="86" y2="34" stroke="#f9a8d4" stroke-width="1.5"/>
+                        <!-- Crayon -->
+                        <line x1="98" y1="39" x2="108" y2="22" stroke="#fde047" stroke-width="3" stroke-linecap="round"/>
+
+                        <!-- Petit Fanion Sang & Or (RC Lens) sur son socle -->
+                        <line x1="76" y1="23" x2="76" y2="-4" stroke="#fce7f3" stroke-width="2.2" stroke-linecap="round"/>
+                        <polygon points="77,-3 98,3 77,9" fill="#dc2626"/>
+                        <polygon points="77,1 92,3 77,6" fill="#facc15"/>
+                    </g>
+                    <!-- Badge indice -->
+                    <g class="hint-badge" transform="translate(1078, 466)">
+                        <rect x="0" y="0" width="136" height="24" rx="12" fill="#f43f5e" stroke="#ffffff" stroke-width="1.5"/>
+                        <text x="68" y="16" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">🎶 Passions & Vie</text>
+                    </g>
+                </g>
+
+                <!-- ================= ÉLÉMENT INTERACTIF 3 : TOUR PC VITRÉE RGB ROSE ================= -->
+                <g class="interactive-hotspot" data-project="fractalens" tabindex="0" role="button" aria-label="Projet Fractalens Java - Tour PC RGB">
+                    <g filter="url(#softShadow)">
+                        <!-- Boîtier PC blanc/rose -->
+                        <rect x="960" y="180" width="195" height="324" rx="16" fill="#fff1f2" stroke="#f472b6" stroke-width="4"/>
+                        <!-- Panneau vitré -->
+                        <rect x="975" y="198" width="165" height="292" rx="10" fill="#1e102e"/>
+                        <rect x="975" y="198" width="165" height="292" rx="10" fill="url(#pcCaseGlass)"/>
+                    </g>
+
+                    <!-- Composants internes lumineux + fractale sur écran watercooling -->
+                    <g clip-path="url(#pcWindowClip)">
+                        <!-- 3 Ventilateurs RGB frontaux -->
+                        <g transform="translate(1112, 238)">
+                            <circle cx="0" cy="0" r="22" fill="#2a1540" stroke="#ff6ec7" stroke-width="3"/>
+                            <g class="fan-spin">
+                                <path d="M0,-18 L4,-4 L18,0 L4,4 L0,18 L-4,4 L-18,0 L-4,-4 Z" fill="#f9a8d4"/>
+                            </g>
+                            <circle cx="0" cy="0" r="6" fill="#ff6ec7"/>
+                        </g>
+                        <g transform="translate(1112, 294)">
+                            <circle cx="0" cy="0" r="22" fill="#2a1540" stroke="#c084fc" stroke-width="3"/>
+                            <g class="fan-spin">
+                                <path d="M0,-18 L4,-4 L18,0 L4,4 L0,18 L-4,4 L-18,0 L-4,-4 Z" fill="#e9d5ff"/>
+                            </g>
+                            <circle cx="0" cy="0" r="6" fill="#c084fc"/>
+                        </g>
+                        <g transform="translate(1112, 350)">
+                            <circle cx="0" cy="0" r="22" fill="#2a1540" stroke="#67e8f9" stroke-width="3"/>
+                            <g class="fan-spin">
+                                <path d="M0,-18 L4,-4 L18,0 L4,4 L0,18 L-4,4 L-18,0 L-4,-4 Z" fill="#a5f3fc"/>
+                            </g>
+                            <circle cx="0" cy="0" r="6" fill="#67e8f9"/>
+                        </g>
+
+                        <!-- Pompe Watercooling affichant une fractale de Mandelbrot rose -->
+                        <g transform="translate(1030, 275)">
+                            <circle cx="0" cy="0" r="30" fill="#140821" stroke="#ff6ec7" stroke-width="3.5" filter="url(#neonGlow)"/>
+                            <!-- Motif fractale stylisé -->
+                            <circle cx="0" cy="0" r="12" fill="#ff6ec7"/>
+                            <circle cx="-13" cy="0" r="6" fill="#c084fc"/>
+                            <circle cx="0" cy="-13" r="5" fill="#67e8f9"/>
+                            <circle cx="0" cy="13" r="5" fill="#67e8f9"/>
+                            <circle cx="12" cy="0" r="4" fill="#fde047"/>
+                            <circle cx="-18" cy="-8" r="3" fill="#f9a8d4"/>
+                            <circle cx="-18" cy="8" r="3" fill="#f9a8d4"/>
+                        </g>
+
+                        <!-- Tuyaux Watercooling -->
+                        <path d="M1030,245 Q1055,212 1085,220" fill="none" stroke="#f9a8d4" stroke-width="5" stroke-linecap="round"/>
+                        <path d="M1045,250 Q1065,222 1090,232" fill="none" stroke="#c084fc" stroke-width="5" stroke-linecap="round"/>
+
+                        <!-- Carte Graphique (GPU) rose avec LED -->
+                        <rect x="984" y="346" width="102" height="26" rx="5" fill="#fce7f3" stroke="#f472b6" stroke-width="2"/>
+                        <line x1="990" y1="359" x2="1080" y2="359" stroke="#ff6ec7" stroke-width="3" filter="url(#neonGlow)"/>
+                        <text x="1035" y="355" text-anchor="middle" font-family="'Fira Code', monospace" font-size="7" font-weight="bold" fill="#831843">RTX FRACTAL</text>
+
+                        <!-- Cache alimentation en bas avec texte -->
+                        <rect x="975" y="425" width="165" height="65" fill="#fce7f3"/>
+                        <text x="1057" y="456" text-anchor="middle" font-family="'Fredoka', sans-serif" font-size="13" font-weight="700" fill="#db2777">FRACTALENS</text>
+                        <text x="1057" y="472" text-anchor="middle" font-family="'Fira Code', monospace" font-size="8.5" fill="#701a75">Java • Design Patterns</text>
+                    </g>
+
+                    <!-- Badge indice -->
+                    <g class="hint-badge" transform="translate(972, 146)">
+                        <rect x="0" y="0" width="172" height="25" rx="12.5" fill="#d946ef" stroke="#ffffff" stroke-width="1.5"/>
+                        <text x="86" y="16.5" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">❄️ Fractalens (Java)</text>
+                    </g>
+                </g>
+
+                <!-- ================= ÉLÉMENT INTERACTIF 4 : MINI BORNE D'ARCADE & MANETTE ================= -->
+                <g class="interactive-hotspot" data-project="spaceinvaders" tabindex="0" role="button" aria-label="Projet Space Invaders JavaFX - Borne d'arcade et manette">
+                    <!-- Mini Borne d'Arcade rétro-kawaii sur le bureau à gauche -->
+                    <g transform="translate(88, 396)" filter="url(#softShadow)">
+                        <!-- Corps borne -->
+                        <path d="M18,0 L92,0 L102,24 L96,108 L14,108 L8,24 Z" fill="#fbcfe8" stroke="#ec4899" stroke-width="3"/>
+                        <!-- Fronton lumineux -->
+                        <rect x="22" y="6" width="66" height="14" rx="4" fill="#4c1d95"/>
+                        <text x="55" y="16" text-anchor="middle" font-family="'Fredoka', sans-serif" font-size="8.5" font-weight="700" fill="#fde047">INVADERS FX</text>
+                        <!-- Écran de jeu -->
+                        <rect x="20" y="25" width="70" height="46" rx="5" fill="#130722" stroke="#f472b6" stroke-width="2"/>
+                        <!-- Pixel Aliens roses et cyan -->
+                        <rect x="30" y="33" width="10" height="7" rx="1.5" fill="#ff6ec7"/>
+                        <rect x="50" y="33" width="10" height="7" rx="1.5" fill="#67e8f9"/>
+                        <rect x="70" y="33" width="10" height="7" rx="1.5" fill="#c084fc"/>
+                        <!-- Tir laser -->
+                        <rect x="54" y="46" width="2.5" height="8" fill="#fde047"/>
+                        <!-- Vaisseau joueur -->
+                        <polygon points="55,58 48,66 62,66" fill="#fff1f2"/>
+
+                        <!-- Pupitre joystick & boutons -->
+                        <polygon points="14,73 96,73 102,88 8,88" fill="#f472b6"/>
+                        <!-- Joystick -->
+                        <line x1="30" y1="80" x2="30" y2="71" stroke="#fff" stroke-width="2.5"/>
+                        <circle cx="30" cy="70" r="4.5" fill="#fde047"/>
+                        <!-- Boutons arcade -->
+                        <circle cx="64" cy="79" r="3.5" fill="#67e8f9"/>
+                        <circle cx="75" cy="77" r="3.5" fill="#fde047"/>
+                        <circle cx="85" cy="80" r="3.5" fill="#fff1f2"/>
+                    </g>
+
+                    <!-- Manette gaming rose posée devant -->
+                    <g transform="translate(202, 488)">
+                        <path d="M12,6 C20,2 42,2 50,6 L58,20 C60,25 53,28 48,23 L41,17 L21,17 L14,23 C9,28 2,25 4,20 Z" fill="#fff1f2" stroke="#ec4899" stroke-width="2"/>
+                        <circle cx="18" cy="11" r="2.5" fill="#f472b6"/>
+                        <circle cx="44" cy="9" r="1.8" fill="#67e8f9"/>
+                        <circle cx="48" cy="12" r="1.8" fill="#ff6ec7"/>
+                        <circle cx="40" cy="12" r="1.8" fill="#fde047"/>
+                    </g>
+
+                    <!-- Badge indice -->
+                    <g class="hint-badge" transform="translate(78, 366)">
+                        <rect x="0" y="0" width="168" height="24" rx="12" fill="#f43f5e" stroke="#ffffff" stroke-width="1.5"/>
+                        <text x="84" y="16" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">👾 Space Invaders FX</text>
+                    </g>
+                </g>
+
+                <!-- ================= ÉLÉMENT INTERACTIF 5 : TABLETTE GRAPHIQUE / CARNET MÉDICAL ================= -->
+                <g class="interactive-hotspot" data-project="medical" tabindex="0" role="button" aria-label="Projet Application Cabinet Médical JavaFX - Tablette et carnet">
+                    <g transform="translate(338, 466)" filter="url(#softShadow)">
+                        <!-- Tablette numérique pastel posée sur le bureau -->
+                        <polygon points="12,0 112,0 124,38 0,38" fill="#fff1f2" stroke="#c084fc" stroke-width="2.5"/>
+                        <polygon points="18,4 106,4 115,34 9,34" fill="#f3e8ff"/>
+                        <!-- Croix médicale rose & courbes -->
+                        <rect x="25" y="11" width="14" height="5" rx="1.5" fill="#ec4899"/>
+                        <rect x="29.5" y="6.5" width="5" height="14" rx="1.5" fill="#ec4899"/>
+                        <line x1="48" y1="12" x2="96" y2="12" stroke="#a855f7" stroke-width="2.5" stroke-linecap="round"/>
+                        <line x1="48" y1="20" x2="84" y2="20" stroke="#f472b6" stroke-width="2.5" stroke-linecap="round"/>
+                        <line x1="48" y1="27" x2="92" y2="27" stroke="#c084fc" stroke-width="2" stroke-linecap="round"/>
+                        <!-- Stylet posé à côté -->
+                        <line x1="126" y1="34" x2="138" y2="4" stroke="#ec4899" stroke-width="4" stroke-linecap="round"/>
+                        <circle cx="138" cy="4" r="2" fill="#fff"/>
+                    </g>
+
+                    <!-- Badge indice -->
+                    <g class="hint-badge" transform="translate(324, 436)">
+                        <rect x="0" y="0" width="154" height="24" rx="12" fill="#9333ea" stroke="#ffffff" stroke-width="1.5"/>
+                        <text x="77" y="16" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">🩺 Cabinet Médical FX</text>
+                    </g>
+                </g>
+
+                <!-- ================= ÉLÉMENT INTERACTIF 7 : MUG KAWAII & SMARTPHONE (À PROPOS & CONTACT) ================= -->
+                <g class="interactive-hotspot" data-project="about" tabindex="0" role="button" aria-label="À propos d'Alanice Wisatzke et Contact - Mug et Smartphone">
+                    <!-- Vapeur douce au-dessus du mug -->
+                    <path class="steam-path" d="M1200,446 Q1194,436 1202,426" fill="none" stroke="#fce7f3" stroke-width="2.5" stroke-linecap="round"/>
+                    <path class="steam-path" d="M1212,444 Q1218,434 1210,424" fill="none" stroke="#f9a8d4" stroke-width="2.5" stroke-linecap="round" style="animation-delay: 1s"/>
+
+                    <!-- Mug rose avec motif chat / cœur -->
+                    <g transform="translate(1182, 452)" filter="url(#softShadow)">
+                        <path d="M40,10 C52,10 52,32 40,32" fill="none" stroke="#ff85d0" stroke-width="5" stroke-linecap="round"/>
+                        <rect x="4" y="4" width="38" height="44" rx="8" fill="#fff1f2" stroke="#f472b6" stroke-width="2.5"/>
+                        <!-- Cœur sur le mug -->
+                        <path d="M23,32 C23,32 13,25 13,19 C13,16 16,14 19,14 C21,14 22.5,15.5 23,17 C23.5,15.5 25,14 27,14 C30,14 33,16 33,19 C33,25 23,32 23,32 Z" fill="#ff6ec7"/>
+                    </g>
+
+                    <!-- Smartphone rose posé sur son dock à droite -->
+                    <g transform="translate(1248, 444)" filter="url(#softShadow)">
+                        <rect x="0" y="0" width="38" height="62" rx="8" fill="#fff1f2" stroke="#ec4899" stroke-width="2.5" transform="rotate(6 19 31)"/>
+                        <rect x="4" y="5" width="30" height="50" rx="5" fill="#2e1547" transform="rotate(6 19 31)"/>
+                        <!-- Avatar & notif profil -->
+                        <circle cx="19" cy="22" r="8" fill="#ff85d0" transform="rotate(6 19 31)"/>
+                        <text x="19" y="25" text-anchor="middle" font-size="9" transform="rotate(6 19 31)">👩🏻‍💻</text>
+                        <rect x="9" y="35" width="20" height="4" rx="2" fill="#f9a8d4" transform="rotate(6 19 31)"/>
+                        <rect x="11" y="42" width="16" height="6" rx="3" fill="#ec4899" transform="rotate(6 19 31)"/>
+                    </g>
+
+                    <!-- Badge indice -->
+                    <g class="hint-badge" transform="translate(1152, 405)">
+                        <rect x="0" y="0" width="158" height="25" rx="12.5" fill="#ec4899" stroke="#ffffff" stroke-width="1.5"/>
+                        <text x="79" y="16.5" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">💌 Profil & Contact</text>
+                    </g>
+                </g>
+
+                <!-- Petite plante succulente décorative tout à droite -->
+                <g transform="translate(1302, 462)">
+                    <polygon points="4,18 32,18 28,42 8,42" fill="#f9a8d4" stroke="#ec4899" stroke-width="2"/>
+                    <ellipse cx="18" cy="14" rx="6" ry="11" fill="#34d399"/>
+                    <ellipse cx="10" cy="16" rx="5" ry="9" fill="#6ee7b7" transform="rotate(-25 10 16)"/>
+                    <ellipse cx="26" cy="16" rx="5" ry="9" fill="#6ee7b7" transform="rotate(25 26 16)"/>
+                </g>
+            </svg>
+        </div>
+    </main>
+
+    <!-- Barre de navigation rapide en bas de l'écran -->
+    <nav aria-label="Navigation rapide des projets" class="w-full z-20 px-3 pb-3 pt-1 sm:px-6">
+        <div class="max-w-7xl mx-auto glass-panel rounded-2xl p-2 flex items-center justify-start lg:justify-center gap-1.5 overflow-x-auto">
+            <button type="button" onclick="openProjectModal('solalune')"
+                class="nav-pill shrink-0 flex items-center gap-1.5 px-2.5 py-2 rounded-xl text-xs font-semibold bg-white/5 hover:bg-pink-500/30 border border-pink-400/25 hover:border-pink-400 text-pink-100 transition-all">
+                <span>🌙</span>
+                <span>So La Lune</span>
+            </button>
+            <button type="button" onclick="openProjectModal('network')"
+                class="nav-pill shrink-0 flex items-center gap-1.5 px-2.5 py-2 rounded-xl text-xs font-semibold bg-white/5 hover:bg-purple-500/30 border border-purple-400/25 hover:border-purple-400 text-pink-100 transition-all">
+                <span>🌐</span>
+                <span>Réseau Linux</span>
+            </button>
+            <button type="button" onclick="openProjectModal('fractalens')"
+                class="nav-pill shrink-0 flex items-center gap-1.5 px-2.5 py-2 rounded-xl text-xs font-semibold bg-white/5 hover:bg-fuchsia-500/30 border border-fuchsia-400/25 hover:border-fuchsia-400 text-pink-100 transition-all">
+                <span>❄️</span>
+                <span>Fractalens</span>
+            </button>
+            <button type="button" onclick="openProjectModal('spaceinvaders')"
+                class="nav-pill shrink-0 flex items-center gap-1.5 px-2.5 py-2 rounded-xl text-xs font-semibold bg-white/5 hover:bg-rose-500/30 border border-rose-400/25 hover:border-rose-400 text-pink-100 transition-all">
+                <span>👾</span>
+                <span>Space Invaders</span>
+            </button>
+            <button type="button" onclick="openProjectModal('medical')"
+                class="nav-pill shrink-0 flex items-center gap-1.5 px-2.5 py-2 rounded-xl text-xs font-semibold bg-white/5 hover:bg-violet-500/30 border border-violet-400/25 hover:border-violet-400 text-pink-100 transition-all">
+                <span>🩺</span>
+                <span>Cabinet Médical</span>
+            </button>
+            <button type="button" onclick="openProjectModal('gaia')"
+                class="nav-pill shrink-0 flex items-center gap-1.5 px-2.5 py-2 rounded-xl text-xs font-semibold bg-white/5 hover:bg-emerald-500/30 border border-emerald-400/25 hover:border-emerald-400 text-pink-100 transition-all">
+                <span>🌿</span>
+                <span>Gaïa Festival</span>
+            </button>
+
+            <span class="h-5 w-[1px] bg-pink-400/30 mx-0.5 shrink-0"></span>
+
+            <!-- Nouvelles rubriques -->
+            <button type="button" onclick="openProjectModal('drawer1')"
+                class="nav-pill shrink-0 flex items-center gap-1.5 px-2.5 py-2 rounded-xl text-xs font-semibold bg-pink-500/15 hover:bg-pink-500/35 border border-pink-400/40 text-pink-100 transition-all">
+                <span>🗄️</span>
+                <span>Projets à venir (3)</span>
+            </button>
+            <button type="button" onclick="openProjectModal('cv')"
+                class="nav-pill shrink-0 flex items-center gap-1.5 px-2.5 py-2 rounded-xl text-xs font-semibold bg-purple-500/20 hover:bg-purple-500/40 border border-purple-400/40 text-pink-100 transition-all">
+                <span>📄</span>
+                <span>CV Interactif</span>
+            </button>
+            <button type="button" onclick="openProjectModal('future')"
+                class="nav-pill shrink-0 flex items-center gap-1.5 px-2.5 py-2 rounded-xl text-xs font-semibold bg-fuchsia-500/20 hover:bg-fuchsia-500/40 border border-fuchsia-400/40 text-pink-100 transition-all">
+                <span>🚀</span>
+                <span>Mon Futur</span>
+            </button>
+            <button type="button" onclick="openProjectModal('passions')"
+                class="nav-pill shrink-0 flex items-center gap-1.5 px-2.5 py-2 rounded-xl text-xs font-semibold bg-rose-500/20 hover:bg-rose-500/40 border border-rose-400/40 text-pink-100 transition-all">
+                <span>🎶</span>
+                <span>Passions</span>
+            </button>
+            <button type="button" onclick="openProjectModal('about')"
+                class="nav-pill shrink-0 flex items-center gap-1.5 px-2.5 py-2 rounded-xl text-xs font-semibold bg-pink-500/30 hover:bg-pink-500/50 border border-pink-400/60 text-white transition-all">
+                <span>💌</span>
+                <span>Profil</span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- ================= MODALE DE PRÉSENTATION DU PROJET ================= -->
+    <div id="projectModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6 bg-[#0d0517]/80 backdrop-blur-md transition-opacity duration-200" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <div id="modalDialog" class="modal-card w-full max-w-2xl max-h-[88vh] rounded-3xl overflow-hidden flex flex-col transform transition-all duration-200 scale-95 opacity-0">
+            
+            <!-- En-tête de la modale -->
+            <div class="px-6 py-5 bg-gradient-to-r from-pink-500/25 via-purple-500/20 to-fuchsia-500/25 border-b border-pink-400/30 flex items-start justify-between gap-4">
+                <div class="flex items-center gap-3.5">
+                    <div id="modalIcon" class="w-12 h-12 rounded-2xl bg-gradient-to-br from-pink-500 to-purple-600 flex items-center justify-center text-2xl shadow-lg shadow-pink-500/30 shrink-0">
+                        🌙
+                    </div>
+                    <div>
+                        <span id="modalCategory" class="inline-block text-xs font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-pink-400/20 text-pink-200 border border-pink-400/40 mb-1">
+                            Développement Web
+                        </span>
+                        <h2 id="modalTitle" class="text-xl sm:text-2xl font-bold text-white leading-tight">
+                            Titre du projet
+                        </h2>
+                    </div>
+                </div>
+                <button id="closeModalBtn" type="button" aria-label="Fermer la fenêtre"
+                    class="w-9 h-9 rounded-xl bg-white/10 hover:bg-pink-500/40 text-pink-100 flex items-center justify-center transition-colors shrink-0 text-lg font-bold">
+                    ✕
+                </button>
+            </div>
+
+            <!-- Corps défilant de la modale -->
+            <div class="p-6 overflow-y-auto modal-scroll space-y-5 text-pink-50/95">
+                <!-- Onglets de navigation rapide entre les 3 tiroirs (visible uniquement pour les tiroirs) -->
+                <div id="drawerSwitcher" class="hidden flex flex-wrap gap-2 pb-1">
+                    <button type="button" onclick="openProjectModal('drawer1')" id="tab-drawer1" class="px-3 py-1.5 rounded-xl text-xs font-bold border transition-all">
+                        🔒 Tiroir 1 : Réseau & Sécurité
+                    </button>
+                    <button type="button" onclick="openProjectModal('drawer2')" id="tab-drawer2" class="px-3 py-1.5 rounded-xl text-xs font-bold border transition-all">
+                        📋 Tiroir 2 : Gestion de Projet
+                    </button>
+                    <button type="button" onclick="openProjectModal('drawer3')" id="tab-drawer3" class="px-3 py-1.5 rounded-xl text-xs font-bold border transition-all">
+                        ✨ Tiroir 3 : Labs & Web
+                    </button>
+                </div>
+
+                <!-- Conteneur spécifique pour le CV Interactif (masqué par défaut) -->
+                <div id="interactiveCvContainer" class="hidden space-y-4">
+                    <!-- Filtres par domaine -->
+                    <div class="flex flex-wrap items-center gap-2 bg-white/5 p-2 rounded-2xl border border-pink-400/25">
+                        <span class="text-xs font-bold text-pink-200 px-2">Filtrer :</span>
+                        <button type="button" onclick="filterCv('all')" class="cv-filter-btn active px-3 py-1.5 rounded-xl text-xs font-bold bg-pink-500 text-white transition-all" data-filter="all">Tout voir</button>
+                        <button type="button" onclick="filterCv('reseau')" class="cv-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-white/10 text-pink-100 hover:bg-pink-500/30 transition-all" data-filter="reseau">🌐 Réseaux & Infra</button>
+                        <button type="button" onclick="filterCv('gestion')" class="cv-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-white/10 text-pink-100 hover:bg-pink-500/30 transition-all" data-filter="gestion">📋 Gestion de projet</button>
+                        <button type="button" onclick="filterCv('dev')" class="cv-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-white/10 text-pink-100 hover:bg-pink-500/30 transition-all" data-filter="dev">💻 Développement</button>
+                    </div>
+
+                    <!-- Compétences filtrables -->
+                    <div>
+                        <h3 class="text-xs font-bold uppercase tracking-wider text-pink-300 mb-2">Compétences clés</h3>
+                        <div id="cvSkillsList" class="flex flex-wrap gap-2">
+                            <span data-cat="reseau" class="cv-item px-3 py-1 rounded-full text-xs font-semibold bg-cyan-500/20 text-cyan-100 border border-cyan-400/40">Linux / Administration Système</span>
+                            <span data-cat="reseau" class="cv-item px-3 py-1 rounded-full text-xs font-semibold bg-cyan-500/20 text-cyan-100 border border-cyan-400/40">Réseaux IPv4 / IPv6 & Routage</span>
+                            <span data-cat="reseau" class="cv-item px-3 py-1 rounded-full text-xs font-semibold bg-cyan-500/20 text-cyan-100 border border-cyan-400/40">Pare-feu nftables, DHCP & DNS</span>
+                            <span data-cat="gestion" class="cv-item px-3 py-1 rounded-full text-xs font-semibold bg-purple-500/20 text-purple-100 border border-purple-400/40">Gestion de projet & Coordination</span>
+                            <span data-cat="gestion" class="cv-item px-3 py-1 rounded-full text-xs font-semibold bg-purple-500/20 text-purple-100 border border-purple-400/40">Méthodes Agiles & Suivi produit</span>
+                            <span data-cat="dev" class="cv-item px-3 py-1 rounded-full text-xs font-semibold bg-pink-500/20 text-pink-100 border border-pink-400/40">Java & JavaFX (POO / Design Patterns)</span>
+                            <span data-cat="dev" class="cv-item px-3 py-1 rounded-full text-xs font-semibold bg-pink-500/20 text-pink-100 border border-pink-400/40">HTML5 / CSS3 & PHP / Laravel</span>
+                            <span data-cat="dev" class="cv-item px-3 py-1 rounded-full text-xs font-semibold bg-pink-500/20 text-pink-100 border border-pink-400/40">Python & SQL / Bases de données</span>
+                        </div>
+                    </div>
+
+                    <!-- Expériences & Formation dépliables -->
+                    <div class="space-y-2.5">
+                        <h3 class="text-xs font-bold uppercase tracking-wider text-pink-300">Parcours & Expériences (cliquer pour détailler)</h3>
+
+                        <details open data-cat="gestion" class="cv-item group bg-white/5 rounded-2xl p-3.5 border border-pink-400/25 cursor-pointer">
+                            <summary class="flex items-center justify-between font-bold text-sm text-white list-none">
+                                <span>🚀 Stage Cheffe de Projet — Cafeyn (Paris)</span>
+                                <span class="text-xs px-2.5 py-0.5 rounded-full bg-pink-500/30 text-pink-200">Avril 2027 (10 sem.)</span>
+                            </summary>
+                            <p class="text-xs text-purple-100/90 mt-2 leading-relaxed">
+                                Pilotage et suivi de projets produit au sein de la plateforme de presse numérique Cafeyn à Paris : coordination des équipes, planification des livrables, suivi agile et amélioration continue des parcours utilisateurs.
+                            </p>
+                        </details>
+
+                        <details open data-cat="reseau gestion dev" class="cv-item group bg-white/5 rounded-2xl p-3.5 border border-pink-400/25 cursor-pointer">
+                            <summary class="flex items-center justify-between font-bold text-sm text-white list-none">
+                                <span>🎓 BUT Informatique (2e année) — IUT de Lens</span>
+                                <span class="text-xs px-2.5 py-0.5 rounded-full bg-purple-500/30 text-purple-200">En cours</span>
+                            </summary>
+                            <p class="text-xs text-purple-100/90 mt-2 leading-relaxed">
+                                Formation complète alliant architecture réseau (Linux, IPv4/IPv6, services, sécurité), génie logiciel (Java, patrons de conception, tests JUnit/Mockito), bases de données SQL et gestion de projet en équipe.
+                            </p>
+                        </details>
+
+                        <details data-cat="gestion" class="cv-item group bg-white/5 rounded-2xl p-3.5 border border-pink-400/25 cursor-pointer">
+                            <summary class="flex items-center justify-between font-bold text-sm text-white list-none">
+                                <span>🏭 Stage Responsable de Production — Européenne Sleeves</span>
+                                <span class="text-xs px-2.5 py-0.5 rounded-full bg-white/10 text-pink-200">Expérience terrain</span>
+                            </summary>
+                            <p class="text-xs text-purple-100/90 mt-2 leading-relaxed">
+                                Organisation des flux de production, suivi de la qualité, coordination opérationnelle et gestion des priorités en environnement industriel exigeant.
+                            </p>
+                        </details>
+
+                        <details data-cat="reseau dev" class="cv-item group bg-white/5 rounded-2xl p-3.5 border border-pink-400/25 cursor-pointer">
+                            <summary class="flex items-center justify-between font-bold text-sm text-white list-none">
+                                <span>⚡ Baccalauréat STI2D — Spécialité SIN</span>
+                                <span class="text-xs px-2.5 py-0.5 rounded-full bg-white/10 text-pink-200">Systèmes d'Info & Numérique</span>
+                            </summary>
+                            <p class="text-xs text-purple-100/90 mt-2 leading-relaxed">
+                                Découverte approfondie des systèmes embarqués, des réseaux informatiques, du traitement de l'information et de la démarche de projet technologique.
+                            </p>
+                        </details>
+                    </div>
+                </div>
+
+                <!-- Conteneur Standard pour tous les autres projets / tiroirs / passions / futur -->
+                <div id="standardModalBody" class="space-y-5">
+                    <!-- Contexte & Description -->
+                    <div>
+                        <h3 id="modalDescHeading" class="text-xs font-bold uppercase tracking-wider text-pink-300 mb-1.5">Présentation du projet</h3>
+                        <p id="modalDescription" class="text-sm sm:text-base leading-relaxed text-purple-100/90">
+                            Description détaillée ici...
+                        </p>
+                    </div>
+
+                    <!-- Grille visuelle spéciale Passions (masquée hors passions) -->
+                    <div id="passionsGrid" class="hidden grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div class="bg-white/5 rounded-2xl p-3.5 border border-pink-400/30">
+                            <div class="text-xl mb-1">🎶</div>
+                            <div class="font-bold text-sm text-pink-200">Musique & Vinyles</div>
+                            <p class="text-xs text-purple-100/85 mt-1 leading-relaxed">Collection de vinyles, concerts live et culture rap français & pop. La musique rythme mes sessions de travail comme mes moments détente.</p>
+                        </div>
+                        <div class="bg-white/5 rounded-2xl p-3.5 border border-purple-400/30">
+                            <div class="text-xl mb-1">🏋🏻‍♀️</div>
+                            <div class="font-bold text-sm text-purple-200">Sport & Discipline</div>
+                            <p class="text-xs text-purple-100/85 mt-1 leading-relaxed">Musculation 4 à 5 fois par semaine : une vraie école de régularité, de rigueur mentale et de dépassement de soi au quotidien.</p>
+                        </div>
+                        <div class="bg-white/5 rounded-2xl p-3.5 border border-fuchsia-400/30">
+                            <div class="text-xl mb-1">✏️🎮</div>
+                            <div class="font-bold text-sm text-fuchsia-200">Créativité & Gaming</div>
+                            <p class="text-xs text-purple-100/85 mt-1 leading-relaxed">Dessin au crayon, design d'interfaces soignées et jeux vidéo PC en coop ou compétitif pour l'esprit d'équipe et la réactivité.</p>
+                        </div>
+                        <div class="bg-white/5 rounded-2xl p-3.5 border border-rose-400/30">
+                            <div class="text-xl mb-1">❤️💛</div>
+                            <div class="font-bold text-sm text-rose-200">Énergie & Collectif (RC Lens)</div>
+                            <p class="text-xs text-purple-100/85 mt-1 leading-relaxed">Supportrice du RC Lens : j'aime la ferveur du collectif, la solidarité sur le terrain et l'ambiance unique des grands rendez-vous.</p>
+                        </div>
+                    </div>
+
+                    <!-- Technologies / Compétences -->
+                    <div id="modalTechSection">
+                        <h3 id="modalTechHeading" class="text-xs font-bold uppercase tracking-wider text-pink-300 mb-2">Technologies & Outils</h3>
+                        <div id="modalTechs" class="flex flex-wrap gap-2">
+                            <!-- Badges injectés dynamiquement -->
+                        </div>
+                    </div>
+
+                    <!-- Fonctionnalités / Points clés -->
+                    <div id="modalFeaturesSection" class="bg-white/5 rounded-2xl p-4 border border-pink-400/20">
+                        <h3 id="modalFeaturesHeading" class="text-xs font-bold uppercase tracking-wider text-pink-300 mb-2.5">Points clés & Réalisations</h3>
+                        <ul id="modalFeatures" class="space-y-2 text-sm text-pink-50/90">
+                            <!-- Liste injectée dynamiquement -->
+                        </ul>
+                    </div>
+
+                    <!-- Encart interactif / Aperçu technique -->
+                    <div id="modalExtraBox" class="hidden rounded-2xl p-4 bg-gradient-to-r from-pink-500/15 to-purple-500/15 border border-pink-400/30">
+                        <!-- Contenu spécifique injecté si besoin -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Pied de la modale avec actions -->
+            <div class="px-6 py-4 bg-[#190b28]/90 border-t border-pink-400/25 flex flex-wrap items-center justify-between gap-3">
+                <span id="modalObjectHint" class="text-xs text-purple-300/80 flex items-center gap-1.5">
+                    <span>🖱️</span> Objet : Écran principal
+                </span>
+                <div class="flex items-center gap-2.5 ml-auto">
+                    <button id="modalActionBtn" type="button"
+                        class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-gradient-to-r from-pink-500 to-purple-500 hover:from-pink-400 hover:to-purple-400 text-white shadow-lg shadow-pink-500/30 transition-all flex items-center gap-2 active:scale-95">
+                        <span id="modalActionIcon">🚀</span>
+                        <span id="modalActionLabel">Voir la démonstration</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notification Toast (remplace alert()) -->
+    <div id="toastNotification" class="fixed bottom-20 left-1/2 transform -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-all duration-300 translate-y-3">
+        <div class="glass-panel border-pink-400 px-4 py-2.5 rounded-2xl shadow-xl flex items-center gap-2.5 text-xs sm:text-sm font-semibold text-pink-100">
+            <span id="toastIcon">✨</span>
+            <span id="toastMessage">Action effectuée !</span>
+        </div>
+    </div>
+
+    <script>
+        // Base de données complète des projets d'Alanice Wisatzke
+        const PROJECTS_DATA = {
+            solalune: {
+                icon: "🌙",
+                category: "Développement Web Full-Stack",
+                title: "Site Communautaire So La Lune",
+                objectLabel: "Écran principal incurvé",
+                description: "Conception et développement d'une plateforme web dédiée à l'univers musical de l'artiste So La Lune. Le site rassemble sa communauté autour d'un espace interactif permettant de suivre son actualité, d'explorer sa discographie et de classer ses morceaux favoris.",
+                techs: ["HTML5", "CSS3", "PHP", "JavaScript", "MySQL", "Responsive Design"],
+                featuresHeading: "Fonctionnalités clés",
+                features: [
+                    "Tierlist interactive en glisser-déposer permettant de classer et partager les titres et projets de l'artiste.",
+                    "Fil d'actualités dynamiques administré en PHP avec gestion des sorties, concerts et annonces.",
+                    "Mini-jeux communautaires (quiz musical, blindtest et devinettes sur les paroles) avec système de score.",
+                    "Direction artistique sombre et lunaire fidèle à l'identité visuelle de l'artiste."
+                ],
+                extraHtml: `
+                    <div class="flex items-center justify-between gap-3 text-xs">
+                        <div>
+                            <div class="font-bold text-pink-200">Architecture Web Dynamique</div>
+                            <div class="text-purple-200/80 mt-0.5">Back-end PHP structuré, sessions utilisateurs et interface fluide mobile-first.</div>
+                        </div>
+                        <span class="px-2.5 py-1 rounded-lg bg-pink-500/25 border border-pink-400/40 font-mono-code text-pink-200 shrink-0">PHP / Web</span>
+                    </div>
+                `,
+                actionIcon: "🌐",
+                actionLabel: "Simuler l'aperçu du site",
+                toastMsg: "Aperçu du Fan Hub So La Lune lancé ! Tierlist & Mini-jeux prêts 🌙"
+            },
+            network: {
+                icon: "🌐",
+                category: "Réseaux & Administration Système",
+                title: "Infrastructure Réseau Linux IPv4/IPv6",
+                objectLabel: "Écran vertical secondaire",
+                description: "Déploiement complet d'une architecture réseau d'entreprise multi-routeurs sous environnement Linux en double pile IPv4 et IPv6. Ce projet met en œuvre l'interconnexion de plusieurs sous-réseaux sécurisés, l'attribution dynamique d'adresses et la résolution de noms.",
+                techs: ["Linux Debian", "IPv4 / IPv6", "Routage Statique", "DHCP / SLAAC", "DNS (BIND9)", "Pare-feu nftables"],
+                featuresHeading: "Architecture & Configuration",
+                features: [
+                    "Plan d'adressage complet dual-stack IPv4 et IPv6 découpé en plusieurs sous-réseaux distincts.",
+                    "Configuration du routage statique inter-routeurs et activation du forwarding noyau Linux.",
+                    "Déploiement des services serveurs DHCP (ISC-DHCP / Kea) et DNS faisant autorité (zones directe et inverse).",
+                    "Sécurisation stricte des flux inter-zones via l'écriture de règles de filtrage et NAT avec nftables."
+                ],
+                extraHtml: `
+                    <div class="font-mono-code text-xs text-purple-100 space-y-1">
+                        <div class="text-pink-300 font-bold"># Extrait de validation réseau</div>
+                        <div>✓ Ping6 inter-VLAN & résolution DNS opérationnels</div>
+                        <div>✓ Politique par défaut DROP appliquée sur nftables</div>
+                    </div>
+                `,
+                actionIcon: "🖧",
+                actionLabel: "Voir le schéma logique",
+                toastMsg: "Topologie multi-routeurs IPv4/IPv6 vérifiée : 0% de perte de paquets 🌐"
+            },
+            drawer1: {
+                icon: "🔒",
+                category: "Tiroir 01 • Projets à venir",
+                title: "Réseau, Infra & Sécurité",
+                isDrawer: true,
+                objectLabel: "Caisson pastel — Tiroir du haut",
+                descHeading: "Cap sur l'architecture système & la cybersécurité",
+                description: "Ce premier tiroir regroupe mes prochains laboratoires techniques autour de l'administration système avancée et de la sécurisation d'infrastructures, dans la continuité directe de mon architecture Linux IPv4/IPv6.",
+                techHeading: "Pistes techniques explorées",
+                techs: ["VPN WireGuard / IPsec", "Supervision (Prometheus / Grafana)", "Segmentation VLAN", "Virtualisation / Conteneurs", "Hardening Linux", "Parcours BUT3 Réseaux"],
+                featuresHeading: "Idées & chantiers en préparation",
+                features: [
+                    "Déploiement d'un tunnel VPN chiffré inter-sites avec authentification par clés et règles de filtrage strictes.",
+                    "Mise en place d'une brique de supervision temps réel (métriques réseau, alertes de disponibilité et journaux système).",
+                    "Tests de résilience et segmentation avancée multi-zones pour préparer ma spécialisation BUT3 Réseaux & Sécurité.",
+                    "Automatisation du déploiement de machines virtuelles et de configurations réseau reproductibles."
+                ],
+                extraHtml: `
+                    <div class="flex items-center justify-between text-xs">
+                        <span class="text-pink-200 font-semibold">Statut du tiroir : En cours d'expérimentation en labo Linux</span>
+                        <span class="px-2.5 py-1 rounded-lg bg-cyan-500/20 text-cyan-200 border border-cyan-400/40 font-mono-code">Lab Infra 2026-2027</span>
+                    </div>
+                `,
+                actionIcon: "🗄️",
+                actionLabel: "Passer au Tiroir 02",
+                nextDrawer: "drawer2",
+                toastMsg: "Ouverture du Tiroir 02 : Gestion de projet & Produit 📋"
+            },
+            drawer2: {
+                icon: "📋",
+                category: "Tiroir 02 • Projets à venir",
+                title: "Gestion de Projet & Produit",
+                isDrawer: true,
+                objectLabel: "Caisson pastel — Tiroir du milieu",
+                descHeading: "Structurer, coordonner et piloter des projets concrets",
+                description: "Mon deuxième tiroir rassemble mes initiatives liées au pilotage de projet, à l'organisation d'équipe et à la vision produit, avec en ligne de mire mon futur stage de cheffe de projet chez Cafeyn à Paris.",
+                techHeading: "Méthodes & Outils visés",
+                techs: ["Gestion de projet Agile", "Coordination d'équipe", "Cahier des charges", "Roadmap Produit", "GitLab / Kanban", "Recette & Qualité"],
+                featuresHeading: "Objectifs & livrables à venir",
+                features: [
+                    "Préparation et capitalisation autour de mon stage de 10 semaines comme Cheffe de Projet chez Cafeyn (Paris, dès avril 2027).",
+                    "Création d'un kit méthodologique personnel (cadrage, découpage en sprints, gestion des risques et suivi client).",
+                    "Pilotage de la coordination sur les projets collectifs de 2e et 3e année de BUT Informatique.",
+                    "Documentation des retours d'expérience terrain entre monde industriel (Européenne Sleeves) et tech produit (Cafeyn)."
+                ],
+                extraHtml: `
+                    <div class="flex items-center justify-between text-xs">
+                        <span class="text-purple-200 font-semibold">Cap sur avril 2027 : Stage Cheffe de Projet à Paris (Cafeyn)</span>
+                        <span class="px-2.5 py-1 rounded-lg bg-purple-500/25 text-purple-100 border border-purple-400/40 font-mono-code">Product & PM</span>
+                    </div>
+                `,
+                actionIcon: "🗄️",
+                actionLabel: "Passer au Tiroir 03",
+                nextDrawer: "drawer3",
+                toastMsg: "Ouverture du Tiroir 03 : Labs créatifs, Web & Perso ✨"
+            },
+            drawer3: {
+                icon: "✨",
+                category: "Tiroir 03 • Projets à venir",
+                title: "Labs Créatifs, Web & Perso",
+                isDrawer: true,
+                objectLabel: "Caisson pastel — Tiroir du bas",
+                descHeading: "Mon bac à sable d'idées, d'outils et d'évolutions web",
+                description: "Le troisième tiroir est mon espace libre pour tester des idées créatives, faire évoluer mes projets web existants et concevoir des petits outils pratiques pour mon quotidien ou mes proches.",
+                techHeading: "Terrain de jeu créatif",
+                techs: ["HTML5 / CSS3", "PHP / Laravel", "UI/UX Pastel & Gaming", "Mini-jeux Web", "Outils Perso", "Prototypage"],
+                featuresHeading: "Idées en germination dans le tiroir",
+                features: [
+                    "Nouvelle mise à jour du Fan Hub So La Lune : ajout de nouveaux modes de blindtest et d'un classement communautaire.",
+                    "Conception d'un petit tableau de bord personnel pour suivre mes séances de sport et mes objectifs hebdomadaires.",
+                    "Exploration d'interfaces interactives ludiques mêlant illustration, direction artistique soignée et ergonomie.",
+                    "Carnet de brouillons numériques pour transformer rapidement une idée spontanée en prototype fonctionnel."
+                ],
+                extraHtml: `
+                    <div class="flex items-center justify-between text-xs">
+                        <span class="text-rose-200 font-semibold">Boîte à idées ouverte en continu — Toujours en mouvement !</span>
+                        <span class="px-2.5 py-1 rounded-lg bg-pink-500/25 text-pink-100 border border-pink-400/40 font-mono-code">Sandbox ✨</span>
+                    </div>
+                `,
+                actionIcon: "🗄️",
+                actionLabel: "Revenir au Tiroir 01",
+                nextDrawer: "drawer1",
+                toastMsg: "Retour au Tiroir 01 : Réseau, Infra & Sécurité 🔒"
+            },
+            cv: {
+                icon: "📄",
+                category: "Parcours & Compétences",
+                title: "CV Interactif — Alanice Wisatzke",
+                isCv: true,
+                objectLabel: "Classeur Portfolio pastel sur le bureau",
+                actionIcon: "🖨️",
+                actionLabel: "Imprimer / Enregistrer en PDF",
+                isPrintAction: true,
+                toastMsg: "Ouverture de l'aperçu d'impression PDF du CV 📄"
+            },
+            future: {
+                icon: "🚀",
+                category: "Projection & Projet Professionnel",
+                title: "Où je me projette dans le futur",
+                objectLabel: "Lampe Globe Étoile sur l'étagère murale",
+                descHeading: "Ma vision : bâtir, piloter et faire tourner des systèmes concrets",
+                description: "Plutôt que de passer mes journées à coder de façon isolée, ce qui m'anime vraiment, c'est d'avoir une vue d'ensemble : concevoir et sécuriser des infrastructures réseau fiables, ou piloter des projets numériques en coordonnant les équipes et les besoins.",
+                techHeading: "Mes piliers professionnels",
+                techs: ["Administration Réseau & Système", "Sécurité des Infrastructures", "Gestion de Projet / Product", "Autonomie & Terrain", "Apprentissage par la pratique"],
+                featuresHeading: "Ma feuille de route étape par étape",
+                features: [
+                    "Court terme (2026-2027) : Valider pleinement mes semestres S3 et S4 en BUT Informatique à l'IUT de Lens en renforçant mes acquis système et réseau.",
+                    "Avril 2027 (10 semaines) : Rejoindre Cafeyn à Paris en tant que stagiaire Cheffe de Projet pour vivre le pilotage produit au cœur d'un environnement tech dynamique.",
+                    "Horizon BUT 3 : Intégrer une spécialisation orientée Réseaux, Infrastructure & Sécurité pour approfondir l'architecture système et la cybersécurité.",
+                    "État d'esprit : Apprendre en faisant (« monter, tester, comprendre »), rester curieuse et apporter une énergie positive et structurée aux équipes."
+                ],
+                extraHtml: `
+                    <div class="flex items-center justify-between text-xs">
+                        <span class="text-pink-200 font-semibold">Objectif : Allier maîtrise technique réseau et sens de l'organisation</span>
+                        <span class="px-2.5 py-1 rounded-lg bg-purple-500/25 text-purple-100 border border-purple-400/40 font-mono-code">Cap 2027+ 🚀</span>
+                    </div>
+                `,
+                actionIcon: "📄",
+                actionLabel: "Ouvrir mon CV Interactif",
+                openNextKey: "cv",
+                toastMsg: "Cap sur le CV Interactif 📄"
+            },
+            passions: {
+                icon: "🎶",
+                category: "Côté Humain & Équilibre",
+                title: "Passions & Vie Perso",
+                isPassions: true,
+                objectLabel: "Platine vinyle, carnet de dessin & fanion sang et or",
+                descHeading: "Au-delà de l'écran et des terminaux Linux",
+                description: "Parce qu'un parcours informatique est aussi une aventure humaine, voici ce qui me donne de l'énergie, de la discipline et de l'inspiration au quotidien en dehors des cours et des projets.",
+                techHeading: "Ce qui me définit au quotidien",
+                techs: ["Musique & Vinyles", "Musculation (4-5x/sem.)", "Dessin au crayon", "Gaming PC", "Supportrice RC Lens", "Esprit d'équipe"],
+                featuresHeading: "Ce que ces passions apportent à ma façon de travailler",
+                features: [
+                    "Régularité & persévérance : la discipline acquise à la salle de sport se reflète directement dans ma constance sur les projets longs.",
+                    "Sens du détail & créativité : le dessin et la musique nourrissent mon exigence visuelle et mon goût pour les interfaces soignées.",
+                    "Collectif & énergie : l'esprit d'équipe du gaming et la ferveur du RC Lens me poussent à fédérer et à garder le cap même sous pression."
+                ],
+                extraHtml: `
+                    <div class="flex items-center justify-between text-xs">
+                        <span class="text-pink-200 font-semibold">Un équilibre entre rigueur sportive, créativité artistique et passion tech ✨</span>
+                        <span>🌸 Good Vibes</span>
+                    </div>
+                `,
+                actionIcon: "💌",
+                actionLabel: "Voir mon Profil & Contact",
+                openNextKey: "about",
+                toastMsg: "Ouverture de la fiche Profil & Contact 💌"
+            },
+            about: {
+                icon: "💌",
+                category: "Profil Pro • Étudiante BUT Informatique",
+                title: "Alanice Wisatzke",
+                objectLabel: "Mug kawaii & Smartphone",
+                descHeading: "Profil professionnel",
+                description: "Étudiante en 2ème année de BUT Informatique à l'IUT de Lens (issue d'un Bac STI2D option SIN), je me spécialise dans l'administration des réseaux, les infrastructures système et la gestion de projet informatique.",
+                techHeading: "Domaines de compétence",
+                techs: ["Réseaux & Télécoms", "Linux / IPv4 & IPv6", "Gestion de Projet", "Java / JavaFX", "Web (HTML/CSS/PHP/Laravel)", "Python & SQL"],
+                featuresHeading: "Parcours & Positionnement",
+                features: [
+                    "Orientation Réseaux & Infrastructure : conception d'architectures Linux IPv4/IPv6, routage, services DHCP/DNS et filtrage pare-feu.",
+                    "Pilotage & Gestion de Projet : coordination d'équipe, organisation agile et future expérience de Cheffe de Projet chez Cafeyn (Paris, avril 2027).",
+                    "Expérience terrain : stage de responsable de production chez Européenne Sleeves, forgeant mon sens des responsabilités et des délais.",
+                    "Socle logiciel solide : développement orienté objet en Java/JavaFX, qualité logicielle (JUnit, Mockito) et développement web."
+                ],
+                extraHtml: `
+                    <div class="flex flex-wrap items-center justify-between gap-3">
+                        <div class="text-xs text-pink-200">
+                            <span class="font-bold">Me contacter :</span> Échanger autour d'un projet, du réseau ou de la gestion de produit
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <button type="button" onclick="copyContactEmail()" class="px-3 py-1.5 rounded-xl bg-pink-500/30 hover:bg-pink-500/50 border border-pink-400/50 text-xs font-bold text-white transition-colors">
+                                📋 Copier l'e-mail
+                            </button>
+                            <a href="https://gitlab.com" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-xl bg-purple-500/30 hover:bg-purple-500/50 border border-purple-400/50 text-xs font-bold text-white transition-colors">
+                                🦊 GitLab
+                            </a>
+                            <a href="https://www.linkedin.com" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-xl bg-sky-500/30 hover:bg-sky-500/50 border border-sky-400/50 text-xs font-bold text-white transition-colors">
+                                💼 LinkedIn
+                            </a>
+                        </div>
+                    </div>
+                `,
+                actionIcon: "✨",
+                actionLabel: "Copier mon adresse mail",
+                isContactAction: true,
+                toastMsg: "Adresse e-mail copiée dans le presse-papiers ! À très vite 💌"
+            }
+        };
+
+        // Éléments DOM
+        const roomContainer = document.getElementById('roomContainer');
+        const toggleHintsBtn = document.getElementById('toggleHintsBtn');
+        const hintBtnText = document.getElementById('hintBtnText');
+        const cursorTooltip = document.getElementById('cursorTooltip');
+        const tooltipEmoji = document.getElementById('tooltipEmoji');
+        const tooltipTitle = document.getElementById('tooltipTitle');
+        const tooltipSub = document.getElementById('tooltipSub');
+
+        const projectModal = document.getElementById('projectModal');
+        const modalDialog = document.getElementById('modalDialog');
+        const closeModalBtn = document.getElementById('closeModalBtn');
+
+        let hintsEnabled = false;
+        let currentProjectKey = null;
+        let toastTimeout = null;
+
+        // Activation / Désactivation du mode Indices
+        toggleHintsBtn.addEventListener('click', () => {
+            hintsEnabled = !hintsEnabled;
+            roomContainer.classList.toggle('hints-active', hintsEnabled);
+            hintBtnText.textContent = hintsEnabled ? 'Indices : ON' : 'Indices : OFF';
+            toggleHintsBtn.classList.toggle('bg-pink-500', hintsEnabled);
+            toggleHintsBtn.classList.toggle('text-white', hintsEnabled);
+            showToast(hintsEnabled ? "Mode surbrillance activé : tous les objets cliquables brillent ✨" : "Mode surbrillance désactivé", "✨");
+        });
+
+        // Gestion des interactions sur les éléments SVG du setup (objets + tiroirs)
+        const hotspots = document.querySelectorAll('.interactive-hotspot, .drawer-hotspot');
+        hotspots.forEach(hotspot => {
+            const key = hotspot.getAttribute('data-project');
+            const project = PROJECTS_DATA[key];
+
+            // Survol souris : affichage de l'infobulle
+            hotspot.addEventListener('mouseenter', () => {
+                if (!project) return;
+                tooltipEmoji.textContent = project.icon;
+                tooltipTitle.textContent = project.title;
+                tooltipSub.textContent = project.category;
+                cursorTooltip.classList.remove('opacity-0');
+                cursorTooltip.classList.add('opacity-100');
+            });
+
+            hotspot.addEventListener('mousemove', (e) => {
+                const x = Math.min(Math.max(e.clientX, 110), window.innerWidth - 110);
+                const y = Math.max(e.clientY - 12, 70);
+                cursorTooltip.style.left = `${x}px`;
+                cursorTooltip.style.top = `${y}px`;
+            });
+
+            hotspot.addEventListener('mouseleave', () => {
+                cursorTooltip.classList.remove('opacity-100');
+                cursorTooltip.classList.add('opacity-0');
+            });
+
+            // Clic ou touche Entrée / Espace
+            hotspot.addEventListener('click', () => {
+                cursorTooltip.classList.remove('opacity-100');
+                cursorTooltip.classList.add('opacity-0');
+                openProjectModal(key);
+            });
+
+            hotspot.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    openProjectModal(key);
+                }
+            });
+        });
+
+        // Ouverture de la modale projet
+        function openProjectModal(key) {
+            const data = PROJECTS_DATA[key];
+            if (!data) return;
+
+            currentProjectKey = key;
+
+            document.getElementById('modalIcon').textContent = data.icon;
+            document.getElementById('modalCategory').textContent = data.category;
+            document.getElementById('modalTitle').textContent = data.title;
+            document.getElementById('modalObjectHint').innerHTML = `<span>🖱️</span> Élément du setup : <strong class="text-pink-200">${data.objectLabel}</strong>`;
+            document.getElementById('modalActionIcon').textContent = data.actionIcon;
+            document.getElementById('modalActionLabel').textContent = data.actionLabel;
+
+            // Gestion de l'affichage des onglets Tiroirs
+            const drawerSwitcher = document.getElementById('drawerSwitcher');
+            if (data.isDrawer) {
+                drawerSwitcher.classList.remove('hidden');
+                ['drawer1', 'drawer2', 'drawer3'].forEach(dKey => {
+                    const tab = document.getElementById(`tab-${dKey}`);
+                    if (dKey === key) {
+                        tab.className = 'px-3 py-1.5 rounded-xl text-xs font-bold border border-pink-400 bg-pink-500 text-white shadow-md transition-all';
+                    } else {
+                        tab.className = 'px-3 py-1.5 rounded-xl text-xs font-bold border border-pink-400/30 bg-white/5 text-pink-200 hover:bg-pink-500/20 transition-all';
+                    }
+                });
+            } else {
+                drawerSwitcher.classList.add('hidden');
+            }
+
+            // Gestion du mode CV Interactif vs Mode Standard
+            const cvContainer = document.getElementById('interactiveCvContainer');
+            const standardBody = document.getElementById('standardModalBody');
+
+            if (data.isCv) {
+                cvContainer.classList.remove('hidden');
+                standardBody.classList.add('hidden');
+                filterCv('all');
+            } else {
+                cvContainer.classList.add('hidden');
+                standardBody.classList.remove('hidden');
+
+                document.getElementById('modalDescHeading').textContent = data.descHeading || 'Présentation du projet';
+                document.getElementById('modalDescription').textContent = data.description;
+                document.getElementById('modalTechHeading').textContent = data.techHeading || 'Technologies & Outils';
+                document.getElementById('modalFeaturesHeading').textContent = data.featuresHeading || 'Points clés & Réalisations';
+
+                // Grille visuelle Passions
+                const passionsGrid = document.getElementById('passionsGrid');
+                if (data.isPassions) {
+                    passionsGrid.classList.remove('hidden');
+                } else {
+                    passionsGrid.classList.add('hidden');
+                }
+
+                // Badges technologies
+                const techsContainer = document.getElementById('modalTechs');
+                techsContainer.innerHTML = '';
+                (data.techs || []).forEach(tech => {
+                    const badge = document.createElement('span');
+                    badge.className = 'px-3 py-1 rounded-full text-xs font-semibold bg-pink-500/20 text-pink-100 border border-pink-400/40 shadow-sm';
+                    badge.textContent = tech;
+                    techsContainer.appendChild(badge);
+                });
+
+                // Liste des points clés
+                const featuresList = document.getElementById('modalFeatures');
+                featuresList.innerHTML = '';
+                (data.features || []).forEach(feat => {
+                    const li = document.createElement('li');
+                    li.className = 'flex items-start gap-2.5';
+                    li.innerHTML = `<span class="text-pink-400 mt-0.5 shrink-0">✦</span><span>${feat}</span>`;
+                    featuresList.appendChild(li);
+                });
+
+                // Encart supplémentaire
+                const extraBox = document.getElementById('modalExtraBox');
+                if (data.extraHtml) {
+                    extraBox.innerHTML = data.extraHtml;
+                    extraBox.classList.remove('hidden');
+                } else {
+                    extraBox.classList.add('hidden');
+                }
+            }
+
+            // Affichage animé de la modale
+            projectModal.classList.remove('hidden');
+            projectModal.classList.add('flex');
+            requestAnimationFrame(() => {
+                modalDialog.classList.remove('scale-95', 'opacity-0');
+                modalDialog.classList.add('scale-100', 'opacity-100');
+            });
+        }
+
+        // Filtrage dynamique du CV Interactif
+        function filterCv(category) {
+            const buttons = document.querySelectorAll('.cv-filter-btn');
+            buttons.forEach(btn => {
+                if (btn.getAttribute('data-filter') === category) {
+                    btn.className = 'cv-filter-btn active px-3 py-1.5 rounded-xl text-xs font-bold bg-pink-500 text-white shadow-md transition-all';
+                } else {
+                    btn.className = 'cv-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-white/10 text-pink-100 hover:bg-pink-500/30 transition-all';
+                }
+            });
+
+            const items = document.querySelectorAll('.cv-item');
+            items.forEach(item => {
+                const cats = (item.getAttribute('data-cat') || '').split(' ');
+                if (category === 'all' || cats.includes(category)) {
+                    item.classList.remove('hidden');
+                } else {
+                    item.classList.add('hidden');
+                }
+            });
+        }
+
+        // Fermeture de la modale
+        function closeProjectModal() {
+            modalDialog.classList.remove('scale-100', 'opacity-100');
+            modalDialog.classList.add('scale-95', 'opacity-0');
+            setTimeout(() => {
+                projectModal.classList.remove('flex');
+                projectModal.classList.add('hidden');
+            }, 180);
+        }
+
+        closeModalBtn.addEventListener('click', closeProjectModal);
+
+        projectModal.addEventListener('click', (e) => {
+            if (e.target === projectModal) {
+                closeProjectModal();
+            }
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && !projectModal.classList.contains('hidden')) {
+                closeProjectModal();
+            }
+        });
+
+        // Bouton d'action principal de la modale
+        document.getElementById('modalActionBtn').addEventListener('click', () => {
+            if (!currentProjectKey) return;
+            const data = PROJECTS_DATA[currentProjectKey];
+            if (data.isContactAction) {
+                copyContactEmail();
+            } else if (data.isPrintAction) {
+                showToast(data.toastMsg, data.icon);
+                setTimeout(() => window.print(), 300);
+            } else if (data.nextDrawer) {
+                showToast(data.toastMsg, data.icon);
+                openProjectModal(data.nextDrawer);
+            } else if (data.openNextKey) {
+                showToast(data.toastMsg, data.icon);
+                openProjectModal(data.openNextKey);
+            } else {
+                showToast(data.toastMsg, data.icon);
+            }
+        });
+
+        // Copie d'e-mail compatible iframe (sans alert)
+        function copyContactEmail() {
+            const email = "alanice.wisatzke@etudiant-but-info.fr";
+            const tempInput = document.createElement("input");
+            tempInput.value = email;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            try {
+                document.execCommand("copy");
+                showToast(`E-mail copié : ${email}`, "💌");
+            } catch (err) {
+                showToast(`Contact : ${email}`, "💌");
+            }
+            document.body.removeChild(tempInput);
+        }
+
+        // Notification Toast douce
+        function showToast(message, icon = "✨") {
+            const toast = document.getElementById('toastNotification');
+            document.getElementById('toastMessage').textContent = message;
+            document.getElementById('toastIcon').textContent = icon;
+
+            toast.classList.remove('opacity-0', 'translate-y-3');
+            toast.classList.add('opacity-100', 'translate-y-0');
+
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.remove('opacity-100', 'translate-y-0');
+                toast.classList.add('opacity-0', 'translate-y-3');
+            }, 3400);
+        }
+    </script>
+</body>
+</html>
