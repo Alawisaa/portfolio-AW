@@ -231,9 +231,9 @@
 
       /* ===== EN-TÊTE STYLE AÉRONEF ===== */
       .wrap {
-        max-width: 1240px;
+        max-width: 168px;
         margin: 0 auto;
-        padding: 0 28px;
+        padding: 0 48px;
       }
       header.top {
         position: sticky;
@@ -894,6 +894,44 @@
       .panel .ph h2 {
         color: #9d174d;
       }
+      .brand b{font-size:64px}
+        .brand small{font-size:28px}
+        .hero{align-items:start}
+        .hero h1{font-size:clamp(40px,6.2vw,84px);text-wrap:balance}
+        .next{min-height:170px;gap:40px}
+        .steps{border-top:2px solid var(--line)}
+        #frise{scroll-margin-top:140px}
+        .contact-links{display:flex;gap:10px;flex-wrap:wrap}
+        .contact-links a{font:600 12px 'Inter';letter-spacing:.04em;text-transform:uppercase;color:#fff;text-decoration:none;border:1.5px solid #fff;padding:8px 14px;transition:.15s}
+        .contact-links a:hover{background:#fff;color:var(--rose)}
+
+        @media(max-width:900px){
+        header.top{position:static}
+        #frise{scroll-margin-top:12px}
+        .brand b,header.top.compact .brand b{font-size:40px}
+        .brand small,header.top.compact .brand small{font-size:18px;opacity:1;margin-top:6px}
+        header.top.compact .hd{padding-top:12px}
+        header.top.compact .tools{padding-bottom:12px}
+        .tbtn{font-size:11px;padding:6px 9px}
+        .nav,header.top.compact .nav{justify-content:space-between;gap:12px}
+        .nav a,header.top.compact .nav a{font-size:22px}
+        }
+        @media(max-width:800px){
+        .steps{grid-template-columns:repeat(3,1fr)}
+        .step{padding:16px 10px 12px;border-top:0;border-left:0}
+        .step:first-child{border-left:2px solid var(--line)}
+        .step .t{font-size:clamp(24px,8vw,40px)}
+        .step .d{display:none}
+        #dr h2{font-size:32px}
+        }
+        .wrap {
+  width: 100%;
+  max-width: 1680px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 48px;
+  padding-right: 48px;
+}
     </style>
   </head>
   <body>
@@ -974,7 +1012,7 @@
               go('present');
               return false;
             "
-            ><b>Alanice<br />Wisatzke</b
+            ><b>Alanice<br>Wisatzke</b
             ><small>BUT Informatique · Lens</small></a
           >
           <div class="hd-right">
@@ -1627,7 +1665,7 @@
             .classList.toggle("on", k === stage);
         });
         if (stage === "present") pv("all");
-        const f = document.getElementById("frise");
+        document.getElementById('frise').scrollIntoView({behavior:'smooth'});
         window.scrollTo({
           top: f.getBoundingClientRect().top + scrollY - 150,
           behavior: "smooth",
